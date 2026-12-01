@@ -535,6 +535,19 @@ def t_stripe_placeholders():
     return "stripe refs null across 9 services; no live IDs in public assets"
 check("stripe-placeholders", t_stripe_placeholders)
 
+def t_monthly_only_no_upfront():
+    """CRITICAL: customer-facing intake/service grids show monthly (or annual), never upfront one-time — except the $0 promo build."""
+    _, js = get("/assets/intake.js")
+    assert "one-time setup" not in js, "intake still shows one-time setup"
+    assert '"From $"+t.oneTime' not in js and "oneTime.toLocaleString" not in js, "intake still renders one-time amounts"
+    assert "/mo subscription" in js, "monthly estimate missing"
+    _, tg = get("/assets/tier-grid.js")
+    assert "/month" in tg, "service grid missing monthly display"
+    _, start = get("/start/?service=automation&tier=starter")
+    assert "$199" not in start, "stale $199 in start page"
+    return "monthly-first everywhere; $0 promo build only exception"
+check("monthly-only-no-upfront", t_monthly_only_no_upfront)
+
 passed = sum(1 for _, ok, _ in results if ok)
 print("=" * 64)
 for name, ok, detail in results:

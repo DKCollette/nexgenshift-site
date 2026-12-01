@@ -8,6 +8,10 @@
     var prop = (tier.proposedPrice && tier.price == null) ? '<p class="example-tag">Indicative ' + esc(tier.proposedPrice) + " — pending approval, shown as Custom Quote</p>" : "";
     var rec = tier.recurring ? '<p style="font-size:.8rem;color:var(--muted)">+ ' + esc(tier.recurring) + "</p>" : "";
     var amt = esc(tier.priceDisplay), extra = "";
+    if (tier.monthly_cents) {
+      amt = "$" + Math.round(tier.monthly_cents / 100).toLocaleString() + " /month";
+      if (tier.annual_upfront_cents) extra += '<p style="font-size:.8rem;color:var(--muted)">or $' + Math.round(tier.annual_upfront_cents / 100).toLocaleString() + ' /year</p>';
+    }
     if (tierKey === "starter" && tier.promoId && promo && svc.id === "websites" && promo.smallBusinessWebsite) {
       var sbw = promo.smallBusinessWebsite;
       amt = '<s style="color:var(--faint)">' + esc(sbw.regularBuildPrice) + ' build</s> <span style="color:var(--purple)">' + esc(sbw.promoBuildPrice) + ' build</span>';

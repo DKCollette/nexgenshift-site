@@ -59,8 +59,7 @@ function renderTiers(skipSvc){
       sub="$"+Math.round(t.monthly_cents/100).toLocaleString()+" /month";
       if(t.annual_upfront_cents)legs="<br><small style=\"color:var(--muted)\">or $"+Math.round(t.annual_upfront_cents/100).toLocaleString()+" /year (save 23%)</small>";
       if(S.service==="websites"&&t.oneTime===0&&(CAT.promotions&&CAT.promotions.active)){var sbw2=CAT.promotions.smallBusinessWebsite;sub="PROMOHTML:<s style='color:var(--faint)'>"+esc(sbw2.regularBuildPrice)+"</s> "+esc(sbw2.promoBuildPrice)+" build";legs="<br><small>"+esc(sbw2.subscriptionPerMonth)+" · <b>first month FREE</b> · billing from month two</small>";}
-      else if(typeof t.oneTime==="number")legs+="<br><small style=\"color:var(--muted)\">+ $"+t.oneTime.toLocaleString()+" one-time setup</small>";
-      else if(t.oneTimeDisplay&&t.oneTimeDisplay!=="Custom Quote")legs+="<br><small style=\"color:var(--muted)\">+ "+esc(t.oneTimeDisplay)+" one-time</small>";
+
     } else { sub=t.priceDisplay; if(t.consultation)sub="Custom Quote — consultation"; if(t.recurring)legs="<br><small style=\"color:var(--muted)\">"+esc(t.recurring)+"</small>"; }
     d.innerHTML="<h4>"+esc(t.name)+"</h4><div class=\"amt\">"+(String(sub).indexOf("PROMOHTML:")===0?sub.slice(10):esc(sub))+"</div>"+legs+"<small>"+esc(t.value||"")+"</small>";
     function pick(){S.tier=k;S.upgrades={};S.notSure=false;renderTiers();renderCustomize();}
@@ -115,11 +114,7 @@ function estimate(){
   var t=tier();if(!t||S.service==="__guidance")return {text:"Custom Quote",numeric:false};
   if(S.service==="websites"&&S.tier==="starter")return {text:"$0 build + $50/month (first month free) — preliminary",numeric:false,promo:true};
   if(t.consultation)return {text:"Custom Quote — preliminary (fixed quote in writing)",numeric:false};
-  var parts=[];
-  if(t.monthly_cents)parts.push("$"+Math.round(t.monthly_cents/100).toLocaleString()+"/mo subscription");
-  if(typeof t.oneTime==="number")parts.push("From $"+t.oneTime.toLocaleString()+" one-time");
-  else if(t.oneTimeDisplay&&t.oneTimeDisplay!=="Custom Quote")parts.push(t.oneTimeDisplay+" one-time");
-  if(parts.length)return {text:parts.join(" + ")+" — preliminary",numeric:true,base:(typeof t.oneTime==="number"?t.oneTime:null)};
+  if(t.monthly_cents)return {text:"$"+Math.round(t.monthly_cents/100).toLocaleString()+"/mo subscription — preliminary"+(t.annual_upfront_cents?" (or $"+Math.round(t.annual_upfront_cents/100).toLocaleString()+"/year)":""),numeric:true,base:null};
   return {text:"Custom Quote — preliminary",numeric:false};
 }
 /* Checkout mode: ?checkout=1 on a Starter preselect offers a server-priced
@@ -138,7 +133,8 @@ function review(){
   var s=svc(),t=tier(),g=Object.keys(S.goals),u=Object.keys(S.upgrades),est=estimate();
   var upNames=u.map(function(id){var f=CAT.upgrades.filter(function(x){return x.id===id;})[0];return f?f.name+" ("+(f.priceDisplay||"Custom Quote")+")":id;});
   var svcLine=S.service==="__guidance"?"Not sure — needs guidance":(s?s.name:"—");
-  var tierName=t?(t.consultation?t.name+" (Custom Quote — consultation)":t.name+" ("+t.priceDisplay+")"):"—";
+  var promoQ=(S.promo&&CAT.promotions&&S.promo===CAT.promotions.id&&S.service==="websites"&&S.tier==="starter");
+  var tierName=t?(t.consultation?t.name+" (Custom Quote — consultation)":(promoQ?t.name+" ($0 build + $50/mo, first month FREE)":(t.monthly_cents?t.name+" ($"+Math.round(t.monthly_cents/100).toLocaleString()+"/mo)":t.name+" ("+t.priceDisplay+")"))):"—";
   var tierLine=S.service==="__guidance"?"To be recommended":tierName;
   var billLine=S.billing?(" · <b>Billing:</b> "+esc(S.billing)):"";
   var incLine=S.service==="__guidance"?"To be recommended":(((t&&(t.includes||[]).join(", "))||"—"));
@@ -195,7 +191,8 @@ $("flowSubmit").onclick=function(){
   var siteUrl=($("siteUrl")&&$("siteUrl").value.trim())||"Not specified";
   var extra=(($("timelineNote")&&$("timelineNote").value.trim())||"");
   var svcLine=S.service==="__guidance"?"Not sure — needs guidance":(s?s.name:"Not specified");
-  var tierLine=S.service==="__guidance"?"To be recommended":(t?(t.consultation?t.name+" (Custom Quote — consultation)":t.name+" ("+(t.priceDisplay||"Custom Quote")+")"):"Not specified");
+  var promoQ2=(S.promo&&CAT.promotions&&S.promo===CAT.promotions.id&&S.service==="websites"&&S.tier==="starter");
+  var tierLine=S.service==="__guidance"?"To be recommended":(t?(t.consultation?t.name+" (Custom Quote — consultation)":(promoQ2?t.name+" ($0 build + $50/mo, first month FREE)":(t.monthly_cents?t.name+" ($"+Math.round(t.monthly_cents/100).toLocaleString()+"/mo)":t.name+" ("+(t.priceDisplay||"Custom Quote")+")"))):"Not specified");
   var billMsg=S.billing?("Billing preference: "+S.billing):null;
   var stackMsg=(S.promo&&S.billing==="annual")?"Note: annual + promo combined figure confirmed in writing (first-month-free is a monthly-billing term).":null;
   var incLine=S.service==="__guidance"?"To be recommended":(((t&&(t.includes||[]).join(", "))||"Not specified"));
