@@ -124,13 +124,21 @@ function starterCard(svc){
   return '<div class="price-card" style="display:flex;flex-direction:column"><p class="tier">STARTER</p>'
     +'<h3>'+esc(svc.name)+'</h3><p class="amt">'+price+'</p>'+save
     +'<ul>'+feats+'</ul>'+excl
-    +'<p style="margin-top:auto;padding-top:16px"><a href="/start/?service='+svc.id+'&tier=starter&bill='+(showAnnual?'annual':'monthly')+'" class="btn btn-primary btn-sm" style="width:100%;justify-content:center">Choose Starter →</a></p></div>';
+    +'<p style="margin-top:auto;padding-top:16px;display:flex;gap:8px;flex-wrap:wrap">'
+    +'<a href="/start/?service='+svc.id+'&tier=starter&bill='+(showAnnual?'annual':'monthly')+'" class="btn btn-primary btn-sm" style="flex:1;justify-content:center">Choose Starter →</a>'
+    +'<a href="/start/?service='+svc.id+'&tier=starter&bill='+(showAnnual?'annual':'monthly')+'&checkout=1" class="btn btn-ghost btn-sm" data-buy="'+svc.id+'" style="flex:1;justify-content:center">Select Package →</a></p>'
+    +'<p style="font-size:.75rem;color:var(--muted);margin-top:6px">Select Package creates a server-priced checkout draft (no charges today).</p></div>';
 }
 function consultCard(svc){
   var rows=(svc.consult_tiers||[]).map(function(t){
-    return '<div style="margin-bottom:10px"><b>'+esc(t.name)+'</b><ul style="margin:6px 0">'+t.benefits.map(function(b){return '<li>'+esc(b)+'</li>'}).join('')+'</ul></div>';
+    var tierKey=String(t.key||t.name||'').toLowerCase();
+    var isGrowth=tierKey.indexOf('growth')>=0;
+    var cta=isGrowth
+      ?'<p><a href="/start/?service='+svc.id+'&tier=growth" class="btn btn-ghost btn-sm">Get a Quote →</a></p>'
+      :'<p><a href="/start/?service='+svc.id+'&tier=consult" class="btn btn-ghost btn-sm">Book a Consultation →</a></p>';
+    return '<div style="margin-bottom:10px"><b>'+esc(t.name)+'</b><ul style="margin:6px 0">'+t.benefits.map(function(b){return '<li>'+esc(b)+'</li>'}).join('')+'</ul>'+cta+'</div>';
   }).join('');
-  return '<details class="card" style="margin-bottom:14px"><summary style="font-weight:800;color:var(--plum);cursor:pointer">'+esc(svc.icon||'')+' '+esc(svc.name)+' — Growth &amp; Premium (consultation)</summary><div style="margin-top:12px">'+rows+'<p><a href="/start/?service='+svc.id+'&tier=consult" class="btn btn-ghost btn-sm">Book a consultation →</a></p></div></details>';
+  return '<details class="card" style="margin-bottom:14px"><summary style="font-weight:800;color:var(--plum);cursor:pointer">'+esc(svc.icon||'')+' '+esc(svc.name)+' — Growth &amp; Premium (consultation)</summary><div style="margin-top:12px">'+rows+'</div></details>';
 }
 function render(cfg){
   var promo=(cfg.promotions&&cfg.promotions.active)?cfg.promotions:null;

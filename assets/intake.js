@@ -97,6 +97,18 @@ function estimate(){
   if(typeof t.price==="number")return {text:"From $"+t.price.toLocaleString()+" one-time — preliminary",numeric:true,base:t.price};
   return {text:"Custom Quote — preliminary",numeric:false};
 }
+/* Checkout mode: ?checkout=1 on a Starter preselect offers a server-priced
+   checkout draft AFTER intake submit (server is the price authority; this
+   page never prices anything itself). Growth/Premium never get this box. */
+function checkoutBox(){
+  var proto=(location.protocol==="https:"||location.hostname.indexOf("trycloudflare.com")>=0)
+    ?"https://ymwgjidhwh.execute-api.us-east-1.amazonaws.com":"";
+  if(Q.get("checkout")!=="1")return null;
+  if(!S.service||S.tier!=="starter")return null;
+  var t=tier();
+  if(!t||typeof t.price!=="number")return null;
+  return {api:proto, pkg:S.service+".starter"};
+}
 function review(){
   var s=svc(),t=tier(),g=Object.keys(S.goals),u=Object.keys(S.upgrades),est=estimate();
   var upNames=u.map(function(id){var f=CAT.upgrades.filter(function(x){return x.id===id;})[0];return f?f.name+" ("+(f.priceDisplay||"Custom Quote")+")":id;});
@@ -185,6 +197,33 @@ $("flowSubmit").onclick=function(){
     if(!d||!d.ok||!d.trackingId)throw new Error((d&&d.error)||"send_failed");
     $("wizCard").classList.add("hidden");
     $("doneText").textContent="Thank you, "+nm.split(" ")[0]+" — your "+svcLine+" intake"+(t?" ("+t.name+")":"")+" is in (reference "+d.trackingId+"). Preliminary: "+est.text+". We reply within one business day with clear next steps.";
+    /* Checkout draft offer: Starter + ?checkout=1 only. Server prices the
+       draft; confirmation link carries id+token, never prices. */
+    try{
+      var cb=checkoutBox();
+      if(cb&&cb.api){
+        var msg=document.createElement("p");
+        msg.style.cssText="margin-top:14px;font-size:.9rem";
+        msg.innerHTML="Want to lock this package in? <button type=\"button\" class=\"btn btn-primary btn-sm\" id=\"draftBtn\">Create checkout draft →</button><br><span style=\"font-size:.78rem;color:var(--muted)\">Server-priced, no charge today. You sign in to the portal to review and pay.</span>";
+        $("doneCard").appendChild(msg);
+        $("draftBtn").onclick=function(){
+          var b=$("draftBtn");b.disabled=true;b.textContent="Creating draft…";
+          fetch(cb.api+"/api/checkout/drafts",{method:"POST",
+            headers:{"Content-Type":"application/json","X-Idempotency-Key":NGSIntake.uuid()},
+            body:JSON.stringify({packageId:cb.pkg,billing:(Q.get("bill")==="annual"?"annual":"one_time"),
+              promoId:(S.promo==="SBW-LAUNCH-2026"&&S.service==="websites")?S.promo:undefined,
+              intakeRef:d.trackingId,email:em})}).then(function(r){return r.json().then(function(j){return{st:r.status,j:j};});}).then(function(x){
+            if(x.st===201||x.st===200){
+              b.textContent="Draft created ✓";
+              var p=document.createElement("p");p.style.cssText="margin-top:10px;font-size:.85rem";
+              var a=x.j.amounts||{};
+              p.textContent="Draft "+x.j.draftId+": due today $"+((a.due_today_cents||0)/100).toFixed(2)+(a.recurring_cents?" + $"+(a.recurring_cents/100).toFixed(2)+"/"+a.recurring:"")+". Keep your link — it carries the draft id + token (token shown once).";
+              b.parentNode.appendChild(p);
+            }else{b.textContent="Draft unavailable — quote path";b.disabled=false;}
+          }).catch(function(){b.textContent="Draft unavailable — try again";b.disabled=false;});
+        };
+      }
+    }catch(e){}
     $("doneCard").classList.remove("hidden");window.scrollTo(0,0);
   }).catch(function(err){wizErr("Could not send automatically ("+((err&&err.message)||"network error")+"). Please email contact@nexgenshift.com directly — your answers are safe on this page, just try again.");btn.textContent="Submit project intake →";btn.disabled=false;});
 };
