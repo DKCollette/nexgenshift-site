@@ -1,7 +1,7 @@
 {
  "version": "1-public",
  "generated": "2026-12-01",
- "catalogVersion": 4,
+ "catalogVersion": 5,
  "promotions": {
   "active": true,
   "id": "SBW-LAUNCH-2026",
@@ -51,7 +51,14 @@
     "pricing": "custom",
     "note": "15% OFF development. Custom-quoted — Request a Quote. Excludes AWS bills, hosting, licenses, taxes."
    }
-  ]
+  ],
+  "starts": "2026-11-01",
+  "expires": null,
+  "eligibility": "Qualifying standard small-business websites only. Custom applications, advanced integrations, and specialized functionality are separately quoted.",
+  "freeFirstMonths": 1,
+  "firstRecurring": "month-two",
+  "stacking": "First-month-free applies to monthly billing. Annual + promo combined figures are confirmed in writing with the customer — never auto-applied.",
+  "reviewBy": null
  },
  "services": [
   {

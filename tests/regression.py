@@ -76,7 +76,7 @@ check("intake-client-wired", t_intake_client_wired)
 def t_pricing_config():
     _, cfg = get("/config/pricing.json")
     d = json.loads(cfg)
-    assert d.get("version") == 4, "catalog not v4, got %r" % d.get("version")
+    assert d.get("version") == 5, "catalog not v5, got %r" % d.get("version")
     svcs = {x["id"]: x for x in d["services"]}
     assert "websites" in svcs, "missing websites service"
     ws = svcs["websites"]["starter"]
@@ -87,7 +87,7 @@ def t_pricing_config():
         assert s["growth"].get("price") is None and s["premium"].get("price") is None, \
             "confidential numeric tier price in %s" % sid
         assert s["growth"]["priceDisplay"] == "Custom Quote", sid
-    return "catalog v4 intact (websites $0 + $275/mo legs, no numeric G/P)"
+    return "catalog v5 intact (websites $0 + $275/mo legs, no numeric G/P)"
 check("pricing-config-intact", t_pricing_config)
 
 def t_admin_deindexed():
@@ -244,7 +244,7 @@ check("invalid-creates-nothing", t_invalid_creates_nothing)
 def t_catalog_valid():
     _, cfg = get("/config/pricing.json")
     d = json.loads(cfg)
-    assert d.get("version") == 4, "catalog not v4"
+    assert d.get("version") == 5, "catalog not v5"
     svcs = {x["id"]: x for x in d["services"]}
     assert len(svcs) == 9, "want 9 services, got %d: %s" % (len(svcs), sorted(svcs))
     for want in ("websites", "automation", "webapps", "mobileapps", "data", "cloud",
@@ -269,7 +269,7 @@ def t_catalog_valid():
     assert len(d.get("budgetsOnce", [])) == 9 and len(d.get("budgetsMonthly", [])) == 6, "budget lists wrong"
     sbw = d["promotions"]["smallBusinessWebsite"]
     assert sbw["promoBuildPrice"] == "$0" and sbw["subscriptionPerMonth"] == "$50/month", "SBW terms drifted"
-    return "catalog v4: 9 services (Starter legs + G/P consult-only, %d upgrades)" % len(d["upgrades"])
+    return "catalog v5: 9 services (Starter legs + G/P consult-only, %d upgrades)" % len(d["upgrades"])
 check("catalog-valid", t_catalog_valid)
 
 def t_pricing_renders_tiers():
@@ -318,24 +318,23 @@ check("tiered-intake-e2e", t_tiered_intake_e2e)
 def t_growth_premium_approved():
     _, cfg = get("/config/pricing.json")
     d = json.loads(cfg)
-    n_priced = 0
+    assert d.get("version") == 5, "catalog not v5"
+    n_cq = 0
     for s in d["services"]:
-        for t in ("starter", "growth", "premium"):
+        for t in ("growth", "premium"):
             tier = s[t]
-            if tier.get("price") is not None:
-                assert "Custom Quote" not in tier["priceDisplay"], "%s.%s shows Custom Quote despite approval" % (s["id"], t)
-                n_priced += 1
-            assert "proposedPrice" not in tier and "pending approval" not in json.dumps(tier).lower(), "%s.%s still has proposal markers" % (s["id"], t)
-    assert n_priced == 18, "expected 18 priced tiers (6 priced svcs), got %d" % n_priced
-    n_quote = 0
-    for s in d["services"]:
-        for t in ("starter", "growth", "premium"):
-            tier = s[t]
-            if tier.get("price") is None:
-                assert tier["priceDisplay"] == "Custom Quote", "%s.%s unpriced but not Custom Quote" % (s["id"], t)
-                n_quote += 1
-    assert n_quote == 9, "expected 9 Custom-Quote tiers (3 consultative svcs), got %d" % n_quote
-    return "18 priced + 9 Custom-Quote tiers, no proposal markers"
+            assert tier.get("price") is None, "%s.%s numeric price in public repo" % (s["id"], t)
+            assert tier["priceDisplay"] == "Custom Quote", "%s.%s not Custom Quote" % (s["id"], t)
+            assert tier.get("consultation") is True, "%s.%s missing consultation flag" % (s["id"], t)
+            assert "proposedPrice" not in tier and "pending approval" not in json.dumps(tier).lower(), "%s.%s proposal markers" % (s["id"], t)
+            n_cq += 1
+        st = s["starter"]
+        if st.get("oneTime") is None and not st.get("monthly_cents"):
+            assert st["priceDisplay"] == "Custom Quote", "%s starter unpriced but not CQ" % s["id"]
+            n_cq += 1
+    # 18 G/P always CQ; starters: integrations fully CQ, business/security CQ one-time with monthly legs
+    assert n_cq == 19, "expected 19 Custom-Quote tiers (18 G/P + integrations starter), got %d" % n_cq
+    return "18 G/P consult-only + CQ starters, no proposal markers, no numeric leaks"
 check("growth-premium-approved", t_growth_premium_approved)
 
 def t_unified_no_popup_divergence():
@@ -352,7 +351,7 @@ def t_unified_no_popup_divergence():
                   'id="bizType"', 'id="siteUrl"', 'id="timelineNote"', 'id="preselectNote"']:
         assert frag in start, "start flow missing " + frag
     _, intake = get("/assets/intake.js")
-    for frag in ["__guidance", "upgrade", "promoIds", "source:\"start-flow-v3\""]:
+    for frag in ["__guidance", "upgrade", "promoIds", "source:\"start-flow-v4\""]:
         assert frag in intake, "intake.js missing " + frag
     return "no popup divergence; canonical 6-step flow intact"
 check("unified-no-popup-divergence", t_unified_no_popup_divergence)
@@ -397,6 +396,99 @@ def t_unified_presubmit_contract():
     assert "Not Sure" in (it.get("budgetOnce") or ""), "guidance budget not persisted"
     return "unified contract %s persisted (guidance + upgrade + budgets)" % tid
 check("unified-presubmit-contract", t_unified_presubmit_contract)
+
+def t_promo_lifecycle():
+    """CRITICAL: promo terms match catalog; expired-but-active promos fail."""
+    import datetime
+    _, cfg = get("/config/pricing.json")
+    d = json.loads(cfg)
+    pr = d["promotions"]
+    for f in ("starts", "expires", "eligibility", "freeFirstMonths", "firstRecurring", "stacking"):
+        assert f in pr, "promotions missing lifecycle field: " + f
+    assert pr["freeFirstMonths"] == 1 and pr["firstRecurring"] == "month-two", "promo cadence drifted"
+    if pr.get("expires"):
+        assert not (pr.get("active") and pr["expires"] < datetime.date.today().isoformat()), "EXPIRED promo still active: " + pr["expires"]
+    sbw = pr["smallBusinessWebsite"]
+    assert sbw["regularBuildPrice"] == "$750" and sbw["promoBuildPrice"] == "$0", "SBW build terms drifted"
+    assert sbw["subscriptionPerMonth"] == "$50/month" and sbw["firstMonth"] == "FREE", "SBW sub terms drifted"
+    _, pub = get("/config/pricing-public.json")
+    assert json.loads(pub)["promotions"]["id"] == pr["id"], "public feed promo id mismatch (stale cache?)"
+    _, home = get("/")
+    assert "$0" in home and "$50/month" in home and "$750" in home, "homepage promo terms missing"
+    return "promo lifecycle fields present; SBW $0/$50 terms match everywhere"
+check("promo-lifecycle", t_promo_lifecycle)
+
+def t_annual_math_public():
+    """CRITICAL: every priced Starter leg honors the 23% annual rule."""
+    _, pub = get("/config/pricing-public.json")
+    d = json.loads(pub)
+    for s in d["services"]:
+        st = s["starter"]
+        m, a, al = st["monthly_cents"], st["annual_upfront_cents"], st["annual_list_cents"]
+        if m:
+            assert al is not None and abs(al - m * 12) <= 1000, "%s annual_list off" % s["id"]
+            assert 0.75 <= a / (m * 12) <= 0.79, "%s annual ratio off" % s["id"]
+    return "annual 23%% rule holds on all priced Starter legs"
+check("annual-math-public", t_annual_math_public)
+
+def t_service_pricing_parity():
+    """CRITICAL: service pages resolve to catalog services; pricing anchors exist."""
+    _, cfg = get("/config/pricing.json")
+    svcs = {x["id"]: x for x in json.loads(cfg)["services"]}
+    for sid in ("websites", "automation", "business", "data", "cloud", "security"):
+        _, html = get("/services/" + ("websites-apps" if sid == "websites" else
+                     "business-systems" if sid == "business" else
+                     "data-dashboards" if sid == "data" else
+                     "cloud-infrastructure" if sid == "cloud" else sid) + "/")
+        grid = "websites" if sid == "websites" else sid
+        assert 'data-tier-grid="%s"' % grid in html, sid + " grid missing"
+        assert sid in svcs, sid + " not in catalog"
+    _, pricing = get("/pricing/")
+    assert "svc-'+svc.id+'" in pricing or 'svc-"+svc.id+"' in pricing or "id='svc-'" in pricing, "per-service anchors missing from pricing render"
+    return "6 service grids resolve; pricing anchors present"
+check("service-pricing-parity", t_service_pricing_parity)
+
+def t_intake_promo_path():
+    """CRITICAL: promo hero, budget defaults, stacking guard, no stale consult CTA."""
+    _, js = get("/assets/intake.js")
+    for frag in ("tierPromo", "PROMOHTML", 'indexOf("$0")===0', 'indexOf("$50")===0',
+                 "annual + promo combined", "billing:S.billing", "Custom Quote"):
+        assert frag in js, "intake.js missing " + frag
+    assert "tier=consult" not in js, "stale tier=consult in intake"
+    _, start = get("/start/")
+    assert 'id="tierPromo"' in start, "tierPromo mount missing"
+    _, tg = get("/assets/tier-grid.js")
+    assert "first month FREE" in tg and "Consultation required" in tg, "service grid promo/consult copy missing"
+    return "promo hero + budget defaults + stacking guard present"
+check("intake-promo-path", t_intake_promo_path)
+
+def t_no_consult_price_exposure():
+    """CRITICAL: no numeric Growth/Premium prices in any public asset."""
+    _, cfg = get("/config/pricing.json")
+    d = json.loads(cfg)
+    legacy = ("2500", "7500", "1200", "3800", "4200", "12800", "8500",
+              "18000", "28000", "5900", "9600", "4800", "8900", "3400", "6900")
+    for s in d["services"]:
+        for k in ("growth", "premium"):
+            blob = json.dumps(s[k])
+            assert s[k].get("price") is None, s["id"] + "." + k + " numeric"
+            for n in legacy:
+                assert n not in blob.replace(",", ""), s["id"] + "." + k + " leaks " + n
+    _, pub = get("/config/pricing-public.json")
+    assert "consult_tiers" in pub and "price_1" not in pub and "prod_" not in pub, "public feed unsafe"
+    return "no numeric G/P prices anywhere in public repo"
+check("no-consult-price-exposure", t_no_consult_price_exposure)
+
+def t_catalog_cache_fresh():
+    """CRITICAL: public feed generated from this catalog version (no stale cache)."""
+    _, cfg = get("/config/pricing.json")
+    d = json.loads(cfg)
+    _, pub = get("/config/pricing-public.json")
+    p = json.loads(pub)
+    assert p.get("catalogVersion") == d.get("version"), "public feed stale: catalog v%s vs feed v%s" % (d.get("version"), p.get("catalogVersion"))
+    assert [s["id"] for s in p["services"]] == [s["id"] for s in d["services"]], "service order/ids diverged"
+    return "feed matches catalog v%s" % d["version"]
+check("catalog-cache-fresh", t_catalog_cache_fresh)
 
 passed = sum(1 for _, ok, _ in results if ok)
 print("=" * 64)

@@ -7,11 +7,20 @@
     var feats = (tier.includes || []).map(function (i) { return "<li>" + esc(i) + "</li>"; }).join("");
     var prop = (tier.proposedPrice && tier.price == null) ? '<p class="example-tag">Indicative ' + esc(tier.proposedPrice) + " — pending approval, shown as Custom Quote</p>" : "";
     var rec = tier.recurring ? '<p style="font-size:.8rem;color:var(--muted)">+ ' + esc(tier.recurring) + "</p>" : "";
+    var amt = esc(tier.priceDisplay), extra = "";
+    if (tierKey === "starter" && tier.promoId && promo && svc.id === "websites" && promo.smallBusinessWebsite) {
+      var sbw = promo.smallBusinessWebsite;
+      amt = '<s style="color:var(--faint)">' + esc(sbw.regularBuildPrice) + ' build</s> <span style="color:var(--purple)">' + esc(sbw.promoBuildPrice) + ' build</span>';
+      extra = '<p class="tier" style="margin:6px 0 0">&#10022; ' + esc(promo.label || 'Limited-Time Offer') + '</p>'
+        + '<p style="font-size:.8rem;color:var(--muted)">' + esc(sbw.subscriptionPerMonth) + ' &middot; <b>first month FREE</b> &middot; billing from month two</p>';
+      rec = "";
+    }
+    if (tier.consultation) extra += '<p style="font-size:.8rem;color:var(--muted)">Consultation required &mdash; fixed quote in writing.</p>';
     var promoParam = (tier.promoId && promo) ? "&promo=" + encodeURIComponent(promo.id) : "";
     return '<div class="price-card' + (isGrowth ? " hot" : "") + '" style="display:flex;flex-direction:column">'
       + '<p class="tier">' + esc(tierKey.toUpperCase()) + (isGrowth ? " · STRONG VALUE" : "") + "</p>"
       + "<h3>" + esc(tier.name) + "</h3>"
-      + '<p class="amt">' + esc(tier.priceDisplay) + "</p>" + prop + rec
+      + '<p class="amt">' + amt + "</p>" + extra + prop + rec
       + '<p style="font-size:.84rem;color:var(--muted)">' + esc(tier.value || "") + "</p>"
       + "<ul>" + feats + "</ul>"
       + '<p style="margin-top:auto;padding-top:16px"><a href="/start/?service=' + svc.id + "&tier=" + tierKey + promoParam + '" class="btn ' + (isGrowth ? "btn-primary" : "btn-ghost") + ' btn-sm" style="width:100%;justify-content:center">' + esc(tier.cta || "Choose") + " →</a></p></div>";
