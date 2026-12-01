@@ -1,6 +1,7 @@
 {
  "version": "1-public",
- "generated": "2026-11-28",
+ "generated": "2026-12-01",
+ "catalogVersion": 4,
  "promotions": {
   "active": true,
   "id": "SBW-LAUNCH-2026",
@@ -58,6 +59,7 @@
    "name": "Website Development",
    "icon": "",
    "starter": {
+    "oneTimeDisplay": "$0",
     "monthly_cents": 27500,
     "annual_upfront_cents": 254000,
     "annual_list_cents": 329900,
@@ -94,10 +96,51 @@
    ]
   },
   {
+   "id": "automation",
+   "name": "Workflow Automation",
+   "icon": "",
+   "starter": {
+    "oneTimeDisplay": "From $199",
+    "monthly_cents": 8000,
+    "annual_upfront_cents": 73500,
+    "annual_list_cents": 95400,
+    "includes": [
+     "One simple automated workflow",
+     "Basic trigger/action functionality",
+     "Basic setup and testing"
+    ],
+    "excludes": "Excludes third-party licenses, usage fees, and ongoing support unless listed.",
+    "unavailable": false
+   },
+   "consult_tiers": [
+    {
+     "name": "Growth",
+     "benefits": [
+      "Multiple workflow steps",
+      "Conditional logic",
+      "Multiple application connections",
+      "Scheduled automation",
+      "Error notifications"
+     ]
+    },
+    {
+     "name": "Premium",
+     "benefits": [
+      "AI-assisted workflows",
+      "Custom agents",
+      "Advanced business integrations",
+      "Complex orchestration",
+      "Monitoring and reporting"
+     ]
+    }
+   ]
+  },
+  {
    "id": "webapps",
    "name": "Web Applications",
    "icon": "",
    "starter": {
+    "oneTimeDisplay": "From $799",
     "monthly_cents": 60000,
     "annual_upfront_cents": 554400,
     "annual_list_cents": 720000,
@@ -138,6 +181,7 @@
    "name": "Mobile Applications",
    "icon": "",
    "starter": {
+    "oneTimeDisplay": "From $1,499",
     "monthly_cents": 53000,
     "annual_upfront_cents": 489700,
     "annual_list_cents": 636000,
@@ -174,87 +218,11 @@
    ]
   },
   {
-   "id": "automation",
-   "name": "Workflow Automation",
-   "icon": "",
-   "starter": {
-    "monthly_cents": 8000,
-    "annual_upfront_cents": 73500,
-    "annual_list_cents": 95400,
-    "includes": [
-     "One simple automated workflow",
-     "Basic trigger/action functionality",
-     "Basic setup and testing"
-    ],
-    "excludes": "Excludes third-party licenses, usage fees, and ongoing support unless listed.",
-    "unavailable": false
-   },
-   "consult_tiers": [
-    {
-     "name": "Growth",
-     "benefits": [
-      "Multiple workflow steps",
-      "Conditional logic",
-      "Multiple application connections",
-      "Scheduled automation",
-      "Error notifications"
-     ]
-    },
-    {
-     "name": "Premium",
-     "benefits": [
-      "AI-assisted workflows",
-      "Custom agents",
-      "Advanced business integrations",
-      "Complex orchestration",
-      "Monitoring and reporting"
-     ]
-    }
-   ]
-  },
-  {
-   "id": "business",
-   "name": "Business Systems & CRM",
-   "icon": "",
-   "starter": {
-    "monthly_cents": 18300,
-    "annual_upfront_cents": 168900,
-    "annual_list_cents": 219300,
-    "includes": [
-     "One core workflow (CRM, booking, or scheduling)",
-     "Contact and record management basics",
-     "Standard notifications and reminders",
-     "Training walkthrough"
-    ],
-    "excludes": "Excludes third-party licenses, usage fees, and ongoing support unless listed.",
-    "unavailable": false
-   },
-   "consult_tiers": [
-    {
-     "name": "Growth",
-     "benefits": [
-      "Multi-workflow system (CRM + booking + follow-up)",
-      "Customer portal basics",
-      "Payment collection setup",
-      "Roles and permissions"
-     ]
-    },
-    {
-     "name": "Premium",
-     "benefits": [
-      "Full business platform with custom modules",
-      "Advanced automation and AI assistance",
-      "Custom reporting and analytics",
-      "Dedicated onboarding and documentation"
-     ]
-    }
-   ]
-  },
-  {
    "id": "data",
    "name": "Data & Dashboards",
    "icon": "",
    "starter": {
+    "oneTimeDisplay": "From $499",
     "monthly_cents": 22200,
     "annual_upfront_cents": 205200,
     "annual_list_cents": 266500,
@@ -295,6 +263,7 @@
    "name": "Cloud Infrastructure",
    "icon": "",
    "starter": {
+    "oneTimeDisplay": "From $399",
     "monthly_cents": 142500,
     "annual_upfront_cents": 1316700,
     "annual_list_cents": 1710000,
@@ -331,48 +300,11 @@
    ]
   },
   {
-   "id": "security",
-   "name": "Cybersecurity",
-   "icon": "",
-   "starter": {
-    "monthly_cents": 13500,
-    "annual_upfront_cents": 125000,
-    "annual_list_cents": 162400,
-    "includes": [
-     "Security review and risk checklist",
-     "Access and password hygiene pass",
-     "Backup and recovery plan",
-     "Plain-English findings report"
-    ],
-    "excludes": "Excludes remediation development, licenses, and ongoing monitoring unless listed.",
-    "unavailable": false
-   },
-   "consult_tiers": [
-    {
-     "name": "Growth",
-     "benefits": [
-      "MFA rollout and access control",
-      "Encryption and backup verification",
-      "Monitoring and alerting setup",
-      "Staff security basics session"
-     ]
-    },
-    {
-     "name": "Premium",
-     "benefits": [
-      "Advanced monitoring and audit logging",
-      "Compliance support (scoped frameworks)",
-      "Incident response planning",
-      "Quarterly security reviews"
-     ]
-    }
-   ]
-  },
-  {
    "id": "integrations",
    "name": "Custom Integrations",
    "icon": "",
    "starter": {
+    "oneTimeDisplay": "Custom Quote",
     "monthly_cents": null,
     "annual_upfront_cents": null,
     "annual_list_cents": null,
@@ -402,6 +334,84 @@
       "Real-time sync and webhooks",
       "Custom middleware where needed",
       "Advanced monitoring and reporting"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "business",
+   "name": "Business Systems",
+   "icon": "",
+   "starter": {
+    "oneTimeDisplay": "Custom Quote",
+    "monthly_cents": 18300,
+    "annual_upfront_cents": 168900,
+    "annual_list_cents": 219300,
+    "includes": [
+     "One core workflow (CRM, booking, or scheduling)",
+     "Contact and record management basics",
+     "Standard notifications and reminders",
+     "Training walkthrough"
+    ],
+    "excludes": "Excludes third-party licenses, usage fees, and ongoing support unless listed.",
+    "unavailable": false
+   },
+   "consult_tiers": [
+    {
+     "name": "Growth",
+     "benefits": [
+      "Multi-workflow system (CRM + booking + follow-up)",
+      "Customer portal basics",
+      "Payment collection setup",
+      "Roles and permissions"
+     ]
+    },
+    {
+     "name": "Premium",
+     "benefits": [
+      "Full business platform with custom modules",
+      "Advanced automation and AI assistance",
+      "Custom reporting and analytics",
+      "Dedicated onboarding and documentation"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "security",
+   "name": "Security Services",
+   "icon": "",
+   "starter": {
+    "oneTimeDisplay": "Custom Quote",
+    "monthly_cents": 13500,
+    "annual_upfront_cents": 125000,
+    "annual_list_cents": 162400,
+    "includes": [
+     "Security review and risk checklist",
+     "Access and password hygiene pass",
+     "Backup and recovery plan",
+     "Plain-English findings report"
+    ],
+    "excludes": "Excludes remediation development, licenses, and ongoing monitoring unless listed.",
+    "unavailable": false
+   },
+   "consult_tiers": [
+    {
+     "name": "Growth",
+     "benefits": [
+      "MFA rollout and access control",
+      "Encryption and backup verification",
+      "Monitoring and alerting setup",
+      "Staff security basics session"
+     ]
+    },
+    {
+     "name": "Premium",
+     "benefits": [
+      "Advanced monitoring and audit logging",
+      "Compliance support (scoped frameworks)",
+      "Incident response planning",
+      "Quarterly security reviews"
      ]
     }
    ]

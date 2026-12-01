@@ -135,7 +135,7 @@ function consultCard(svc){
     var isGrowth=tierKey.indexOf('growth')>=0;
     var cta=isGrowth
       ?'<p><a href="/start/?service='+svc.id+'&tier=growth" class="btn btn-ghost btn-sm">Get a Quote →</a></p>'
-      :'<p><a href="/start/?service='+svc.id+'&tier=consult" class="btn btn-ghost btn-sm">Book a Consultation →</a></p>';
+      :'<p><a href="/start/?service='+svc.id+'&tier=premium" class="btn btn-ghost btn-sm">Book a Consultation →</a></p>';
     return '<div style="margin-bottom:10px"><b>'+esc(t.name)+'</b><ul style="margin:6px 0">'+t.benefits.map(function(b){return '<li>'+esc(b)+'</li>'}).join('')+'</ul>'+cta+'</div>';
   }).join('');
   return '<details class="card" style="margin-bottom:14px"><summary style="font-weight:800;color:var(--plum);cursor:pointer">'+esc(svc.icon||'')+' '+esc(svc.name)+' — Growth &amp; Premium (consultation)</summary><div style="margin-top:12px">'+rows+'</div></details>';
