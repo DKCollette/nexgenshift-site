@@ -1,11 +1,12 @@
 {
  "$comment": "AUTHORITATIVE PRICING CATALOG v4 (public-safe). Single source of truth. Growth/Premium carry NO numeric prices in this repo (Custom Quote + consultation-only) because every file here ships publicly on GitHub Pages. True internal price book (if any) lives outside this repo. Starter shows BOTH one-time dev fee AND monthly/annual subscription legs. Nothing here creates charges; billing is manual until a payment system is approved. Set promotions.active=false to end promo site-wide.",
- "version": 4,
+ "version": 5,
  "lastUpdated": "2026-12-01",
  "approvalStatus": "pending-admin-reapproval",
  "stripe": {
   "configured": false,
-  "note": "No Stripe product/price IDs yet. Do not create charges. Wire IDs here only after payment approval."
+  "note": "No Stripe product/price IDs yet. Do not create charges. Wire IDs here only after payment approval.",
+  "reconciliation": "pending: no product/price IDs mapped; server-side checkout validation against this catalog required before any payment integration"
  },
  "crm": {
   "configured": false,
@@ -65,7 +66,14 @@
     "pricing": "custom",
     "note": "15% OFF development. Custom-quoted — Request a Quote. Excludes AWS bills, hosting, licenses, taxes."
    }
-  ]
+  ],
+  "starts": "2026-11-01",
+  "expires": null,
+  "eligibility": "Qualifying standard small-business websites only. Custom applications, advanced integrations, and specialized functionality are separately quoted.",
+  "freeFirstMonths": 1,
+  "firstRecurring": "month-two",
+  "stacking": "First-month-free applies to monthly billing. Annual + promo combined figures are confirmed in writing with the customer — never auto-applied.",
+  "reviewBy": null
  },
  "services": [
   {
@@ -80,7 +88,7 @@
     "oneTimeDisplay": "$0",
     "monthly_cents": 27500,
     "annual_upfront_cents": 254000,
-    "annual_list_cents": 329900,
+    "annual_list_cents": 330000,
     "priceDisplay": "$0",
     "recurring": "$50/month, first month free",
     "value": "Everything you need to get started.",
@@ -139,6 +147,13 @@
     "cta": "Request a Quote",
     "visibility": "internal-capabilities-public",
     "approval": "approved-consultation-only"
+   },
+   "active": true,
+   "stripe": {
+    "productId": null,
+    "priceMonthlyId": null,
+    "priceAnnualId": null,
+    "note": "No Stripe products configured. Reconciliation requires explicit authorization; never auto-charge, auto-archive, or auto-modify subscriptions."
    }
   },
   {
@@ -153,7 +168,7 @@
     "oneTimeDisplay": "From $199",
     "monthly_cents": 8000,
     "annual_upfront_cents": 73500,
-    "annual_list_cents": 95400,
+    "annual_list_cents": 96000,
     "priceDisplay": "From $199",
     "recurring": "$80/month",
     "value": "Everything you need to get started.",
@@ -208,6 +223,13 @@
     "cta": "Request a Quote",
     "visibility": "internal-capabilities-public",
     "approval": "approved-consultation-only"
+   },
+   "active": true,
+   "stripe": {
+    "productId": null,
+    "priceMonthlyId": null,
+    "priceAnnualId": null,
+    "note": "No Stripe products configured. Reconciliation requires explicit authorization; never auto-charge, auto-archive, or auto-modify subscriptions."
    }
   },
   {
@@ -278,6 +300,13 @@
     "cta": "Request a Quote",
     "visibility": "internal-capabilities-public",
     "approval": "approved-consultation-only"
+   },
+   "active": true,
+   "stripe": {
+    "productId": null,
+    "priceMonthlyId": null,
+    "priceAnnualId": null,
+    "note": "No Stripe products configured. Reconciliation requires explicit authorization; never auto-charge, auto-archive, or auto-modify subscriptions."
    }
   },
   {
@@ -348,6 +377,13 @@
     "cta": "Request a Quote",
     "visibility": "internal-capabilities-public",
     "approval": "approved-consultation-only"
+   },
+   "active": true,
+   "stripe": {
+    "productId": null,
+    "priceMonthlyId": null,
+    "priceAnnualId": null,
+    "note": "No Stripe products configured. Reconciliation requires explicit authorization; never auto-charge, auto-archive, or auto-modify subscriptions."
    }
   },
   {
@@ -362,7 +398,7 @@
     "oneTimeDisplay": "From $499",
     "monthly_cents": 22200,
     "annual_upfront_cents": 205200,
-    "annual_list_cents": 266500,
+    "annual_list_cents": 266400,
     "priceDisplay": "From $499",
     "recurring": "$222/month",
     "value": "Everything you need to get started.",
@@ -418,6 +454,13 @@
     "cta": "Request a Quote",
     "visibility": "internal-capabilities-public",
     "approval": "approved-consultation-only"
+   },
+   "active": true,
+   "stripe": {
+    "productId": null,
+    "priceMonthlyId": null,
+    "priceAnnualId": null,
+    "note": "No Stripe products configured. Reconciliation requires explicit authorization; never auto-charge, auto-archive, or auto-modify subscriptions."
    }
   },
   {
@@ -488,6 +531,13 @@
     "cta": "Request a Quote",
     "visibility": "internal-capabilities-public",
     "approval": "approved-consultation-only"
+   },
+   "active": true,
+   "stripe": {
+    "productId": null,
+    "priceMonthlyId": null,
+    "priceAnnualId": null,
+    "note": "No Stripe products configured. Reconciliation requires explicit authorization; never auto-charge, auto-archive, or auto-modify subscriptions."
    }
   },
   {
@@ -556,6 +606,13 @@
     "cta": "Request a Quote",
     "visibility": "internal-capabilities-public",
     "approval": "approved-consultation-only"
+   },
+   "active": true,
+   "stripe": {
+    "productId": null,
+    "priceMonthlyId": null,
+    "priceAnnualId": null,
+    "note": "No Stripe products configured. Reconciliation requires explicit authorization; never auto-charge, auto-archive, or auto-modify subscriptions."
    }
   },
   {
@@ -570,7 +627,7 @@
     "oneTimeDisplay": "Custom Quote",
     "monthly_cents": 18300,
     "annual_upfront_cents": 168900,
-    "annual_list_cents": 219300,
+    "annual_list_cents": 219600,
     "priceDisplay": "Custom Quote",
     "recurring": "$183/month",
     "value": "One workflow, tamed.",
@@ -624,6 +681,13 @@
     "cta": "Request a Quote",
     "visibility": "internal-capabilities-public",
     "approval": "approved-consultation-only"
+   },
+   "active": true,
+   "stripe": {
+    "productId": null,
+    "priceMonthlyId": null,
+    "priceAnnualId": null,
+    "note": "No Stripe products configured. Reconciliation requires explicit authorization; never auto-charge, auto-archive, or auto-modify subscriptions."
    }
   },
   {
@@ -638,7 +702,7 @@
     "oneTimeDisplay": "Custom Quote",
     "monthly_cents": 13500,
     "annual_upfront_cents": 125000,
-    "annual_list_cents": 162400,
+    "annual_list_cents": 162000,
     "priceDisplay": "Custom Quote",
     "recurring": "$135/month",
     "value": "Know where you stand.",
@@ -692,6 +756,13 @@
     "cta": "Request a Quote",
     "visibility": "internal-capabilities-public",
     "approval": "approved-consultation-only"
+   },
+   "active": true,
+   "stripe": {
+    "productId": null,
+    "priceMonthlyId": null,
+    "priceAnnualId": null,
+    "note": "No Stripe products configured. Reconciliation requires explicit authorization; never auto-charge, auto-archive, or auto-modify subscriptions."
    }
   }
  ],
@@ -1088,138 +1159,22 @@
   "$500+/month",
   "Not Sure"
  ],
- "packages": [
+ "packagesNote": "REMOVED in v5: legacy packages[] (web-presence/business-systems/data-cloud/enterprise) and optionalServices[] deleted 2026-12-01. Dead weight with stale figures ($2,500/$5,000) that contradicted the single catalog. Legacy ?package= URLs still map via hardcoded pkgMap in intake.js.",
+ "versionHistory": [
   {
-   "id": "web-presence",
-   "name": "Web Presence",
-   "price": "$750",
-   "priceNote": "Starting at",
-   "supportPrice": "Custom Quote",
-   "target": "Professional websites and foundational digital presence for small businesses.",
-   "includes": [
-    "Professional business website (up to ~5 pages)",
-    "Mobile-responsive, accessible design",
-    "Contact / quote-request forms",
-    "Basic on-page SEO setup",
-    "Launch walkthrough & training"
-   ],
-   "upgrades": [
-    "Booking & payment flows",
-    "Blog / content sections",
-    "E-commerce integrations"
-   ],
-   "exclusions": "Excludes hosting, domain, and third-party fees. Ongoing support quoted separately."
+   "version": 4,
+   "date": "2026-12-01",
+   "note": "Public-safe single catalog: Starter one-time + monthly/annual legs, Growth/Premium Custom Quote + consultation-only. Generated pricing-public.json allowlist."
   },
   {
-   "id": "business-systems",
-   "name": "Business Systems",
-   "price": "$2,500",
-   "priceNote": "Starting at",
-   "supportPrice": "Custom Quote",
-   "target": "Custom applications, connected systems, and workflow automation.",
-   "includes": [
-    "Custom web or mobile app (scoped MVP)",
-    "1–2 core integrations with your tools",
-    "Workflow or notification automation",
-    "Testing across devices",
-    "Docs, handoff & training"
-   ],
-   "upgrades": [
-    "Additional integrations",
-    "Advanced user roles & permissions",
-    "Customer portal modules"
-   ],
-   "exclusions": "Excludes app-store fees, third-party licenses, and cloud usage. Support quoted separately."
+   "version": 5,
+   "date": "2026-12-01",
+   "note": "Promotion lifecycle fields (starts/expires/eligibility/free-months/stacking rule); intake promo-first presentation + budget defaults + annual-stacking guard. No price changes."
   },
   {
-   "id": "data-cloud",
-   "name": "Data & Cloud",
-   "price": "$5,000",
-   "priceNote": "Starting at",
-   "supportPrice": "Custom Quote",
-   "target": "Dashboards, data ingestion, cloud infrastructure, and integrated solutions.",
-   "includes": [
-    "Data pipeline from your key sources",
-    "Cloud infrastructure setup (serverless-first)",
-    "Business dashboard with core views",
-    "Monitoring, backups & recovery plan",
-    "Docs, handoff & training"
-   ],
-   "upgrades": [
-    "AI knowledge assistant",
-    "Advanced analytics & scheduled reports",
-    "Multi-environment setups"
-   ],
-   "exclusions": "Excludes cloud consumption charges and third-party data tools. Support quoted separately."
-  },
-  {
-   "id": "enterprise",
-   "name": "Enterprise Solutions",
-   "price": "Custom Quote",
-   "priceNote": "",
-   "supportPrice": "Custom Quote",
-   "target": "Complex applications, advanced integration, cloud architecture, and specialized engineering engagements.",
-   "includes": [
-    "Multi-system platform architecture",
-    "Custom scope across web, mobile, data & cloud",
-    "Security & compliance planning",
-    "Dedicated build phases with check-ins",
-    "Full docs, training & handoff"
-   ],
-   "upgrades": [
-    "Compliance support packages",
-    "Team training programs",
-    "Long-term optimization roadmap"
-   ],
-   "exclusions": "Scoped individually in a written proposal. No unlimited revisions, hosting, or guarantees unless explicitly included."
-  }
- ],
- "packagesNote": "DEPRECATED legacy package set (web-presence/business-systems/data-cloud/enterprise). Kept for backward-compat mapping only. Canonical taxonomy is services[].{starter,growth,premium}.",
- "optionalServices": [
-  {
-   "icon": "☁️",
-   "name": "Hosting & cloud management",
-   "note": "Quoted per project"
-  },
-  {
-   "icon": "🛠️",
-   "name": "Website maintenance",
-   "note": "Custom Quote"
-  },
-  {
-   "icon": "⚡",
-   "name": "Workflow automation",
-   "note": "From Business Systems"
-  },
-  {
-   "icon": "🔗",
-   "name": "Additional integrations",
-   "note": "Quoted per integration"
-  },
-  {
-   "icon": "🤖",
-   "name": "AI integrations",
-   "note": "Quoted per project"
-  },
-  {
-   "icon": "📊",
-   "name": "Dashboards & reporting",
-   "note": "From Data & Cloud"
-  },
-  {
-   "icon": "🛡️",
-   "name": "Security monitoring",
-   "note": "Custom Quote"
-  },
-  {
-   "icon": "✉️",
-   "name": "Email & notification systems",
-   "note": "Quoted per project"
-  },
-  {
-   "icon": "🚨",
-   "name": "Priority support",
-   "note": "Custom Quote"
+   "version": 5,
+   "date": "2026-12-01",
+   "note": "(amend) removed dead packages[]/optionalServices[] arrays."
   }
  ]
 }

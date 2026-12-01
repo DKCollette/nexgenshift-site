@@ -1,7 +1,7 @@
 {
  "version": "1-public",
  "generated": "2026-12-01",
- "catalogVersion": 4,
+ "catalogVersion": 5,
  "promotions": {
   "active": true,
   "id": "SBW-LAUNCH-2026",
@@ -51,7 +51,14 @@
     "pricing": "custom",
     "note": "15% OFF development. Custom-quoted — Request a Quote. Excludes AWS bills, hosting, licenses, taxes."
    }
-  ]
+  ],
+  "starts": "2026-11-01",
+  "expires": null,
+  "eligibility": "Qualifying standard small-business websites only. Custom applications, advanced integrations, and specialized functionality are separately quoted.",
+  "freeFirstMonths": 1,
+  "firstRecurring": "month-two",
+  "stacking": "First-month-free applies to monthly billing. Annual + promo combined figures are confirmed in writing with the customer — never auto-applied.",
+  "reviewBy": null
  },
  "services": [
   {
@@ -62,7 +69,7 @@
     "oneTimeDisplay": "$0",
     "monthly_cents": 27500,
     "annual_upfront_cents": 254000,
-    "annual_list_cents": 329900,
+    "annual_list_cents": 330000,
     "includes": [
      "Responsive website (essential pages)",
      "Basic design customization",
@@ -103,7 +110,7 @@
     "oneTimeDisplay": "From $199",
     "monthly_cents": 8000,
     "annual_upfront_cents": 73500,
-    "annual_list_cents": 95400,
+    "annual_list_cents": 96000,
     "includes": [
      "One simple automated workflow",
      "Basic trigger/action functionality",
@@ -225,7 +232,7 @@
     "oneTimeDisplay": "From $499",
     "monthly_cents": 22200,
     "annual_upfront_cents": 205200,
-    "annual_list_cents": 266500,
+    "annual_list_cents": 266400,
     "includes": [
      "Single data source connection",
      "Core KPI dashboard (up to 5 views)",
@@ -346,7 +353,7 @@
     "oneTimeDisplay": "Custom Quote",
     "monthly_cents": 18300,
     "annual_upfront_cents": 168900,
-    "annual_list_cents": 219300,
+    "annual_list_cents": 219600,
     "includes": [
      "One core workflow (CRM, booking, or scheduling)",
      "Contact and record management basics",
@@ -385,7 +392,7 @@
     "oneTimeDisplay": "Custom Quote",
     "monthly_cents": 13500,
     "annual_upfront_cents": 125000,
-    "annual_list_cents": 162400,
+    "annual_list_cents": 162000,
     "includes": [
      "Security review and risk checklist",
      "Access and password hygiene pass",

@@ -120,7 +120,7 @@ function starterCard(svc){
   if(!m){
     var feats0=(st.includes||[]).slice(0,5).map(function(i){return '<li>'+esc(i)+'</li>'}).join('');
     var excl0=st.excludes?'<p class="excl"><b>Not included:</b> '+esc(st.excludes)+'</p>':'';
-    return '<div class="price-card" style="display:flex;flex-direction:column"><p class="tier">STARTER</p>'
+    return '<div class="price-card" id=\'svc-'+svc.id+'\' style="display:flex;flex-direction:column"><p class="tier">STARTER</p>'
     +'<h3>'+esc(svc.name)+'</h3><p class="amt">Custom Quote</p>'
     +'<p style="font-size:.8rem;color:var(--muted)">Scoped Starter — fixed quote in writing before we build.</p>'
     +'<ul>'+feats0+'</ul>'+excl0
@@ -131,7 +131,7 @@ function starterCard(svc){
   var save=showAnnual?'<p style="font-size:.8rem;color:var(--ok,#15803d)"><b>Save '+money(m*12-a)+' /year</b> vs monthly ('+Math.round((1-a/(m*12))*100)+'% off)</p>':'<p style="font-size:.8rem;color:var(--muted)">Annual: '+money(a)+'/year — save '+money(m*12-a)+'</p>';
   var feats=(st.includes||[]).slice(0,5).map(function(i){return '<li>'+esc(i)+'</li>'}).join('');
   var excl=st.excludes?'<p class="excl"><b>Not included:</b> '+esc(st.excludes)+'</p>':'';
-  return '<div class="price-card" style="display:flex;flex-direction:column"><p class="tier">STARTER</p>'
+  return '<div class="price-card" id=\'svc-'+svc.id+'\' style="display:flex;flex-direction:column"><p class="tier">STARTER</p>'
     +'<h3>'+esc(svc.name)+'</h3><p class="amt">'+price+'</p>'+save
     +'<ul>'+feats+'</ul>'+excl
     +'<p style="margin-top:auto;padding-top:16px;display:flex;gap:8px;flex-wrap:wrap">'
@@ -148,19 +148,20 @@ function consultCard(svc){
       :'<p><a href="/start/?service='+svc.id+'&tier=premium" class="btn btn-ghost btn-sm">Book a Consultation →</a></p>';
     return '<div style="margin-bottom:10px"><b>'+esc(t.name)+'</b><ul style="margin:6px 0">'+t.benefits.map(function(b){return '<li>'+esc(b)+'</li>'}).join('')+'</ul>'+cta+'</div>';
   }).join('');
-  return '<details class="card" style="margin-bottom:14px"><summary style="font-weight:800;color:var(--plum);cursor:pointer">'+esc(svc.icon||'')+' '+esc(svc.name)+' — Growth &amp; Premium (consultation)</summary><div style="margin-top:12px">'+rows+'</div></details>';
+  return '<details class="card" id="svc-'+svc.id+'-consult" style="margin-bottom:14px"><summary style="font-weight:800;color:var(--plum);cursor:pointer">'+esc(svc.icon||'')+' '+esc(svc.name)+' — Growth &amp; Premium (consultation)</summary><div style="margin-top:12px">'+rows+'</div></details>';
 }
 function render(cfg){
   var promo=(cfg.promotions&&cfg.promotions.active)?cfg.promotions:null;
-  promoSlot.innerHTML=promo?'<div class="price-card hot" style="margin-bottom:18px;text-align:center;padding:32px 26px"><p class="tier">✦ '+esc(promo.label||'Limited-Time Offer')+'</p>'
+  promoSlot.innerHTML=promo?'<div class="price-card hot" id=\'svc-websites\' style="margin-bottom:18px;text-align:center;padding:32px 26px"><p class="tier">✦ '+esc(promo.label||'Limited-Time Offer')+'</p>'
     +'<h3>Small-Business Website — Promotional Offer</h3>'
     +'<p class="amt"><s style="color:var(--faint);font-size:1.1rem">'+esc(promo.smallBusinessWebsite.regularBuildPrice)+' build</s> <span style="color:var(--purple)">'+esc(promo.smallBusinessWebsite.promoBuildPrice)+' — FREE build</span></p>'
     +'<p style="font-size:.9rem;color:var(--muted)">Subscription <b>'+esc(promo.smallBusinessWebsite.subscriptionPerMonth)+'</b> · first month <b>'+esc(promo.smallBusinessWebsite.firstMonth)+'</b>.</p>'
     +'<p style="margin-top:14px"><a href="/start/?service=websites&tier=starter&promo='+esc(promo.id||'')+'" class="btn btn-primary btn-sm">Claim the Free Build →</a></p></div>':'';
-  cats.innerHTML='<div class="price-grid">'+cfg.services.map(starterCard).join('')+'</div>';
+  var standalone=cfg.services.filter(function(s){return s.id!=='websites';});
+  cats.innerHTML='<div class="price-grid">'+standalone.map(starterCard).join('')+'</div>';
   consult.innerHTML=cfg.services.map(consultCard).join('');
-  var totM=cfg.services.reduce(function(s,x){return s+(x.starter.monthly_cents||0)},0);
-  var totA=cfg.services.reduce(function(s,x){return s+(x.starter.annual_upfront_cents||0)},0);
+  var totM=standalone.reduce(function(s,x){return s+(x.starter.monthly_cents||0)},0);
+  var totA=standalone.reduce(function(s,x){return s+(x.starter.annual_upfront_cents||0)},0);
   savingsBox.innerHTML='<p><b>Annual saves 23% on every Starter plan.</b> All Starter annual plans combined: <b>'+money(totA)+'/year</b> vs '+money(totM*12)+'/year monthly — you keep <b>'+money(totM*12-totA)+'</b>.</p>';
   if(window.__ngsReveal)window.__ngsReveal(cats.parentNode);
 }
