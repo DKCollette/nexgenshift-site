@@ -490,6 +490,51 @@ def t_catalog_cache_fresh():
     return "feed matches catalog v%s" % d["version"]
 check("catalog-cache-fresh", t_catalog_cache_fresh)
 
+def t_approved_table_exact():
+    """CRITICAL: the 7 approved Starter pairs match exactly; savings derived, never recalculated."""
+    _, pub = get("/config/pricing-public.json")
+    svcs = {s["id"]: s["starter"] for s in json.loads(pub)["services"]}
+    table = {"automation": (8000, 73500, 22500), "webapps": (60000, 554400, 165600),
+             "mobileapps": (53000, 489700, 146300), "data": (22200, 205200, 61200),
+             "cloud": (142500, 1316700, 393300), "business": (18300, 168900, 50700),
+             "security": (13500, 125000, 37000)}
+    for sid, (m, a, sv) in table.items():
+        st = svcs[sid]
+        assert st["monthly_cents"] == m, "%s monthly %r != %r" % (sid, st["monthly_cents"], m)
+        assert st["annual_upfront_cents"] == a, "%s annual %r != %r" % (sid, st["annual_upfront_cents"], a)
+        assert st["monthly_cents"] * 12 - st["annual_upfront_cents"] == sv, "%s savings off" % sid
+    return "7 approved pairs exact; savings derived (m*12-a)"
+check("approved-table-exact", t_approved_table_exact)
+
+def t_no_duplicate_website_offering():
+    """CRITICAL: no standalone Website Development subscription card; promo is the website offering."""
+    _, pricing = get("/pricing/")
+    assert "s.id!=='websites'" in pricing or 's.id!=="websites"' in pricing, "websites exclusion missing from pricing render"
+    assert "promoSlot" in pricing and "SBW" in pricing or "Small-Business Website" in pricing, "promo banner missing"
+    assert "-consult" in pricing and "consultCard" in pricing, "websites consult capabilities missing"
+    _, pub = get("/config/pricing-public.json")
+    ids = [s["id"] for s in json.loads(pub)["services"]]
+    assert "webapps" in ids and "mobileapps" in ids, "web/mobile apps must remain"
+    return "single website offering (promo); web/mobile apps retained"
+check("no-duplicate-website-offering", t_no_duplicate_website_offering)
+
+def t_stripe_placeholders():
+    """CRITICAL: Stripe refs exist but are unconfigured; no live IDs anywhere."""
+    _, cfg = get("/config/pricing.json")
+    d = json.loads(cfg)
+    for s in d["services"]:
+        st = s.get("stripe", {})
+        for k in ("productId", "priceMonthlyId", "priceAnnualId"):
+            assert k in st, "%s missing stripe.%s" % (s["id"], k)
+            assert st[k] is None, "%s has live stripe ref %s=%r" % (s["id"], k, st[k])
+        assert s.get("active") is True, "%s not marked active" % s["id"]
+    for path in ["/pricing/", "/start/", "/", "/assets/intake.js", "/assets/tier-grid.js",
+                 "/config/pricing-public.json"]:
+        _, body = get(path)
+        assert "price_1" not in body and "prod_" not in body and "sk_live" not in body, "live stripe ref in " + path
+    return "stripe refs null across 9 services; no live IDs in public assets"
+check("stripe-placeholders", t_stripe_placeholders)
+
 passed = sum(1 for _, ok, _ in results if ok)
 print("=" * 64)
 for name, ok, detail in results:

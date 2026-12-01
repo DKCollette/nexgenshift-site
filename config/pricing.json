@@ -5,7 +5,8 @@
  "approvalStatus": "pending-admin-reapproval",
  "stripe": {
   "configured": false,
-  "note": "No Stripe product/price IDs yet. Do not create charges. Wire IDs here only after payment approval."
+  "note": "No Stripe product/price IDs yet. Do not create charges. Wire IDs here only after payment approval.",
+  "reconciliation": "pending: no product/price IDs mapped; server-side checkout validation against this catalog required before any payment integration"
  },
  "crm": {
   "configured": false,
@@ -87,7 +88,7 @@
     "oneTimeDisplay": "$0",
     "monthly_cents": 27500,
     "annual_upfront_cents": 254000,
-    "annual_list_cents": 329900,
+    "annual_list_cents": 330000,
     "priceDisplay": "$0",
     "recurring": "$50/month, first month free",
     "value": "Everything you need to get started.",
@@ -146,6 +147,13 @@
     "cta": "Request a Quote",
     "visibility": "internal-capabilities-public",
     "approval": "approved-consultation-only"
+   },
+   "active": true,
+   "stripe": {
+    "productId": null,
+    "priceMonthlyId": null,
+    "priceAnnualId": null,
+    "note": "No Stripe products configured. Reconciliation requires explicit authorization; never auto-charge, auto-archive, or auto-modify subscriptions."
    }
   },
   {
@@ -160,7 +168,7 @@
     "oneTimeDisplay": "From $199",
     "monthly_cents": 8000,
     "annual_upfront_cents": 73500,
-    "annual_list_cents": 95400,
+    "annual_list_cents": 96000,
     "priceDisplay": "From $199",
     "recurring": "$80/month",
     "value": "Everything you need to get started.",
@@ -215,6 +223,13 @@
     "cta": "Request a Quote",
     "visibility": "internal-capabilities-public",
     "approval": "approved-consultation-only"
+   },
+   "active": true,
+   "stripe": {
+    "productId": null,
+    "priceMonthlyId": null,
+    "priceAnnualId": null,
+    "note": "No Stripe products configured. Reconciliation requires explicit authorization; never auto-charge, auto-archive, or auto-modify subscriptions."
    }
   },
   {
@@ -285,6 +300,13 @@
     "cta": "Request a Quote",
     "visibility": "internal-capabilities-public",
     "approval": "approved-consultation-only"
+   },
+   "active": true,
+   "stripe": {
+    "productId": null,
+    "priceMonthlyId": null,
+    "priceAnnualId": null,
+    "note": "No Stripe products configured. Reconciliation requires explicit authorization; never auto-charge, auto-archive, or auto-modify subscriptions."
    }
   },
   {
@@ -355,6 +377,13 @@
     "cta": "Request a Quote",
     "visibility": "internal-capabilities-public",
     "approval": "approved-consultation-only"
+   },
+   "active": true,
+   "stripe": {
+    "productId": null,
+    "priceMonthlyId": null,
+    "priceAnnualId": null,
+    "note": "No Stripe products configured. Reconciliation requires explicit authorization; never auto-charge, auto-archive, or auto-modify subscriptions."
    }
   },
   {
@@ -369,7 +398,7 @@
     "oneTimeDisplay": "From $499",
     "monthly_cents": 22200,
     "annual_upfront_cents": 205200,
-    "annual_list_cents": 266500,
+    "annual_list_cents": 266400,
     "priceDisplay": "From $499",
     "recurring": "$222/month",
     "value": "Everything you need to get started.",
@@ -425,6 +454,13 @@
     "cta": "Request a Quote",
     "visibility": "internal-capabilities-public",
     "approval": "approved-consultation-only"
+   },
+   "active": true,
+   "stripe": {
+    "productId": null,
+    "priceMonthlyId": null,
+    "priceAnnualId": null,
+    "note": "No Stripe products configured. Reconciliation requires explicit authorization; never auto-charge, auto-archive, or auto-modify subscriptions."
    }
   },
   {
@@ -495,6 +531,13 @@
     "cta": "Request a Quote",
     "visibility": "internal-capabilities-public",
     "approval": "approved-consultation-only"
+   },
+   "active": true,
+   "stripe": {
+    "productId": null,
+    "priceMonthlyId": null,
+    "priceAnnualId": null,
+    "note": "No Stripe products configured. Reconciliation requires explicit authorization; never auto-charge, auto-archive, or auto-modify subscriptions."
    }
   },
   {
@@ -563,6 +606,13 @@
     "cta": "Request a Quote",
     "visibility": "internal-capabilities-public",
     "approval": "approved-consultation-only"
+   },
+   "active": true,
+   "stripe": {
+    "productId": null,
+    "priceMonthlyId": null,
+    "priceAnnualId": null,
+    "note": "No Stripe products configured. Reconciliation requires explicit authorization; never auto-charge, auto-archive, or auto-modify subscriptions."
    }
   },
   {
@@ -577,7 +627,7 @@
     "oneTimeDisplay": "Custom Quote",
     "monthly_cents": 18300,
     "annual_upfront_cents": 168900,
-    "annual_list_cents": 219300,
+    "annual_list_cents": 219600,
     "priceDisplay": "Custom Quote",
     "recurring": "$183/month",
     "value": "One workflow, tamed.",
@@ -631,6 +681,13 @@
     "cta": "Request a Quote",
     "visibility": "internal-capabilities-public",
     "approval": "approved-consultation-only"
+   },
+   "active": true,
+   "stripe": {
+    "productId": null,
+    "priceMonthlyId": null,
+    "priceAnnualId": null,
+    "note": "No Stripe products configured. Reconciliation requires explicit authorization; never auto-charge, auto-archive, or auto-modify subscriptions."
    }
   },
   {
@@ -645,7 +702,7 @@
     "oneTimeDisplay": "Custom Quote",
     "monthly_cents": 13500,
     "annual_upfront_cents": 125000,
-    "annual_list_cents": 162400,
+    "annual_list_cents": 162000,
     "priceDisplay": "Custom Quote",
     "recurring": "$135/month",
     "value": "Know where you stand.",
@@ -699,6 +756,13 @@
     "cta": "Request a Quote",
     "visibility": "internal-capabilities-public",
     "approval": "approved-consultation-only"
+   },
+   "active": true,
+   "stripe": {
+    "productId": null,
+    "priceMonthlyId": null,
+    "priceAnnualId": null,
+    "note": "No Stripe products configured. Reconciliation requires explicit authorization; never auto-charge, auto-archive, or auto-modify subscriptions."
    }
   }
  ],

@@ -152,15 +152,16 @@ function consultCard(svc){
 }
 function render(cfg){
   var promo=(cfg.promotions&&cfg.promotions.active)?cfg.promotions:null;
-  promoSlot.innerHTML=promo?'<div class="price-card hot" style="margin-bottom:18px;text-align:center;padding:32px 26px"><p class="tier">✦ '+esc(promo.label||'Limited-Time Offer')+'</p>'
+  promoSlot.innerHTML=promo?'<div class="price-card hot" id=\'svc-websites\' style="margin-bottom:18px;text-align:center;padding:32px 26px"><p class="tier">✦ '+esc(promo.label||'Limited-Time Offer')+'</p>'
     +'<h3>Small-Business Website — Promotional Offer</h3>'
     +'<p class="amt"><s style="color:var(--faint);font-size:1.1rem">'+esc(promo.smallBusinessWebsite.regularBuildPrice)+' build</s> <span style="color:var(--purple)">'+esc(promo.smallBusinessWebsite.promoBuildPrice)+' — FREE build</span></p>'
     +'<p style="font-size:.9rem;color:var(--muted)">Subscription <b>'+esc(promo.smallBusinessWebsite.subscriptionPerMonth)+'</b> · first month <b>'+esc(promo.smallBusinessWebsite.firstMonth)+'</b>.</p>'
     +'<p style="margin-top:14px"><a href="/start/?service=websites&tier=starter&promo='+esc(promo.id||'')+'" class="btn btn-primary btn-sm">Claim the Free Build →</a></p></div>':'';
-  cats.innerHTML='<div class="price-grid">'+cfg.services.map(starterCard).join('')+'</div>';
+  var standalone=cfg.services.filter(function(s){return s.id!=='websites';});
+  cats.innerHTML='<div class="price-grid">'+standalone.map(starterCard).join('')+'</div>';
   consult.innerHTML=cfg.services.map(consultCard).join('');
-  var totM=cfg.services.reduce(function(s,x){return s+(x.starter.monthly_cents||0)},0);
-  var totA=cfg.services.reduce(function(s,x){return s+(x.starter.annual_upfront_cents||0)},0);
+  var totM=standalone.reduce(function(s,x){return s+(x.starter.monthly_cents||0)},0);
+  var totA=standalone.reduce(function(s,x){return s+(x.starter.annual_upfront_cents||0)},0);
   savingsBox.innerHTML='<p><b>Annual saves 23% on every Starter plan.</b> All Starter annual plans combined: <b>'+money(totA)+'/year</b> vs '+money(totM*12)+'/year monthly — you keep <b>'+money(totM*12-totA)+'</b>.</p>';
   if(window.__ngsReveal)window.__ngsReveal(cats.parentNode);
 }
