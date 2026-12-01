@@ -117,6 +117,16 @@ function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
 function money(c){return '$'+Number(c/100).toLocaleString()}
 function starterCard(svc){
   var st=svc.starter, m=st.monthly_cents, a=st.annual_upfront_cents;
+  if(!m){
+    var feats0=(st.includes||[]).slice(0,5).map(function(i){return '<li>'+esc(i)+'</li>'}).join('');
+    var excl0=st.excludes?'<p class="excl"><b>Not included:</b> '+esc(st.excludes)+'</p>':'';
+    return '<div class="price-card" style="display:flex;flex-direction:column"><p class="tier">STARTER</p>'
+    +'<h3>'+esc(svc.name)+'</h3><p class="amt">Custom Quote</p>'
+    +'<p style="font-size:.8rem;color:var(--muted)">Scoped Starter — fixed quote in writing before we build.</p>'
+    +'<ul>'+feats0+'</ul>'+excl0
+    +'<p style="margin-top:auto;padding-top:16px;display:flex;gap:8px;flex-wrap:wrap">'
+    +'<a href="/start/?service='+svc.id+'&tier=starter&bill=monthly" class="btn btn-primary btn-sm" style="flex:1;justify-content:center">Choose Starter →</a></p></div>';
+  }
   var price=showAnnual?money(a)+'<span style="font-size:.85rem;color:var(--muted)"> /year</span>':money(m)+'<span style="font-size:.85rem;color:var(--muted)"> /month</span>';
   var save=showAnnual?'<p style="font-size:.8rem;color:var(--ok,#15803d)"><b>Save '+money(m*12-a)+' /year</b> vs monthly ('+Math.round((1-a/(m*12))*100)+'% off)</p>':'<p style="font-size:.8rem;color:var(--muted)">Annual: '+money(a)+'/year — save '+money(m*12-a)+'</p>';
   var feats=(st.includes||[]).slice(0,5).map(function(i){return '<li>'+esc(i)+'</li>'}).join('');

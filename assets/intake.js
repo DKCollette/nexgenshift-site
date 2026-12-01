@@ -15,12 +15,19 @@ function chipStyle(el,on){el.style.border=on?"1px solid var(--purple)":"1px soli
 function note(msg){var n=$("preselectNote");if(!n)return;if(n.style.display==="block"&&n.textContent)n.textContent+=" · "+msg;else n.textContent="✓ "+msg;n.style.display="block";}
 function wizErr(t){var e=$("wizError");if(!e)return;if(!t){e.style.display="none";e.textContent="";return;}e.textContent=t;e.style.display="block";}
 
+function svcLabel(s){
+  var st=(s&&s.starter)||{};
+  if(st.monthly_cents)return "from $"+Math.round(st.monthly_cents/100).toLocaleString()+"/mo";
+  if(st.oneTimeDisplay&&st.oneTimeDisplay!=="Custom Quote")return "from "+st.oneTimeDisplay+" one-time";
+  if(typeof st.oneTime==="number")return "from $"+st.oneTime.toLocaleString()+" one-time";
+  return "Custom Quote";
+}
 function renderServices(){
   var box=$("svcGrid");box.innerHTML="";
   CAT.services.forEach(function(s){
     var d=document.createElement("div");d.className="spick"+(S.service===s.id?" sel":"");d.tabIndex=0;
     d.setAttribute("role","radio");d.setAttribute("aria-checked",S.service===s.id?"true":"false");
-    d.innerHTML="<b>"+esc(s.name)+"</b><br><small style=\"color:var(--muted)\">from "+esc((s.starter&&s.starter.priceDisplay)||"Custom Quote")+"</small>";
+    d.innerHTML="<b>"+esc(s.name)+"</b><br><small style=\"color:var(--muted)\">"+esc(svcLabel(s))+"</small>";
     function pick(){S.service=s.id;S.tier=null;S.upgrades={};renderServices();renderTiers();renderCustomize();}
     d.onclick=pick;d.onkeydown=function(e){if(e.key===" "||e.key==="Enter"){e.preventDefault();pick();}};
     box.appendChild(d);
@@ -42,12 +49,14 @@ function renderTiers(skipSvc){
     var t=s[k];var d=document.createElement("div");
     d.className="tpick"+(S.tier===k?" sel":"")+(k==="growth"?" hot":"");d.tabIndex=0;
     d.setAttribute("role","radio");d.setAttribute("aria-checked",S.tier===k?"true":"false");
-    var sub=t.priceDisplay;
-    if(t.consultation)sub="Custom Quote — consultation";
-    var legs="";
-    if(k==="starter"&&t.monthly_cents)legs="<br><small style=\"color:var(--muted)\">+"+"$"+Math.round(t.monthly_cents/100)+"/mo subscription</small>";
-    if(t.recurring&&k!=="starter")legs="<br><small style=\"color:var(--muted)\">"+esc(t.recurring)+"</small>";
-    else if(t.recurring&&k==="starter"&&t.oneTime===0)legs="<br><small style=\"color:var(--muted)\">"+esc(t.recurring)+"</small>";
+    var sub, legs="";
+    if(k==="starter"&&t.monthly_cents){
+      sub="$"+Math.round(t.monthly_cents/100).toLocaleString()+" /month";
+      if(t.annual_upfront_cents)legs="<br><small style=\"color:var(--muted)\">or $"+Math.round(t.annual_upfront_cents/100).toLocaleString()+" /year (save 23%)</small>";
+      if(S.service==="websites"&&t.oneTime===0)legs+="<br><small style=\"color:var(--muted)\">$0 build · $50/mo, first month free</small>";
+      else if(typeof t.oneTime==="number")legs+="<br><small style=\"color:var(--muted)\">+ $"+t.oneTime.toLocaleString()+" one-time setup</small>";
+      else if(t.oneTimeDisplay&&t.oneTimeDisplay!=="Custom Quote")legs+="<br><small style=\"color:var(--muted)\">+ "+esc(t.oneTimeDisplay)+" one-time</small>";
+    } else { sub=t.priceDisplay; if(t.consultation)sub="Custom Quote — consultation"; if(t.recurring)legs="<br><small style=\"color:var(--muted)\">"+esc(t.recurring)+"</small>"; }
     d.innerHTML="<h4>"+esc(t.name)+"</h4><div class=\"amt\">"+esc(sub)+"</div>"+legs+"<small>"+esc(t.value||"")+"</small>";
     function pick(){S.tier=k;S.upgrades={};S.notSure=false;renderTiers();renderCustomize();}
     d.onclick=pick;d.onkeydown=function(e){if(e.key===" "||e.key==="Enter"){e.preventDefault();pick();}};
@@ -97,16 +106,15 @@ function renderGoals(){
   });
 }
 function estimate(){
-  /* Preliminary ONLY: approved Starter legs; Growth/Premium + guidance/Custom-Quote paths are never numeric. */
+  /* Preliminary ONLY: approved Starter legs; Growth/Premium + guidance paths are never numeric. */
   var t=tier();if(!t||S.service==="__guidance")return {text:"Custom Quote",numeric:false};
   if(S.service==="websites"&&S.tier==="starter")return {text:"$0 build + $50/month (first month free) — preliminary",numeric:false,promo:true};
-  if(t.consultation||t.priceDisplay==="Custom Quote")return {text:"Custom Quote — preliminary (fixed quote in writing)",numeric:false};
+  if(t.consultation)return {text:"Custom Quote — preliminary (fixed quote in writing)",numeric:false};
   var parts=[];
+  if(t.monthly_cents)parts.push("$"+Math.round(t.monthly_cents/100).toLocaleString()+"/mo subscription");
   if(typeof t.oneTime==="number")parts.push("From $"+t.oneTime.toLocaleString()+" one-time");
   else if(t.oneTimeDisplay&&t.oneTimeDisplay!=="Custom Quote")parts.push(t.oneTimeDisplay+" one-time");
-  if(t.monthly_cents)parts.push("$"+Math.round(t.monthly_cents/100)+"/mo subscription");
   if(parts.length)return {text:parts.join(" + ")+" — preliminary",numeric:true,base:(typeof t.oneTime==="number"?t.oneTime:null)};
-  if(typeof t.price==="number")return {text:"From $"+t.price.toLocaleString()+" one-time — preliminary",numeric:true,base:t.price};
   return {text:"Custom Quote — preliminary",numeric:false};
 }
 /* Checkout mode: ?checkout=1 on a Starter preselect offers a server-priced
