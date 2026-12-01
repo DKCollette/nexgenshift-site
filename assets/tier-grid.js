@@ -21,16 +21,10 @@
     if (tierKey === "starter" && tier.promoId && promo && svc.id === "websites" && promo.smallBusinessWebsite) {
       var sbw = promo.smallBusinessWebsite;
       head = '<s style="color:var(--faint)">' + esc(sbw.regularBuildPrice) + ' build</s> <span style="color:var(--purple)">' + esc(sbw.promoBuildPrice) + ' build</span>';
-      /* Promo math is anchored to the $50/mo promo subscription (50 x 12 x 0.77 = $462/yr) —
-         the $275/mo catalog leg is a non-promo reference and must not set the promo annual. */
-      var promoMo = 50;
-      var sbwTxt = String(sbw.subscriptionPerMonth || "");
-      var mSub = sbwTxt.match(/\$ ?([\d,]+)/);
-      if (mSub) promoMo = parseInt(mSub[1].replace(/,/g, ""), 10) || promoMo;
-      var promoYr = Math.round(promoMo * 12 * 0.77);
+      /* No annual figure on the promo card: first-month-free applies to monthly billing;
+         any annual + promo combination is confirmed in writing, never auto-applied. */
       sub = '<p class="tier" style="margin:6px 0 0">&#10022; ' + esc(promo.label || 'Limited-Time Offer') + '</p>'
         + '<p style="font-size:.8rem;color:var(--muted)">' + esc(sbw.subscriptionPerMonth) + ' &middot; <b>first month FREE</b> &middot; billing from month two</p>';
-      sub += '<p style="font-size:.8rem;color:var(--muted)">Annual option: $' + promoYr.toLocaleString() + ' /year (save 23%)</p>';
     }
     if (tier.consultation) sub += '<p style="font-size:.8rem;color:var(--muted)">Consultation required &mdash; fixed quote in writing.</p>';
     var promoParam = (tier.promoId && promo) ? "&promo=" + encodeURIComponent(promo.id) : "";
