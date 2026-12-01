@@ -11,6 +11,7 @@
     if (tier.monthly_cents) {
       amt = "$" + Math.round(tier.monthly_cents / 100).toLocaleString() + " /month";
       if (tier.annual_upfront_cents) extra += '<p style="font-size:.8rem;color:var(--muted)">or $' + Math.round(tier.annual_upfront_cents / 100).toLocaleString() + ' /year</p>';
+      rec = ""; /* monthly head already states the rate — never repeat it */
     }
     if (tierKey === "starter" && tier.promoId && promo && svc.id === "websites" && promo.smallBusinessWebsite) {
       var sbw = promo.smallBusinessWebsite;

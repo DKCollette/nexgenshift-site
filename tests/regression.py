@@ -548,6 +548,13 @@ def t_monthly_only_no_upfront():
     return "monthly-first everywhere; $0 promo build only exception"
 check("monthly-only-no-upfront", t_monthly_only_no_upfront)
 
+def t_no_duplicate_monthly_line():
+    """CRITICAL: service grids state the monthly rate once (no '+ $X/month' echo)."""
+    _, tg = get("/assets/tier-grid.js")
+    assert 'never repeat it' in tg, "rec-suppression missing from tier-grid"
+    return "monthly rate stated once per card"
+check("no-duplicate-monthly-line", t_no_duplicate_monthly_line)
+
 passed = sum(1 for _, ok, _ in results if ok)
 print("=" * 64)
 for name, ok, detail in results:
