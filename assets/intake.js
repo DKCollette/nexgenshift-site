@@ -313,7 +313,7 @@ function preselect(){
   if(notes.length)note(notes.join(" · "));
   if(S.billing)note("Billing preference: "+S.billing+" (from pricing page)");
 }
-fetch("/config/pricing.json").then(function(r){return r.json();}).then(function(cfg){
+fetch("/config/pricing.json?v=5").then(function(r){return r.json();}).then(function(cfg){
   CAT=cfg;
   $("budgetOnce").innerHTML=(cfg.budgetsOnce||[]).map(function(b){return "<option>"+esc(b)+"</option>";}).join("");
   $("budgetMonthly").innerHTML=(cfg.budgetsMonthly||[]).map(function(b){return "<option>"+esc(b)+"</option>";}).join("");

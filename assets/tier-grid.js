@@ -33,7 +33,7 @@
   function render() {
     var grids = document.querySelectorAll("[data-tier-grid]");
     if (!grids.length) return;
-    fetch("/config/pricing.json").then(function (r) { return r.json(); }).then(function (cfg) {
+    fetch("/config/pricing.json?v=5").then(function (r) { return r.json(); }).then(function (cfg) {
       var promo = (cfg.promotions && cfg.promotions.active) ? cfg.promotions : null;
       var byId = {};
       (cfg.services || []).forEach(function (s) { byId[s.id] = s; });
