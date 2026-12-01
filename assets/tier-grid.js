@@ -12,10 +12,8 @@
       head = "$" + Math.round(tier.monthly_cents / 100).toLocaleString() + " /month";
       /* Annual always shown with 23% savings label (same plan, one upfront payment for 12 months). */
       if (tier.annual_upfront_cents) sub += '<p style="font-size:.8rem;color:var(--muted)">or ' + moneyYr(tier.annual_upfront_cents) + ' /year (save 23%)</p>';
-      if (svc.id === "websites" && tier.oneTime === 0) sub += '<p style="font-size:.8rem;color:var(--muted)">$0 build · $50/mo, first month free</p>';
-      else if (typeof tier.oneTime === "number") sub += '<p style="font-size:.8rem;color:var(--muted)">+ $' + tier.oneTime.toLocaleString() + ' one-time setup</p>';
-      /* No recurring fallback here: the $X /month headline already IS the subscription,
-         so echoing tier.recurring would print the same figure twice (e.g. +$183/mo under $183/mo). */
+      /* Monthly-only: no setup line on service cards — build is covered by
+         the subscription (websites $0 build is part of the promo block below). */
     } else {
       head = tier.consultation ? "Custom Quote \u2014 consultation" : tier.priceDisplay;
       if (tier.recurring) sub = '<p style="font-size:.8rem;color:var(--muted)">+ ' + esc(tier.recurring) + "</p>";
@@ -23,9 +21,16 @@
     if (tierKey === "starter" && tier.promoId && promo && svc.id === "websites" && promo.smallBusinessWebsite) {
       var sbw = promo.smallBusinessWebsite;
       head = '<s style="color:var(--faint)">' + esc(sbw.regularBuildPrice) + ' build</s> <span style="color:var(--purple)">' + esc(sbw.promoBuildPrice) + ' build</span>';
+      /* Promo math is anchored to the $50/mo promo subscription (50 x 12 x 0.77 = $462/yr) —
+         the $275/mo catalog leg is a non-promo reference and must not set the promo annual. */
+      var promoMo = 50;
+      var sbwTxt = String(sbw.subscriptionPerMonth || "");
+      var mSub = sbwTxt.match(/\$ ?([\d,]+)/);
+      if (mSub) promoMo = parseInt(mSub[1].replace(/,/g, ""), 10) || promoMo;
+      var promoYr = Math.round(promoMo * 12 * 0.77);
       sub = '<p class="tier" style="margin:6px 0 0">&#10022; ' + esc(promo.label || 'Limited-Time Offer') + '</p>'
         + '<p style="font-size:.8rem;color:var(--muted)">' + esc(sbw.subscriptionPerMonth) + ' &middot; <b>first month FREE</b> &middot; billing from month two</p>';
-      if (tier.monthly_cents) sub += '<p style="font-size:.8rem;color:var(--muted)">Annual option: ' + moneyYr(tier.annual_upfront_cents || tier.monthly_cents * 12 * 0.77) + ' /year (save 23%)</p>';
+      sub += '<p style="font-size:.8rem;color:var(--muted)">Annual option: $' + promoYr.toLocaleString() + ' /year (save 23%)</p>';
     }
     if (tier.consultation) sub += '<p style="font-size:.8rem;color:var(--muted)">Consultation required &mdash; fixed quote in writing.</p>';
     var promoParam = (tier.promoId && promo) ? "&promo=" + encodeURIComponent(promo.id) : "";
@@ -40,7 +45,7 @@
   function render() {
     var grids = document.querySelectorAll("[data-tier-grid]");
     if (!grids.length) return;
-    fetch("/config/pricing.json?v=5").then(function (r) { return r.json(); }).then(function (cfg) {
+    fetch("/config/pricing.json?v20261201i").then(function (r) { return r.json(); }).then(function (cfg) {
       var promo = (cfg.promotions && cfg.promotions.active) ? cfg.promotions : null;
       var byId = {};
       (cfg.services || []).forEach(function (s) { byId[s.id] = s; });

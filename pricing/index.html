@@ -165,11 +165,11 @@ function render(cfg){
   savingsBox.innerHTML='<p><b>Annual saves 23% on every Starter plan.</b> All Starter annual plans combined: <b>'+money(totA)+'/year</b> vs '+money(totM*12)+'/year monthly — you keep <b>'+money(totM*12-totA)+'</b>.</p>';
   if(window.__ngsReveal)window.__ngsReveal(cats.parentNode);
 }
-fetch('/config/pricing-public.json?v=5').then(function(r){if(!r.ok)throw 0;return r.json()}).then(render).catch(function(){cats.innerHTML='<p style="color:var(--muted)">Pricing is temporarily unavailable — please <a href="/start/">contact us</a> for current packages.</p>';});
+fetch('/config/pricing-public.json?v20261201i').then(function(r){if(!r.ok)throw 0;return r.json()}).then(render).catch(function(){cats.innerHTML='<p style="color:var(--muted)">Pricing is temporarily unavailable — please <a href="/start/">contact us</a> for current packages.</p>';});
 if(tgl){tgl.addEventListener('click',function(){showAnnual=!showAnnual;
 tgl.setAttribute('aria-pressed',showAnnual?'true':'false');
 tgl.textContent=showAnnual?'Annual ✓ · Click for Monthly':'Monthly ✓ · Click for Annual (save 23%)';
-fetch('/config/pricing-public.json?v=5').then(function(r){return r.json()}).then(render).catch(function(){});});}
+fetch('/config/pricing-public.json?v20261201i').then(function(r){return r.json()}).then(render).catch(function(){});});}
 })();
 </script>
 

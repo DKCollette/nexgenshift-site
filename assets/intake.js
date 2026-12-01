@@ -23,8 +23,6 @@ function svcLabel(s, html){
     return sbw.promoBuildPrice+' build promo · '+sbw.subscriptionPerMonth+', first month FREE';
   }
   if(st.monthly_cents)return "from $"+Math.round(st.monthly_cents/100).toLocaleString()+"/mo";
-  if(st.oneTimeDisplay&&st.oneTimeDisplay!=="Custom Quote")return "from "+st.oneTimeDisplay+" one-time";
-  if(typeof st.oneTime==="number")return "from $"+st.oneTime.toLocaleString()+" one-time";
   return "Custom Quote";
 }
 function renderServices(){
@@ -313,7 +311,7 @@ function preselect(){
   if(notes.length)note(notes.join(" · "));
   if(S.billing)note("Billing preference: "+S.billing+" (from pricing page)");
 }
-fetch("/config/pricing.json?v=5").then(function(r){return r.json();}).then(function(cfg){
+fetch("/config/pricing.json?v20261201i").then(function(r){return r.json();}).then(function(cfg){
   CAT=cfg;
   $("budgetOnce").innerHTML=(cfg.budgetsOnce||[]).map(function(b){return "<option>"+esc(b)+"</option>";}).join("");
   $("budgetMonthly").innerHTML=(cfg.budgetsMonthly||[]).map(function(b){return "<option>"+esc(b)+"</option>";}).join("");
