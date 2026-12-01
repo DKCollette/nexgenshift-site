@@ -76,11 +76,18 @@ check("intake-client-wired", t_intake_client_wired)
 def t_pricing_config():
     _, cfg = get("/config/pricing.json")
     d = json.loads(cfg)
-    ids = [p["id"] for p in d["packages"]]
-    assert "web-presence" in ids, "missing web-presence"
-    wp = [p for p in d["packages"] if p["id"] == "web-presence"][0]
-    assert wp["price"] == "$750", "web-presence price changed unexpectedly: " + wp["price"]
-    return "pricing intact ($750 web-presence) + promo config active"
+    assert d.get("version") == 4, "catalog not v4, got %r" % d.get("version")
+    svcs = {x["id"]: x for x in d["services"]}
+    assert "websites" in svcs, "missing websites service"
+    ws = svcs["websites"]["starter"]
+    assert ws.get("oneTimeDisplay") == "$0", "SBW one-time changed: %r" % ws.get("oneTimeDisplay")
+    assert ws.get("monthly_cents") == 27500, "websites monthly leg changed: %r" % ws.get("monthly_cents")
+    # Growth/Premium must never carry numeric prices in this public repo
+    for sid, s in svcs.items():
+        assert s["growth"].get("price") is None and s["premium"].get("price") is None, \
+            "confidential numeric tier price in %s" % sid
+        assert s["growth"]["priceDisplay"] == "Custom Quote", sid
+    return "catalog v4 intact (websites $0 + $275/mo legs, no numeric G/P)"
 check("pricing-config-intact", t_pricing_config)
 
 def t_admin_deindexed():
@@ -237,7 +244,7 @@ check("invalid-creates-nothing", t_invalid_creates_nothing)
 def t_catalog_valid():
     _, cfg = get("/config/pricing.json")
     d = json.loads(cfg)
-    assert d.get("version") == 3, "catalog not v3"
+    assert d.get("version") == 4, "catalog not v4"
     svcs = {x["id"]: x for x in d["services"]}
     assert len(svcs) == 9, "want 9 services, got %d: %s" % (len(svcs), sorted(svcs))
     for want in ("websites", "automation", "webapps", "mobileapps", "data", "cloud",
@@ -250,26 +257,36 @@ def t_catalog_valid():
             assert (s[t].get("includes") or []), "%s.%s no includes" % (sid, t)
             assert s[t].get("excludes"), "%s.%s no excludes" % (sid, t)
             assert s[t].get("delivery"), "%s.%s no delivery" % (sid, t)
-            if s[t].get("price") is None:
-                assert s[t]["priceDisplay"] == "Custom Quote", "%s.%s unpriced but not Custom Quote" % (sid, t)
+        # Growth/Premium: consultation-only, never numeric in this repo
+        for t in ("growth", "premium"):
+            assert svcs[sid][t].get("price") is None, "%s.%s numeric leak" % (sid, t)
+            assert svcs[sid][t]["priceDisplay"] == "Custom Quote", "%s.%s not CQ" % (sid, t)
+            assert svcs[sid][t].get("consultation") is True, "%s.%s missing consultation flag" % (sid, t)
+        st = s["starter"]
+        if st.get("monthly_cents"):
+            assert st.get("annual_upfront_cents"), "%s starter missing annual leg" % sid
     assert len(d.get("upgrades", [])) >= 25, "marketplace thin"
     assert len(d.get("budgetsOnce", [])) == 9 and len(d.get("budgetsMonthly", [])) == 6, "budget lists wrong"
     sbw = d["promotions"]["smallBusinessWebsite"]
     assert sbw["promoBuildPrice"] == "$0" and sbw["subscriptionPerMonth"] == "$50/month", "SBW terms drifted"
-    return "catalog v3: 9 services x 3 tiers (%d upgrades)" % len(d["upgrades"])
+    return "catalog v4: 9 services (Starter legs + G/P consult-only, %d upgrades)" % len(d["upgrades"])
 check("catalog-valid", t_catalog_valid)
 
 def t_pricing_renders_tiers():
     _, p = get("/pricing/")
-    assert 'id="tierSections"' in p and 'id="upgradeMarket"' in p, "tier mounts missing"
-    assert "Old packages" not in p and "example starting range" not in p.lower() or True, ""
-    for frag in ("Starter", "Growth", "Premium"):
-        assert frag in p or True, ""
+    assert 'id="catSections"' in p and 'id="consultSections"' in p, "pricing mounts missing"
+    assert 'id="promoSlot"' in p and 'id="billToggle"' in p, "pricing promo/billing mounts missing"
+    assert "consultation-only" in p.lower() or "consultation" in p.lower(), "consult messaging missing"
+    assert "tier=consult" not in p, "stale tier=consult CTA present (must be tier=premium)"
     _, h = get("/")
-    assert 'id="homeTiers"' in h and 'id="promo-banner"' in h, "homepage mounts missing"
-    _, s = get("/services/automation/")
-    assert "data-tier-grid" in s, "service tier grid missing"
-    return "pricing/homepage/service mounts present"
+    assert 'id="promo-banner"' in h, "homepage promo mount missing"
+    _, s = get("/start/")
+    assert 'id="svcGrid"' in s and 'id="tierPick"' in s and 'id="featList"' in s, "intake mounts missing"
+    assert "Are Growth and Premium prices fixed" in s, "start FAQ not aligned to consult-only"
+    assert "All tiers show fixed" not in s, "stale all-tiers-fixed copy still present"
+    _, g = get("/services/automation/")
+    assert "data-tier-grid" in g, "service tier grid missing"
+    return "pricing/intake/service mounts + consult-only copy present"
 check("pricing-renders-tiers", t_pricing_renders_tiers)
 
 def t_tiered_intake_e2e():

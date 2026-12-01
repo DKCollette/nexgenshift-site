@@ -1,1050 +1,1225 @@
 {
-  "$comment": "CENTRAL PRICING CATALOG \u2014 single source of truth (v3: 9 services x 3 tiers). Pages + intake render from this file. Nothing here creates charges; all billing is manual until a payment system is approved. Tiers with price:null show Custom Quote \u2014 never invent prices. Set promotions.active=false to end promo site-wide.",
-  "version": 3,
-  "promotions": {
-    "active": true,
-    "id": "SBW-LAUNCH-2026",
-    "label": "Limited-Time Offer",
-    "smallBusinessWebsite": {
-      "appliesTo": "Qualifying standard small-business websites only. Excludes custom applications, extensive integrations, specialized functionality, and complex development (separately priced).",
-      "regularBuildPrice": "$750",
-      "promoBuildPrice": "$0",
-      "promoBuildNote": "FREE promotional build",
-      "subscriptionPerMonth": "$50/month",
-      "firstMonth": "FREE",
-      "billingNote": "First subscription month free. First recurring payment starts in month two, measured from website launch / subscription activation."
-    },
-    "serviceDiscounts": [
-      {
-        "key": "automation",
-        "name": "Workflow Automation",
-        "discountPct": 25,
-        "pricing": "custom",
-        "note": "25% OFF development. Custom-quoted \u2014 Request a Quote. Excludes AWS bills, hosting, third-party fees, licenses, taxes, subscriptions."
-      },
-      {
-        "key": "apps",
-        "name": "Web & Mobile App Development",
-        "discountPct": 20,
-        "pricing": "custom",
-        "note": "20% OFF development. Custom-quoted \u2014 Request a Quote. Excludes app-store fees, third-party licenses, cloud usage, taxes."
-      },
-      {
-        "key": "data",
-        "name": "Data Analytics & Dashboards",
-        "discountPct": 20,
-        "pricing": "custom",
-        "note": "20% OFF development. Custom-quoted \u2014 Request a Quote. Excludes cloud consumption, third-party data tools, taxes."
-      },
-      {
-        "key": "integrations",
-        "name": "Custom Integrations",
-        "discountPct": 20,
-        "pricing": "custom",
-        "note": "20% OFF development. Custom-quoted \u2014 Request a Quote. Excludes third-party licenses and usage fees, taxes."
-      },
-      {
-        "key": "cloud-security",
-        "name": "Cloud Infrastructure & Security",
-        "discountPct": 15,
-        "pricing": "custom",
-        "note": "15% OFF development. Custom-quoted \u2014 Request a Quote. Excludes AWS bills, hosting, licenses, taxes."
-      }
-    ]
+ "$comment": "AUTHORITATIVE PRICING CATALOG v4 (public-safe). Single source of truth. Growth/Premium carry NO numeric prices in this repo (Custom Quote + consultation-only) because every file here ships publicly on GitHub Pages. True internal price book (if any) lives outside this repo. Starter shows BOTH one-time dev fee AND monthly/annual subscription legs. Nothing here creates charges; billing is manual until a payment system is approved. Set promotions.active=false to end promo site-wide.",
+ "version": 4,
+ "lastUpdated": "2026-12-01",
+ "approvalStatus": "pending-admin-reapproval",
+ "stripe": {
+  "configured": false,
+  "note": "No Stripe product/price IDs yet. Do not create charges. Wire IDs here only after payment approval."
+ },
+ "crm": {
+  "configured": false,
+  "note": "No CRM wired."
+ },
+ "comms": {
+  "customerConfirmationEmail": false,
+  "internalIntakeNotification": "aws-receiver-only",
+  "note": "Intake posts to AWS receiver; no confirmation/notification email templates in repo."
+ },
+ "promotions": {
+  "active": true,
+  "id": "SBW-LAUNCH-2026",
+  "label": "Limited-Time Offer",
+  "smallBusinessWebsite": {
+   "appliesTo": "Qualifying standard small-business websites only. Excludes custom applications, extensive integrations, specialized functionality, and complex development (separately priced).",
+   "regularBuildPrice": "$750",
+   "promoBuildPrice": "$0",
+   "promoBuildNote": "FREE promotional build",
+   "subscriptionPerMonth": "$50/month",
+   "firstMonth": "FREE",
+   "billingNote": "First subscription month free. First recurring payment starts in month two, measured from website launch / subscription activation."
   },
-  "services": [
-    {
-      "id": "websites",
-      "name": "Website Development",
-      "tagline": "Fast, accessible sites that rank and convert.",
-      "starter": {
-        "name": "Starter \u2014 Build Your Foundation",
-        "price": 0,
-        "priceDisplay": "$0",
-        "promoId": "SBW-LAUNCH-2026",
-        "regularPrice": "$750",
-        "recurring": "$50/month, first month free",
-        "value": "Everything you need to get started.",
-        "includes": [
-          "Responsive website (essential pages)",
-          "Basic design customization",
-          "Contact form",
-          "Basic SEO setup"
-        ],
-        "delivery": "Standard delivery",
-        "cta": "Claim the Free Build",
-        "excludes": "Excludes hosting, domain, and third-party fees. Ongoing support quoted separately."
-      },
-      "growth": {
-        "name": "Growth \u2014 Expand Your Capabilities",
-        "price": 2500,
-        "priceDisplay": "From $2,500",
-        "value": "More capabilities as your business grows.",
-        "includes": [
-          "Additional pages",
-          "More advanced design",
-          "Appointment booking",
-          "CMS capabilities",
-          "Additional forms",
-          "Basic business integrations"
-        ],
-        "delivery": "Standard delivery",
-        "cta": "Request a Quote",
-        "excludes": "Excludes hosting, domain, third-party fees, and ongoing support unless listed."
-      },
-      "premium": {
-        "name": "Premium \u2014 Unlock Your Full Potential",
-        "price": 7500,
-        "priceDisplay": "From $7,500",
-        "value": "Powerful, intelligent solutions built around your vision.",
-        "includes": [
-          "AI chatbot",
-          "Customer portals",
-          "Custom integrations",
-          "E-commerce",
-          "Advanced automation",
-          "Personalized experiences",
-          "Advanced reporting"
-        ],
-        "delivery": "Scoped timeline",
-        "cta": "Request a Quote",
-        "excludes": "Excludes hosting, domain, third-party integrations, licenses, and ongoing support unless listed."
-      }
-    },
-    {
-      "id": "automation",
-      "name": "Workflow Automation",
-      "tagline": "Remove manual steps from quotes, onboarding, follow-ups, reporting.",
-      "starter": {
-        "name": "Starter \u2014 Build Your Foundation",
-        "price": 199,
-        "priceDisplay": "From $199",
-        "value": "Everything you need to get started.",
-        "includes": [
-          "One simple automated workflow",
-          "Basic trigger/action functionality",
-          "Basic setup and testing"
-        ],
-        "delivery": "Standard delivery",
-        "cta": "Start Inquiry",
-        "excludes": "Excludes third-party licenses, usage fees, and ongoing support unless listed."
-      },
-      "growth": {
-        "name": "Growth \u2014 Expand Your Capabilities",
-        "price": 1200,
-        "priceDisplay": "From $1,200",
-        "value": "More capabilities as your business grows.",
-        "includes": [
-          "Multiple workflow steps",
-          "Conditional logic",
-          "Multiple application connections",
-          "Scheduled automation",
-          "Error notifications"
-        ],
-        "delivery": "Standard delivery",
-        "cta": "Request a Quote",
-        "excludes": "Excludes third-party licenses, usage fees, and ongoing support unless listed."
-      },
-      "premium": {
-        "name": "Premium \u2014 Unlock Your Full Potential",
-        "price": 5000,
-        "priceDisplay": "From $5,000",
-        "value": "Powerful, intelligent solutions built around your vision.",
-        "includes": [
-          "AI-assisted workflows",
-          "Custom agents",
-          "Advanced business integrations",
-          "Complex orchestration",
-          "Monitoring and reporting"
-        ],
-        "delivery": "Scoped timeline",
-        "cta": "Request a Quote",
-        "excludes": "Excludes third-party licenses, usage fees, and ongoing support unless listed."
-      }
-    },
-    {
-      "id": "webapps",
-      "name": "Web Applications",
-      "tagline": "Custom portals, tools, and systems for how you operate.",
-      "starter": {
-        "name": "Starter \u2014 Build Your Foundation",
-        "price": 799,
-        "priceDisplay": "From $799",
-        "value": "Everything you need to get started.",
-        "includes": [
-          "Limited-scope functional MVP",
-          "Basic UI",
-          "One core business function",
-          "Basic deployment"
-        ],
-        "delivery": "Standard delivery",
-        "cta": "Start Inquiry",
-        "excludes": "Excludes hosting, third-party licenses, app-store fees, and ongoing support unless listed."
-      },
-      "growth": {
-        "name": "Growth \u2014 Expand Your Capabilities",
-        "price": 3500,
-        "priceDisplay": "From $3,500",
-        "value": "More capabilities as your business grows.",
-        "includes": [
-          "User authentication",
-          "Persistent database",
-          "Multiple workflows",
-          "Dashboards",
-          "API integrations"
-        ],
-        "delivery": "Standard delivery",
-        "cta": "Request a Quote",
-        "excludes": "Excludes hosting, third-party licenses, cloud usage, and ongoing support unless listed."
-      },
-      "premium": {
-        "name": "Premium \u2014 Unlock Your Full Potential",
-        "price": 12000,
-        "priceDisplay": "From $12,000",
-        "value": "Powerful, intelligent solutions built around your vision.",
-        "includes": [
-          "AI-powered features",
-          "Complex permissions",
-          "Advanced integrations",
-          "Real-time capabilities",
-          "Custom architecture"
-        ],
-        "delivery": "Scoped timeline",
-        "cta": "Request a Quote",
-        "excludes": "Excludes hosting, third-party licenses, cloud usage, and ongoing support unless listed."
-      }
-    },
-    {
-      "id": "mobileapps",
-      "name": "Mobile Applications",
-      "tagline": "iOS, Android, and cross-platform apps for customers and teams.",
-      "starter": {
-        "name": "Starter \u2014 Build Your Foundation",
-        "price": 1499,
-        "priceDisplay": "From $1,499",
-        "value": "Everything you need to get started.",
-        "includes": [
-          "Limited-scope starter application",
-          "One defined platform",
-          "Core functionality",
-          "Basic interface"
-        ],
-        "delivery": "Standard delivery",
-        "cta": "Start Inquiry",
-        "excludes": "Excludes app-store fees, third-party licenses, backend hosting, and ongoing support unless listed."
-      },
-      "growth": {
-        "name": "Growth \u2014 Expand Your Capabilities",
-        "price": 6000,
-        "priceDisplay": "From $6,000",
-        "value": "More capabilities as your business grows.",
-        "includes": [
-          "More screens and workflows",
-          "Cloud database",
-          "Push notifications",
-          "User profiles",
-          "API connectivity"
-        ],
-        "delivery": "Standard delivery",
-        "cta": "Request a Quote",
-        "excludes": "Excludes app-store fees, third-party licenses, cloud usage, and ongoing support unless listed."
-      },
-      "premium": {
-        "name": "Premium \u2014 Unlock Your Full Potential",
-        "price": 18000,
-        "priceDisplay": "From $18,000",
-        "value": "Powerful, intelligent solutions built around your vision.",
-        "includes": [
-          "Advanced AI features",
-          "Complex backend services",
-          "Cross-platform functionality where scoped",
-          "Custom analytics",
-          "Sophisticated integrations"
-        ],
-        "delivery": "Scoped timeline",
-        "cta": "Request a Quote",
-        "excludes": "Excludes app-store fees, third-party licenses, cloud usage, and ongoing support unless listed."
-      }
-    },
-    {
-      "id": "data",
-      "name": "Data & Dashboards",
-      "tagline": "Real-time KPIs and weekly numbers the whole team understands.",
-      "starter": {
-        "name": "Starter \u2014 Build Your Foundation",
-        "price": 499,
-        "priceDisplay": "From $499",
-        "value": "Everything you need to get started.",
-        "includes": [
-          "Single data source connection",
-          "Core KPI dashboard (up to 5 views)",
-          "Manual data refresh",
-          "Basic setup and training"
-        ],
-        "delivery": "Standard delivery",
-        "cta": "Start Inquiry",
-        "excludes": "Excludes cloud consumption, third-party data tools, and ongoing support unless listed."
-      },
-      "growth": {
-        "name": "Growth \u2014 Expand Your Capabilities",
-        "price": 2800,
-        "priceDisplay": "From $2,800",
-        "value": "More capabilities as your business grows.",
-        "includes": [
-          "Multiple data connections",
-          "Automated pipelines",
-          "Scheduled reports",
-          "Operational dashboards",
-          "KPI definitions"
-        ],
-        "delivery": "Standard delivery",
-        "cta": "Request a Quote",
-        "excludes": "Excludes cloud consumption, third-party data tools, and ongoing support unless listed."
-      },
-      "premium": {
-        "name": "Premium \u2014 Unlock Your Full Potential",
-        "price": 9000,
-        "priceDisplay": "From $9,000",
-        "value": "Powerful, intelligent solutions built around your vision.",
-        "includes": [
-          "Advanced customization",
-          "Real-time processing",
-          "AI-assisted analytics",
-          "Custom dashboards",
-          "Data governance support"
-        ],
-        "delivery": "Scoped timeline",
-        "cta": "Request a Quote",
-        "excludes": "Excludes cloud consumption, third-party data tools, and ongoing support unless listed."
-      }
-    },
-    {
-      "id": "cloud",
-      "name": "Cloud Infrastructure",
-      "tagline": "Secure, observable environments that scale without rebuilds.",
-      "starter": {
-        "name": "Starter \u2014 Build Your Foundation",
-        "price": 399,
-        "priceDisplay": "From $399",
-        "value": "Everything you need to get started.",
-        "includes": [
-          "Single-environment serverless setup",
-          "Backups and recovery plan",
-          "Basic monitoring and alerts",
-          "Cost estimate"
-        ],
-        "delivery": "Standard delivery",
-        "cta": "Start Inquiry",
-        "excludes": "Excludes AWS bills, hosting fees, third-party licenses, and ongoing support unless listed."
-      },
-      "growth": {
-        "name": "Growth \u2014 Expand Your Capabilities",
-        "price": 2200,
-        "priceDisplay": "From $2,200",
-        "value": "More capabilities as your business grows.",
-        "includes": [
-          "Staging + production environments",
-          "CI/CD release flow",
-          "Expanded monitoring",
-          "Security hardening review",
-          "Cost visibility"
-        ],
-        "delivery": "Standard delivery",
-        "cta": "Request a Quote",
-        "excludes": "Excludes AWS bills, hosting fees, third-party licenses, and ongoing support unless listed."
-      },
-      "premium": {
-        "name": "Premium \u2014 Unlock Your Full Potential",
-        "price": 8000,
-        "priceDisplay": "From $8,000",
-        "value": "Powerful, intelligent solutions built around your vision.",
-        "includes": [
-          "Scalable cloud architecture",
-          "Advanced access control",
-          "Audit logging",
-          "Security and compliance requirements",
-          "Specialized development"
-        ],
-        "delivery": "Scoped timeline",
-        "cta": "Request a Quote",
-        "excludes": "Excludes AWS bills, hosting fees, third-party licenses, and ongoing support unless listed."
-      }
-    },
-    {
-      "id": "integrations",
-      "name": "Custom Integrations",
-      "tagline": "Connect the tools you already pay for \u2014 no more double entry.",
-      "starter": {
-        "name": "Starter \u2014 Build Your Foundation",
-        "price": null,
-        "priceDisplay": "Custom Quote",
-        "value": "One connection, scoped and documented.",
-        "includes": [
-          "One third-party integration (scoped)",
-          "Field mapping and initial sync",
-          "Error handling and logging basics",
-          "Handoff notes and testing"
-        ],
-        "delivery": "Scoped timeline",
-        "cta": "Start Inquiry",
-        "excludes": "Excludes third-party licenses, usage fees, and ongoing support unless listed."
-      },
-      "growth": {
-        "name": "Growth \u2014 Expand Your Capabilities",
-        "price": null,
-        "priceDisplay": "Custom Quote",
-        "value": "Several systems talking to each other.",
-        "includes": [
-          "Up to three integrations",
-          "Two-way sync where the APIs allow",
-          "Scheduled + event-driven triggers",
-          "Monitoring and failure alerts"
-        ],
-        "delivery": "Scoped timeline",
-        "cta": "Request a Quote",
-        "excludes": "Excludes third-party licenses, usage fees, and ongoing support unless listed."
-      },
-      "premium": {
-        "name": "Premium \u2014 Unlock Your Full Potential",
-        "price": null,
-        "priceDisplay": "Custom Quote",
-        "value": "A connected operation with room to grow.",
-        "includes": [
-          "Unlimited integrations within scope",
-          "Real-time sync and webhooks",
-          "Custom middleware where needed",
-          "Advanced monitoring and reporting"
-        ],
-        "delivery": "Scoped timeline",
-        "cta": "Request a Quote",
-        "excludes": "Excludes third-party licenses, usage fees, and ongoing support unless listed."
-      }
-    },
-    {
-      "id": "business",
-      "name": "Business Systems",
-      "tagline": "CRMs, booking, scheduling \u2014 one calm place to run the day.",
-      "starter": {
-        "name": "Starter \u2014 Build Your Foundation",
-        "price": null,
-        "priceDisplay": "Custom Quote",
-        "value": "One workflow, tamed.",
-        "includes": [
-          "One core workflow (CRM, booking, or scheduling)",
-          "Contact and record management basics",
-          "Standard notifications and reminders",
-          "Training walkthrough"
-        ],
-        "delivery": "Scoped timeline",
-        "cta": "Start Inquiry",
-        "excludes": "Excludes third-party licenses, usage fees, and ongoing support unless listed."
-      },
-      "growth": {
-        "name": "Growth \u2014 Expand Your Capabilities",
-        "price": null,
-        "priceDisplay": "Custom Quote",
-        "value": "Your operation, connected.",
-        "includes": [
-          "Multi-workflow system (CRM + booking + follow-up)",
-          "Customer portal basics",
-          "Payment collection setup",
-          "Roles and permissions"
-        ],
-        "delivery": "Scoped timeline",
-        "cta": "Request a Quote",
-        "excludes": "Excludes third-party licenses, payment processing fees, and ongoing support unless listed."
-      },
-      "premium": {
-        "name": "Premium \u2014 Unlock Your Full Potential",
-        "price": null,
-        "priceDisplay": "Custom Quote",
-        "value": "The system your business runs on.",
-        "includes": [
-          "Full business platform with custom modules",
-          "Advanced automation and AI assistance",
-          "Custom reporting and analytics",
-          "Dedicated onboarding and documentation"
-        ],
-        "delivery": "Scoped timeline",
-        "cta": "Request a Quote",
-        "excludes": "Excludes third-party licenses, payment processing fees, and ongoing support unless listed."
-      }
-    },
-    {
-      "id": "security",
-      "name": "Security Services",
-      "tagline": "Practical protection sized for small and mid-size businesses.",
-      "starter": {
-        "name": "Starter \u2014 Build Your Foundation",
-        "price": null,
-        "priceDisplay": "Custom Quote",
-        "value": "Know where you stand.",
-        "includes": [
-          "Security review and risk checklist",
-          "Access and password hygiene pass",
-          "Backup and recovery plan",
-          "Plain-English findings report"
-        ],
-        "delivery": "Scoped timeline",
-        "cta": "Start Inquiry",
-        "excludes": "Excludes remediation development, licenses, and ongoing monitoring unless listed."
-      },
-      "growth": {
-        "name": "Growth \u2014 Expand Your Capabilities",
-        "price": null,
-        "priceDisplay": "Custom Quote",
-        "value": "Harden what matters most.",
-        "includes": [
-          "MFA rollout and access control",
-          "Encryption and backup verification",
-          "Monitoring and alerting setup",
-          "Staff security basics session"
-        ],
-        "delivery": "Scoped timeline",
-        "cta": "Request a Quote",
-        "excludes": "Excludes remediation development, licenses, and ongoing monitoring unless listed."
-      },
-      "premium": {
-        "name": "Premium \u2014 Unlock Your Full Potential",
-        "price": null,
-        "priceDisplay": "Custom Quote",
-        "value": "Ongoing assurance for regulated work.",
-        "includes": [
-          "Advanced monitoring and audit logging",
-          "Compliance support (scoped frameworks)",
-          "Incident response planning",
-          "Quarterly security reviews"
-        ],
-        "delivery": "Scoped timeline",
-        "cta": "Request a Quote",
-        "excludes": "Excludes remediation development, licenses, and ongoing monitoring unless listed."
-      }
-    }
-  ],
-  "upgrades": [
-    {
-      "id": "ai-chatbot",
-      "name": "AI Chatbot",
-      "category": "AI & Intelligence",
-      "services": [
-        "websites",
-        "webapps",
-        "mobileapps"
-      ],
-      "price": null,
-      "priceDisplay": "Custom Quote"
-    },
-    {
-      "id": "ai-support",
-      "name": "Customer Support Assistant",
-      "category": "AI & Intelligence",
-      "services": [
-        "websites",
-        "webapps"
-      ],
-      "price": null,
-      "priceDisplay": "Custom Quote"
-    },
-    {
-      "id": "ai-agents",
-      "name": "AI Agents",
-      "category": "AI & Intelligence",
-      "services": [
-        "webapps",
-        "automation"
-      ],
-      "price": null,
-      "priceDisplay": "Custom Quote"
-    },
-    {
-      "id": "ai-search",
-      "name": "AI-Powered Search",
-      "category": "AI & Intelligence",
-      "services": [
-        "websites",
-        "webapps",
-        "data"
-      ],
-      "price": null,
-      "priceDisplay": "Custom Quote"
-    },
-    {
-      "id": "ai-docs",
-      "name": "Intelligent Document Processing",
-      "category": "AI & Intelligence",
-      "services": [
-        "automation",
-        "data",
-        "webapps",
-        "business"
-      ],
-      "price": null,
-      "priceDisplay": "Custom Quote"
-    },
-    {
-      "id": "ai-reco",
-      "name": "AI Recommendations",
-      "category": "AI & Intelligence",
-      "services": [
-        "websites",
-        "webapps",
-        "mobileapps"
-      ],
-      "price": null,
-      "priceDisplay": "Custom Quote"
-    },
-    {
-      "id": "email-auto",
-      "name": "Email Automation",
-      "category": "Business Automation",
-      "services": [
-        "websites",
-        "automation",
-        "webapps",
-        "business"
-      ],
-      "price": null,
-      "priceDisplay": "Custom Quote"
-    },
-    {
-      "id": "sms-notify",
-      "name": "SMS Notifications",
-      "category": "Business Automation",
-      "services": [
-        "automation",
-        "webapps",
-        "mobileapps",
-        "websites",
-        "business"
-      ],
-      "price": null,
-      "priceDisplay": "Custom Quote",
-      "note": "Carrier fees excluded"
-    },
-    {
-      "id": "wf-triggers",
-      "name": "Workflow Triggers",
-      "category": "Business Automation",
-      "services": [
-        "automation",
-        "webapps",
-        "integrations",
-        "business"
-      ],
-      "price": null,
-      "priceDisplay": "Custom Quote"
-    },
-    {
-      "id": "appt-sched",
-      "name": "Appointment Scheduling",
-      "category": "Business Automation",
-      "services": [
-        "websites",
-        "webapps",
-        "automation",
-        "business"
-      ],
-      "price": null,
-      "priceDisplay": "Custom Quote"
-    },
-    {
-      "id": "crm-conn",
-      "name": "CRM Connections",
-      "category": "Business Automation",
-      "services": [
-        "automation",
-        "webapps",
-        "data",
-        "integrations",
-        "business"
-      ],
-      "price": null,
-      "priceDisplay": "Custom Quote"
-    },
-    {
-      "id": "invoice-auto",
-      "name": "Invoice & Payment Automation",
-      "category": "Business Automation",
-      "services": [
-        "automation",
-        "webapps",
-        "websites",
-        "business"
-      ],
-      "price": null,
-      "priceDisplay": "Custom Quote"
-    },
-    {
-      "id": "cust-accts",
-      "name": "Customer Accounts",
-      "category": "Application Functionality",
-      "services": [
-        "websites",
-        "webapps",
-        "mobileapps",
-        "business"
-      ],
-      "price": null,
-      "priceDisplay": "Custom Quote"
-    },
-    {
-      "id": "admin-dash",
-      "name": "Admin Dashboards",
-      "category": "Application Functionality",
-      "services": [
-        "webapps",
-        "mobileapps",
-        "data"
-      ],
-      "price": null,
-      "priceDisplay": "Custom Quote"
-    },
-    {
-      "id": "db-add",
-      "name": "Databases",
-      "category": "Application Functionality",
-      "services": [
-        "webapps",
-        "mobileapps",
-        "data",
-        "websites",
-        "business",
-        "integrations"
-      ],
-      "price": null,
-      "priceDisplay": "Custom Quote"
-    },
-    {
-      "id": "user-roles",
-      "name": "User Roles",
-      "category": "Application Functionality",
-      "services": [
-        "webapps",
-        "mobileapps",
-        "business"
-      ],
-      "price": null,
-      "priceDisplay": "Custom Quote"
-    },
-    {
-      "id": "cust-portal",
-      "name": "Customer Portals",
-      "category": "Application Functionality",
-      "services": [
-        "websites",
-        "webapps",
-        "business"
-      ],
-      "price": null,
-      "priceDisplay": "Custom Quote"
-    },
-    {
-      "id": "payments",
-      "name": "Payment Systems",
-      "category": "Application Functionality",
-      "services": [
-        "websites",
-        "webapps",
-        "mobileapps",
-        "business"
-      ],
-      "price": null,
-      "priceDisplay": "Custom Quote",
-      "note": "Processor fees excluded"
-    },
-    {
-      "id": "dash-inter",
-      "name": "Interactive Dashboards",
-      "category": "Analytics & Data",
-      "services": [
-        "data",
-        "webapps",
-        "business"
-      ],
-      "price": null,
-      "priceDisplay": "Custom Quote"
-    },
-    {
-      "id": "rt-report",
-      "name": "Real-Time Reporting",
-      "category": "Analytics & Data",
-      "services": [
-        "data",
-        "webapps"
-      ],
-      "price": null,
-      "priceDisplay": "Custom Quote"
-    },
-    {
-      "id": "data-int",
-      "name": "Data Integrations",
-      "category": "Analytics & Data",
-      "services": [
-        "data",
-        "automation",
-        "webapps",
-        "integrations",
-        "business"
-      ],
-      "price": null,
-      "priceDisplay": "Custom Quote"
-    },
-    {
-      "id": "auto-report",
-      "name": "Automated Reports",
-      "category": "Analytics & Data",
-      "services": [
-        "data",
-        "automation",
-        "integrations"
-      ],
-      "price": null,
-      "priceDisplay": "Custom Quote"
-    },
-    {
-      "id": "ai-analytics",
-      "name": "AI-Assisted Analytics",
-      "category": "Analytics & Data",
-      "services": [
-        "data",
-        "webapps"
-      ],
-      "price": null,
-      "priceDisplay": "Custom Quote"
-    },
-    {
-      "id": "auth-plus",
-      "name": "Authentication Enhancements",
-      "category": "Security & Infrastructure",
-      "services": [
-        "webapps",
-        "mobileapps",
-        "websites",
-        "cloud",
-        "security",
-        "business",
-        "integrations"
-      ],
-      "price": null,
-      "priceDisplay": "Custom Quote"
-    },
-    {
-      "id": "rbac",
-      "name": "Role-Based Access Control",
-      "category": "Security & Infrastructure",
-      "services": [
-        "webapps",
-        "mobileapps",
-        "cloud",
-        "security",
-        "business"
-      ],
-      "price": null,
-      "priceDisplay": "Custom Quote"
-    },
-    {
-      "id": "audit-log",
-      "name": "Audit Logging",
-      "category": "Security & Infrastructure",
-      "services": [
-        "webapps",
-        "cloud",
-        "data",
-        "security"
-      ],
-      "price": null,
-      "priceDisplay": "Custom Quote"
-    },
-    {
-      "id": "adv-monitor",
-      "name": "Advanced Monitoring",
-      "category": "Security & Infrastructure",
-      "services": [
-        "cloud",
-        "webapps",
-        "data",
-        "security"
-      ],
-      "price": null,
-      "priceDisplay": "Custom Quote"
-    },
-    {
-      "id": "cloud-scale",
-      "name": "Cloud Scaling",
-      "category": "Security & Infrastructure",
-      "services": [
-        "cloud",
-        "webapps",
-        "data",
-        "security"
-      ],
-      "price": null,
-      "priceDisplay": "Custom Quote",
-      "note": "Cloud usage excluded"
-    },
-    {
-      "id": "sec-special",
-      "name": "Specialized Security Requirements",
-      "category": "Security & Infrastructure",
-      "services": [
-        "cloud",
-        "webapps",
-        "security"
-      ],
-      "price": null,
-      "priceDisplay": "Custom Quote"
-    }
-  ],
-  "budgetsOnce": [
-    "$0 \u2014 Free Website Promotion",
-    "$1\u2013$249",
-    "$250\u2013$499",
-    "$500\u2013$999",
-    "$1,000\u2013$2,499",
-    "$2,500\u2013$4,999",
-    "$5,000\u2013$9,999",
-    "$10,000+",
-    "Not Sure \u2014 Help Me Estimate"
-  ],
-  "budgetsMonthly": [
-    "$50/month",
-    "$51\u2013$99/month",
-    "$100\u2013$199/month",
-    "$200\u2013$499/month",
-    "$500+/month",
-    "Not Sure"
-  ],
-  "packages": [
-    {
-      "id": "web-presence",
-      "name": "Web Presence",
-      "price": "$750",
-      "priceNote": "Starting at",
-      "supportPrice": "Custom Quote",
-      "target": "Professional websites and foundational digital presence for small businesses.",
-      "includes": [
-        "Professional business website (up to ~5 pages)",
-        "Mobile-responsive, accessible design",
-        "Contact / quote-request forms",
-        "Basic on-page SEO setup",
-        "Launch walkthrough & training"
-      ],
-      "upgrades": [
-        "Booking & payment flows",
-        "Blog / content sections",
-        "E-commerce integrations"
-      ],
-      "exclusions": "Excludes hosting, domain, and third-party fees. Ongoing support quoted separately."
-    },
-    {
-      "id": "business-systems",
-      "name": "Business Systems",
-      "price": "$2,500",
-      "priceNote": "Starting at",
-      "supportPrice": "Custom Quote",
-      "target": "Custom applications, connected systems, and workflow automation.",
-      "includes": [
-        "Custom web or mobile app (scoped MVP)",
-        "1\u20132 core integrations with your tools",
-        "Workflow or notification automation",
-        "Testing across devices",
-        "Docs, handoff & training"
-      ],
-      "upgrades": [
-        "Additional integrations",
-        "Advanced user roles & permissions",
-        "Customer portal modules"
-      ],
-      "exclusions": "Excludes app-store fees, third-party licenses, and cloud usage. Support quoted separately."
-    },
-    {
-      "id": "data-cloud",
-      "name": "Data & Cloud",
-      "price": "$5,000",
-      "priceNote": "Starting at",
-      "supportPrice": "Custom Quote",
-      "target": "Dashboards, data ingestion, cloud infrastructure, and integrated solutions.",
-      "includes": [
-        "Data pipeline from your key sources",
-        "Cloud infrastructure setup (serverless-first)",
-        "Business dashboard with core views",
-        "Monitoring, backups & recovery plan",
-        "Docs, handoff & training"
-      ],
-      "upgrades": [
-        "AI knowledge assistant",
-        "Advanced analytics & scheduled reports",
-        "Multi-environment setups"
-      ],
-      "exclusions": "Excludes cloud consumption charges and third-party data tools. Support quoted separately."
-    },
-    {
-      "id": "enterprise",
-      "name": "Enterprise Solutions",
-      "price": "Custom Quote",
-      "priceNote": "",
-      "supportPrice": "Custom Quote",
-      "target": "Complex applications, advanced integration, cloud architecture, and specialized engineering engagements.",
-      "includes": [
-        "Multi-system platform architecture",
-        "Custom scope across web, mobile, data & cloud",
-        "Security & compliance planning",
-        "Dedicated build phases with check-ins",
-        "Full docs, training & handoff"
-      ],
-      "upgrades": [
-        "Compliance support packages",
-        "Team training programs",
-        "Long-term optimization roadmap"
-      ],
-      "exclusions": "Scoped individually in a written proposal. No unlimited revisions, hosting, or guarantees unless explicitly included."
-    }
-  ],
-  "optionalServices": [
-    {
-      "icon": "\u2601\ufe0f",
-      "name": "Hosting & cloud management",
-      "note": "Quoted per project"
-    },
-    {
-      "icon": "\ud83d\udee0\ufe0f",
-      "name": "Website maintenance",
-      "note": "Custom Quote"
-    },
-    {
-      "icon": "\u26a1",
-      "name": "Workflow automation",
-      "note": "From Business Systems"
-    },
-    {
-      "icon": "\ud83d\udd17",
-      "name": "Additional integrations",
-      "note": "Quoted per integration"
-    },
-    {
-      "icon": "\ud83e\udd16",
-      "name": "AI integrations",
-      "note": "Quoted per project"
-    },
-    {
-      "icon": "\ud83d\udcca",
-      "name": "Dashboards & reporting",
-      "note": "From Data & Cloud"
-    },
-    {
-      "icon": "\ud83d\udee1\ufe0f",
-      "name": "Security monitoring",
-      "note": "Custom Quote"
-    },
-    {
-      "icon": "\u2709\ufe0f",
-      "name": "Email & notification systems",
-      "note": "Quoted per project"
-    },
-    {
-      "icon": "\ud83d\udea8",
-      "name": "Priority support",
-      "note": "Custom Quote"
-    }
+  "serviceDiscounts": [
+   {
+    "key": "automation",
+    "name": "Workflow Automation",
+    "discountPct": 25,
+    "pricing": "custom",
+    "note": "25% OFF development. Custom-quoted — Request a Quote. Excludes AWS bills, hosting, third-party fees, licenses, taxes, subscriptions."
+   },
+   {
+    "key": "apps",
+    "name": "Web & Mobile App Development",
+    "discountPct": 20,
+    "pricing": "custom",
+    "note": "20% OFF development. Custom-quoted — Request a Quote. Excludes app-store fees, third-party licenses, cloud usage, taxes."
+   },
+   {
+    "key": "data",
+    "name": "Data Analytics & Dashboards",
+    "discountPct": 20,
+    "pricing": "custom",
+    "note": "20% OFF development. Custom-quoted — Request a Quote. Excludes cloud consumption, third-party data tools, taxes."
+   },
+   {
+    "key": "integrations",
+    "name": "Custom Integrations",
+    "discountPct": 20,
+    "pricing": "custom",
+    "note": "20% OFF development. Custom-quoted — Request a Quote. Excludes third-party licenses and usage fees, taxes."
+   },
+   {
+    "key": "cloud-security",
+    "name": "Cloud Infrastructure & Security",
+    "discountPct": 15,
+    "pricing": "custom",
+    "note": "15% OFF development. Custom-quoted — Request a Quote. Excludes AWS bills, hosting, licenses, taxes."
+   }
   ]
+ },
+ "services": [
+  {
+   "id": "websites",
+   "name": "Website Development",
+   "tagline": "Fast, accessible sites that rank and convert.",
+   "category": "websites",
+   "status": "active",
+   "starter": {
+    "name": "Starter — Build Your Foundation",
+    "oneTime": 0,
+    "oneTimeDisplay": "$0",
+    "monthly_cents": 27500,
+    "annual_upfront_cents": 254000,
+    "annual_list_cents": 329900,
+    "priceDisplay": "$0",
+    "recurring": "$50/month, first month free",
+    "value": "Everything you need to get started.",
+    "includes": [
+     "Responsive website (essential pages)",
+     "Basic design customization",
+     "Contact form",
+     "Basic SEO setup"
+    ],
+    "excludes": "Excludes hosting, domain, and third-party fees. Ongoing support quoted separately.",
+    "delivery": "Standard delivery",
+    "cta": "Claim the Free Build",
+    "promoId": "SBW-LAUNCH-2026",
+    "regularPrice": "$750",
+    "unavailable": false,
+    "visibility": "public",
+    "approval": "approved"
+   },
+   "growth": {
+    "name": "Growth — Expand Your Capabilities",
+    "price": null,
+    "priceDisplay": "Custom Quote",
+    "consultation": true,
+    "value": "More capabilities as your business grows.",
+    "includes": [
+     "Additional pages",
+     "More advanced design",
+     "Appointment booking",
+     "CMS capabilities",
+     "Additional forms",
+     "Basic business integrations"
+    ],
+    "excludes": "Excludes hosting, domain, third-party fees, and ongoing support unless listed.",
+    "delivery": "Standard delivery",
+    "cta": "Request a Quote",
+    "visibility": "internal-capabilities-public",
+    "approval": "approved-consultation-only"
+   },
+   "premium": {
+    "name": "Premium — Unlock Your Full Potential",
+    "price": null,
+    "priceDisplay": "Custom Quote",
+    "consultation": true,
+    "value": "Powerful, intelligent solutions built around your vision.",
+    "includes": [
+     "AI chatbot",
+     "Customer portals",
+     "Custom integrations",
+     "E-commerce",
+     "Advanced automation",
+     "Personalized experiences",
+     "Advanced reporting"
+    ],
+    "excludes": "Excludes hosting, domain, third-party integrations, licenses, and ongoing support unless listed.",
+    "delivery": "Scoped timeline",
+    "cta": "Request a Quote",
+    "visibility": "internal-capabilities-public",
+    "approval": "approved-consultation-only"
+   }
+  },
+  {
+   "id": "automation",
+   "name": "Workflow Automation",
+   "tagline": "Remove manual steps from quotes, onboarding, follow-ups, reporting.",
+   "category": "automation",
+   "status": "active",
+   "starter": {
+    "name": "Starter — Build Your Foundation",
+    "oneTime": 199,
+    "oneTimeDisplay": "From $199",
+    "monthly_cents": 8000,
+    "annual_upfront_cents": 73500,
+    "annual_list_cents": 95400,
+    "priceDisplay": "From $199",
+    "recurring": "$80/month",
+    "value": "Everything you need to get started.",
+    "includes": [
+     "One simple automated workflow",
+     "Basic trigger/action functionality",
+     "Basic setup and testing"
+    ],
+    "excludes": "Excludes third-party licenses, usage fees, and ongoing support unless listed.",
+    "delivery": "Standard delivery",
+    "cta": "Start Inquiry",
+    "promoId": null,
+    "regularPrice": null,
+    "unavailable": false,
+    "visibility": "public",
+    "approval": "approved"
+   },
+   "growth": {
+    "name": "Growth — Expand Your Capabilities",
+    "price": null,
+    "priceDisplay": "Custom Quote",
+    "consultation": true,
+    "value": "More capabilities as your business grows.",
+    "includes": [
+     "Multiple workflow steps",
+     "Conditional logic",
+     "Multiple application connections",
+     "Scheduled automation",
+     "Error notifications"
+    ],
+    "excludes": "Excludes third-party licenses, usage fees, and ongoing support unless listed.",
+    "delivery": "Standard delivery",
+    "cta": "Request a Quote",
+    "visibility": "internal-capabilities-public",
+    "approval": "approved-consultation-only"
+   },
+   "premium": {
+    "name": "Premium — Unlock Your Full Potential",
+    "price": null,
+    "priceDisplay": "Custom Quote",
+    "consultation": true,
+    "value": "Powerful, intelligent solutions built around your vision.",
+    "includes": [
+     "AI-assisted workflows",
+     "Custom agents",
+     "Advanced business integrations",
+     "Complex orchestration",
+     "Monitoring and reporting"
+    ],
+    "excludes": "Excludes third-party licenses, usage fees, and ongoing support unless listed.",
+    "delivery": "Scoped timeline",
+    "cta": "Request a Quote",
+    "visibility": "internal-capabilities-public",
+    "approval": "approved-consultation-only"
+   }
+  },
+  {
+   "id": "webapps",
+   "name": "Web Applications",
+   "tagline": "Custom portals, tools, and systems for how you operate.",
+   "category": "webapps",
+   "status": "active",
+   "starter": {
+    "name": "Starter — Build Your Foundation",
+    "oneTime": 799,
+    "oneTimeDisplay": "From $799",
+    "monthly_cents": 60000,
+    "annual_upfront_cents": 554400,
+    "annual_list_cents": 720000,
+    "priceDisplay": "From $799",
+    "recurring": "$600/month",
+    "value": "Everything you need to get started.",
+    "includes": [
+     "Limited-scope functional MVP",
+     "Basic UI",
+     "One core business function",
+     "Basic deployment"
+    ],
+    "excludes": "Excludes hosting, third-party licenses, app-store fees, and ongoing support unless listed.",
+    "delivery": "Standard delivery",
+    "cta": "Start Inquiry",
+    "promoId": null,
+    "regularPrice": null,
+    "unavailable": false,
+    "visibility": "public",
+    "approval": "approved"
+   },
+   "growth": {
+    "name": "Growth — Expand Your Capabilities",
+    "price": null,
+    "priceDisplay": "Custom Quote",
+    "consultation": true,
+    "value": "More capabilities as your business grows.",
+    "includes": [
+     "User authentication",
+     "Persistent database",
+     "Multiple workflows",
+     "Dashboards",
+     "API integrations"
+    ],
+    "excludes": "Excludes hosting, third-party licenses, cloud usage, and ongoing support unless listed.",
+    "delivery": "Standard delivery",
+    "cta": "Request a Quote",
+    "visibility": "internal-capabilities-public",
+    "approval": "approved-consultation-only"
+   },
+   "premium": {
+    "name": "Premium — Unlock Your Full Potential",
+    "price": null,
+    "priceDisplay": "Custom Quote",
+    "consultation": true,
+    "value": "Powerful, intelligent solutions built around your vision.",
+    "includes": [
+     "AI-powered features",
+     "Complex permissions",
+     "Advanced integrations",
+     "Real-time capabilities",
+     "Custom architecture"
+    ],
+    "excludes": "Excludes hosting, third-party licenses, cloud usage, and ongoing support unless listed.",
+    "delivery": "Scoped timeline",
+    "cta": "Request a Quote",
+    "visibility": "internal-capabilities-public",
+    "approval": "approved-consultation-only"
+   }
+  },
+  {
+   "id": "mobileapps",
+   "name": "Mobile Applications",
+   "tagline": "iOS, Android, and cross-platform apps for customers and teams.",
+   "category": "mobileapps",
+   "status": "active",
+   "starter": {
+    "name": "Starter — Build Your Foundation",
+    "oneTime": 1499,
+    "oneTimeDisplay": "From $1,499",
+    "monthly_cents": 53000,
+    "annual_upfront_cents": 489700,
+    "annual_list_cents": 636000,
+    "priceDisplay": "From $1,499",
+    "recurring": "$530/month",
+    "value": "Everything you need to get started.",
+    "includes": [
+     "Limited-scope starter application",
+     "One defined platform",
+     "Core functionality",
+     "Basic interface"
+    ],
+    "excludes": "Excludes app-store fees, third-party licenses, backend hosting, and ongoing support unless listed.",
+    "delivery": "Standard delivery",
+    "cta": "Start Inquiry",
+    "promoId": null,
+    "regularPrice": null,
+    "unavailable": false,
+    "visibility": "public",
+    "approval": "approved"
+   },
+   "growth": {
+    "name": "Growth — Expand Your Capabilities",
+    "price": null,
+    "priceDisplay": "Custom Quote",
+    "consultation": true,
+    "value": "More capabilities as your business grows.",
+    "includes": [
+     "More screens and workflows",
+     "Cloud database",
+     "Push notifications",
+     "User profiles",
+     "API connectivity"
+    ],
+    "excludes": "Excludes app-store fees, third-party licenses, cloud usage, and ongoing support unless listed.",
+    "delivery": "Standard delivery",
+    "cta": "Request a Quote",
+    "visibility": "internal-capabilities-public",
+    "approval": "approved-consultation-only"
+   },
+   "premium": {
+    "name": "Premium — Unlock Your Full Potential",
+    "price": null,
+    "priceDisplay": "Custom Quote",
+    "consultation": true,
+    "value": "Powerful, intelligent solutions built around your vision.",
+    "includes": [
+     "Advanced AI features",
+     "Complex backend services",
+     "Cross-platform functionality where scoped",
+     "Custom analytics",
+     "Sophisticated integrations"
+    ],
+    "excludes": "Excludes app-store fees, third-party licenses, cloud usage, and ongoing support unless listed.",
+    "delivery": "Scoped timeline",
+    "cta": "Request a Quote",
+    "visibility": "internal-capabilities-public",
+    "approval": "approved-consultation-only"
+   }
+  },
+  {
+   "id": "data",
+   "name": "Data & Dashboards",
+   "tagline": "Real-time KPIs and weekly numbers the whole team understands.",
+   "category": "data",
+   "status": "active",
+   "starter": {
+    "name": "Starter — Build Your Foundation",
+    "oneTime": 499,
+    "oneTimeDisplay": "From $499",
+    "monthly_cents": 22200,
+    "annual_upfront_cents": 205200,
+    "annual_list_cents": 266500,
+    "priceDisplay": "From $499",
+    "recurring": "$222/month",
+    "value": "Everything you need to get started.",
+    "includes": [
+     "Single data source connection",
+     "Core KPI dashboard (up to 5 views)",
+     "Manual data refresh",
+     "Basic setup and training"
+    ],
+    "excludes": "Excludes cloud consumption, third-party data tools, and ongoing support unless listed.",
+    "delivery": "Standard delivery",
+    "cta": "Start Inquiry",
+    "promoId": null,
+    "regularPrice": null,
+    "unavailable": false,
+    "visibility": "public",
+    "approval": "approved"
+   },
+   "growth": {
+    "name": "Growth — Expand Your Capabilities",
+    "price": null,
+    "priceDisplay": "Custom Quote",
+    "consultation": true,
+    "value": "More capabilities as your business grows.",
+    "includes": [
+     "Multiple data connections",
+     "Automated pipelines",
+     "Scheduled reports",
+     "Operational dashboards",
+     "KPI definitions"
+    ],
+    "excludes": "Excludes cloud consumption, third-party data tools, and ongoing support unless listed.",
+    "delivery": "Standard delivery",
+    "cta": "Request a Quote",
+    "visibility": "internal-capabilities-public",
+    "approval": "approved-consultation-only"
+   },
+   "premium": {
+    "name": "Premium — Unlock Your Full Potential",
+    "price": null,
+    "priceDisplay": "Custom Quote",
+    "consultation": true,
+    "value": "Powerful, intelligent solutions built around your vision.",
+    "includes": [
+     "Advanced customization",
+     "Real-time processing",
+     "AI-assisted analytics",
+     "Custom dashboards",
+     "Data governance support"
+    ],
+    "excludes": "Excludes cloud consumption, third-party data tools, and ongoing support unless listed.",
+    "delivery": "Scoped timeline",
+    "cta": "Request a Quote",
+    "visibility": "internal-capabilities-public",
+    "approval": "approved-consultation-only"
+   }
+  },
+  {
+   "id": "cloud",
+   "name": "Cloud Infrastructure",
+   "tagline": "Secure, observable environments that scale without rebuilds.",
+   "category": "cloud",
+   "status": "active",
+   "starter": {
+    "name": "Starter — Build Your Foundation",
+    "oneTime": 399,
+    "oneTimeDisplay": "From $399",
+    "monthly_cents": 142500,
+    "annual_upfront_cents": 1316700,
+    "annual_list_cents": 1710000,
+    "priceDisplay": "From $399",
+    "recurring": "$1425/month",
+    "value": "Everything you need to get started.",
+    "includes": [
+     "Single-environment serverless setup",
+     "Backups and recovery plan",
+     "Basic monitoring and alerts",
+     "Cost estimate"
+    ],
+    "excludes": "Excludes AWS bills, hosting fees, third-party licenses, and ongoing support unless listed.",
+    "delivery": "Standard delivery",
+    "cta": "Start Inquiry",
+    "promoId": null,
+    "regularPrice": null,
+    "unavailable": false,
+    "visibility": "public",
+    "approval": "approved"
+   },
+   "growth": {
+    "name": "Growth — Expand Your Capabilities",
+    "price": null,
+    "priceDisplay": "Custom Quote",
+    "consultation": true,
+    "value": "More capabilities as your business grows.",
+    "includes": [
+     "Staging + production environments",
+     "CI/CD release flow",
+     "Expanded monitoring",
+     "Security hardening review",
+     "Cost visibility"
+    ],
+    "excludes": "Excludes AWS bills, hosting fees, third-party licenses, and ongoing support unless listed.",
+    "delivery": "Standard delivery",
+    "cta": "Request a Quote",
+    "visibility": "internal-capabilities-public",
+    "approval": "approved-consultation-only"
+   },
+   "premium": {
+    "name": "Premium — Unlock Your Full Potential",
+    "price": null,
+    "priceDisplay": "Custom Quote",
+    "consultation": true,
+    "value": "Powerful, intelligent solutions built around your vision.",
+    "includes": [
+     "Scalable cloud architecture",
+     "Advanced access control",
+     "Audit logging",
+     "Security and compliance requirements",
+     "Specialized development"
+    ],
+    "excludes": "Excludes AWS bills, hosting fees, third-party licenses, and ongoing support unless listed.",
+    "delivery": "Scoped timeline",
+    "cta": "Request a Quote",
+    "visibility": "internal-capabilities-public",
+    "approval": "approved-consultation-only"
+   }
+  },
+  {
+   "id": "integrations",
+   "name": "Custom Integrations",
+   "tagline": "Connect the tools you already pay for — no more double entry.",
+   "category": "integrations",
+   "status": "active",
+   "starter": {
+    "name": "Starter — Build Your Foundation",
+    "oneTime": null,
+    "oneTimeDisplay": "Custom Quote",
+    "monthly_cents": null,
+    "annual_upfront_cents": null,
+    "annual_list_cents": null,
+    "priceDisplay": "Custom Quote",
+    "recurring": null,
+    "value": "One connection, scoped and documented.",
+    "includes": [
+     "One third-party integration (scoped)",
+     "Field mapping and initial sync",
+     "Error handling and logging basics",
+     "Handoff notes and testing"
+    ],
+    "excludes": "Excludes third-party licenses, usage fees, and ongoing support unless listed.",
+    "delivery": "Scoped timeline",
+    "cta": "Start Inquiry",
+    "promoId": null,
+    "regularPrice": null,
+    "unavailable": true,
+    "visibility": "public",
+    "approval": "unavailable-starter"
+   },
+   "growth": {
+    "name": "Growth — Expand Your Capabilities",
+    "price": null,
+    "priceDisplay": "Custom Quote",
+    "consultation": true,
+    "value": "Several systems talking to each other.",
+    "includes": [
+     "Up to three integrations",
+     "Two-way sync where the APIs allow",
+     "Scheduled + event-driven triggers",
+     "Monitoring and failure alerts"
+    ],
+    "excludes": "Excludes third-party licenses, usage fees, and ongoing support unless listed.",
+    "delivery": "Scoped timeline",
+    "cta": "Request a Quote",
+    "visibility": "internal-capabilities-public",
+    "approval": "approved-consultation-only"
+   },
+   "premium": {
+    "name": "Premium — Unlock Your Full Potential",
+    "price": null,
+    "priceDisplay": "Custom Quote",
+    "consultation": true,
+    "value": "A connected operation with room to grow.",
+    "includes": [
+     "Unlimited integrations within scope",
+     "Real-time sync and webhooks",
+     "Custom middleware where needed",
+     "Advanced monitoring and reporting"
+    ],
+    "excludes": "Excludes third-party licenses, usage fees, and ongoing support unless listed.",
+    "delivery": "Scoped timeline",
+    "cta": "Request a Quote",
+    "visibility": "internal-capabilities-public",
+    "approval": "approved-consultation-only"
+   }
+  },
+  {
+   "id": "business",
+   "name": "Business Systems",
+   "tagline": "CRMs, booking, scheduling — one calm place to run the day.",
+   "category": "business",
+   "status": "active",
+   "starter": {
+    "name": "Starter — Build Your Foundation",
+    "oneTime": null,
+    "oneTimeDisplay": "Custom Quote",
+    "monthly_cents": 18300,
+    "annual_upfront_cents": 168900,
+    "annual_list_cents": 219300,
+    "priceDisplay": "Custom Quote",
+    "recurring": "$183/month",
+    "value": "One workflow, tamed.",
+    "includes": [
+     "One core workflow (CRM, booking, or scheduling)",
+     "Contact and record management basics",
+     "Standard notifications and reminders",
+     "Training walkthrough"
+    ],
+    "excludes": "Excludes third-party licenses, usage fees, and ongoing support unless listed.",
+    "delivery": "Scoped timeline",
+    "cta": "Start Inquiry",
+    "promoId": null,
+    "regularPrice": null,
+    "unavailable": false,
+    "visibility": "public",
+    "approval": "approved"
+   },
+   "growth": {
+    "name": "Growth — Expand Your Capabilities",
+    "price": null,
+    "priceDisplay": "Custom Quote",
+    "consultation": true,
+    "value": "Your operation, connected.",
+    "includes": [
+     "Multi-workflow system (CRM + booking + follow-up)",
+     "Customer portal basics",
+     "Payment collection setup",
+     "Roles and permissions"
+    ],
+    "excludes": "Excludes third-party licenses, payment processing fees, and ongoing support unless listed.",
+    "delivery": "Scoped timeline",
+    "cta": "Request a Quote",
+    "visibility": "internal-capabilities-public",
+    "approval": "approved-consultation-only"
+   },
+   "premium": {
+    "name": "Premium — Unlock Your Full Potential",
+    "price": null,
+    "priceDisplay": "Custom Quote",
+    "consultation": true,
+    "value": "The system your business runs on.",
+    "includes": [
+     "Full business platform with custom modules",
+     "Advanced automation and AI assistance",
+     "Custom reporting and analytics",
+     "Dedicated onboarding and documentation"
+    ],
+    "excludes": "Excludes third-party licenses, payment processing fees, and ongoing support unless listed.",
+    "delivery": "Scoped timeline",
+    "cta": "Request a Quote",
+    "visibility": "internal-capabilities-public",
+    "approval": "approved-consultation-only"
+   }
+  },
+  {
+   "id": "security",
+   "name": "Security Services",
+   "tagline": "Practical protection sized for small and mid-size businesses.",
+   "category": "security",
+   "status": "active",
+   "starter": {
+    "name": "Starter — Build Your Foundation",
+    "oneTime": null,
+    "oneTimeDisplay": "Custom Quote",
+    "monthly_cents": 13500,
+    "annual_upfront_cents": 125000,
+    "annual_list_cents": 162400,
+    "priceDisplay": "Custom Quote",
+    "recurring": "$135/month",
+    "value": "Know where you stand.",
+    "includes": [
+     "Security review and risk checklist",
+     "Access and password hygiene pass",
+     "Backup and recovery plan",
+     "Plain-English findings report"
+    ],
+    "excludes": "Excludes remediation development, licenses, and ongoing monitoring unless listed.",
+    "delivery": "Scoped timeline",
+    "cta": "Start Inquiry",
+    "promoId": null,
+    "regularPrice": null,
+    "unavailable": false,
+    "visibility": "public",
+    "approval": "approved"
+   },
+   "growth": {
+    "name": "Growth — Expand Your Capabilities",
+    "price": null,
+    "priceDisplay": "Custom Quote",
+    "consultation": true,
+    "value": "Harden what matters most.",
+    "includes": [
+     "MFA rollout and access control",
+     "Encryption and backup verification",
+     "Monitoring and alerting setup",
+     "Staff security basics session"
+    ],
+    "excludes": "Excludes remediation development, licenses, and ongoing monitoring unless listed.",
+    "delivery": "Scoped timeline",
+    "cta": "Request a Quote",
+    "visibility": "internal-capabilities-public",
+    "approval": "approved-consultation-only"
+   },
+   "premium": {
+    "name": "Premium — Unlock Your Full Potential",
+    "price": null,
+    "priceDisplay": "Custom Quote",
+    "consultation": true,
+    "value": "Ongoing assurance for regulated work.",
+    "includes": [
+     "Advanced monitoring and audit logging",
+     "Compliance support (scoped frameworks)",
+     "Incident response planning",
+     "Quarterly security reviews"
+    ],
+    "excludes": "Excludes remediation development, licenses, and ongoing monitoring unless listed.",
+    "delivery": "Scoped timeline",
+    "cta": "Request a Quote",
+    "visibility": "internal-capabilities-public",
+    "approval": "approved-consultation-only"
+   }
+  }
+ ],
+ "upgrades": [
+  {
+   "id": "ai-chatbot",
+   "name": "AI Chatbot",
+   "category": "AI & Intelligence",
+   "services": [
+    "websites",
+    "webapps",
+    "mobileapps"
+   ],
+   "price": null,
+   "priceDisplay": "Custom Quote"
+  },
+  {
+   "id": "ai-support",
+   "name": "Customer Support Assistant",
+   "category": "AI & Intelligence",
+   "services": [
+    "websites",
+    "webapps"
+   ],
+   "price": null,
+   "priceDisplay": "Custom Quote"
+  },
+  {
+   "id": "ai-agents",
+   "name": "AI Agents",
+   "category": "AI & Intelligence",
+   "services": [
+    "webapps",
+    "automation"
+   ],
+   "price": null,
+   "priceDisplay": "Custom Quote"
+  },
+  {
+   "id": "ai-search",
+   "name": "AI-Powered Search",
+   "category": "AI & Intelligence",
+   "services": [
+    "websites",
+    "webapps",
+    "data"
+   ],
+   "price": null,
+   "priceDisplay": "Custom Quote"
+  },
+  {
+   "id": "ai-docs",
+   "name": "Intelligent Document Processing",
+   "category": "AI & Intelligence",
+   "services": [
+    "automation",
+    "data",
+    "webapps",
+    "business"
+   ],
+   "price": null,
+   "priceDisplay": "Custom Quote"
+  },
+  {
+   "id": "ai-reco",
+   "name": "AI Recommendations",
+   "category": "AI & Intelligence",
+   "services": [
+    "websites",
+    "webapps",
+    "mobileapps"
+   ],
+   "price": null,
+   "priceDisplay": "Custom Quote"
+  },
+  {
+   "id": "email-auto",
+   "name": "Email Automation",
+   "category": "Business Automation",
+   "services": [
+    "websites",
+    "automation",
+    "webapps",
+    "business"
+   ],
+   "price": null,
+   "priceDisplay": "Custom Quote"
+  },
+  {
+   "id": "sms-notify",
+   "name": "SMS Notifications",
+   "category": "Business Automation",
+   "services": [
+    "automation",
+    "webapps",
+    "mobileapps",
+    "websites",
+    "business"
+   ],
+   "price": null,
+   "priceDisplay": "Custom Quote",
+   "note": "Carrier fees excluded"
+  },
+  {
+   "id": "wf-triggers",
+   "name": "Workflow Triggers",
+   "category": "Business Automation",
+   "services": [
+    "automation",
+    "webapps",
+    "integrations",
+    "business"
+   ],
+   "price": null,
+   "priceDisplay": "Custom Quote"
+  },
+  {
+   "id": "appt-sched",
+   "name": "Appointment Scheduling",
+   "category": "Business Automation",
+   "services": [
+    "websites",
+    "webapps",
+    "automation",
+    "business"
+   ],
+   "price": null,
+   "priceDisplay": "Custom Quote"
+  },
+  {
+   "id": "crm-conn",
+   "name": "CRM Connections",
+   "category": "Business Automation",
+   "services": [
+    "automation",
+    "webapps",
+    "data",
+    "integrations",
+    "business"
+   ],
+   "price": null,
+   "priceDisplay": "Custom Quote"
+  },
+  {
+   "id": "invoice-auto",
+   "name": "Invoice & Payment Automation",
+   "category": "Business Automation",
+   "services": [
+    "automation",
+    "webapps",
+    "websites",
+    "business"
+   ],
+   "price": null,
+   "priceDisplay": "Custom Quote"
+  },
+  {
+   "id": "cust-accts",
+   "name": "Customer Accounts",
+   "category": "Application Functionality",
+   "services": [
+    "websites",
+    "webapps",
+    "mobileapps",
+    "business"
+   ],
+   "price": null,
+   "priceDisplay": "Custom Quote"
+  },
+  {
+   "id": "admin-dash",
+   "name": "Admin Dashboards",
+   "category": "Application Functionality",
+   "services": [
+    "webapps",
+    "mobileapps",
+    "data"
+   ],
+   "price": null,
+   "priceDisplay": "Custom Quote"
+  },
+  {
+   "id": "db-add",
+   "name": "Databases",
+   "category": "Application Functionality",
+   "services": [
+    "webapps",
+    "mobileapps",
+    "data",
+    "websites",
+    "business",
+    "integrations"
+   ],
+   "price": null,
+   "priceDisplay": "Custom Quote"
+  },
+  {
+   "id": "user-roles",
+   "name": "User Roles",
+   "category": "Application Functionality",
+   "services": [
+    "webapps",
+    "mobileapps",
+    "business"
+   ],
+   "price": null,
+   "priceDisplay": "Custom Quote"
+  },
+  {
+   "id": "cust-portal",
+   "name": "Customer Portals",
+   "category": "Application Functionality",
+   "services": [
+    "websites",
+    "webapps",
+    "business"
+   ],
+   "price": null,
+   "priceDisplay": "Custom Quote"
+  },
+  {
+   "id": "payments",
+   "name": "Payment Systems",
+   "category": "Application Functionality",
+   "services": [
+    "websites",
+    "webapps",
+    "mobileapps",
+    "business"
+   ],
+   "price": null,
+   "priceDisplay": "Custom Quote",
+   "note": "Processor fees excluded"
+  },
+  {
+   "id": "dash-inter",
+   "name": "Interactive Dashboards",
+   "category": "Analytics & Data",
+   "services": [
+    "data",
+    "webapps",
+    "business"
+   ],
+   "price": null,
+   "priceDisplay": "Custom Quote"
+  },
+  {
+   "id": "rt-report",
+   "name": "Real-Time Reporting",
+   "category": "Analytics & Data",
+   "services": [
+    "data",
+    "webapps"
+   ],
+   "price": null,
+   "priceDisplay": "Custom Quote"
+  },
+  {
+   "id": "data-int",
+   "name": "Data Integrations",
+   "category": "Analytics & Data",
+   "services": [
+    "data",
+    "automation",
+    "webapps",
+    "integrations",
+    "business"
+   ],
+   "price": null,
+   "priceDisplay": "Custom Quote"
+  },
+  {
+   "id": "auto-report",
+   "name": "Automated Reports",
+   "category": "Analytics & Data",
+   "services": [
+    "data",
+    "automation",
+    "integrations"
+   ],
+   "price": null,
+   "priceDisplay": "Custom Quote"
+  },
+  {
+   "id": "ai-analytics",
+   "name": "AI-Assisted Analytics",
+   "category": "Analytics & Data",
+   "services": [
+    "data",
+    "webapps"
+   ],
+   "price": null,
+   "priceDisplay": "Custom Quote"
+  },
+  {
+   "id": "auth-plus",
+   "name": "Authentication Enhancements",
+   "category": "Security & Infrastructure",
+   "services": [
+    "webapps",
+    "mobileapps",
+    "websites",
+    "cloud",
+    "security",
+    "business",
+    "integrations"
+   ],
+   "price": null,
+   "priceDisplay": "Custom Quote"
+  },
+  {
+   "id": "rbac",
+   "name": "Role-Based Access Control",
+   "category": "Security & Infrastructure",
+   "services": [
+    "webapps",
+    "mobileapps",
+    "cloud",
+    "security",
+    "business"
+   ],
+   "price": null,
+   "priceDisplay": "Custom Quote"
+  },
+  {
+   "id": "audit-log",
+   "name": "Audit Logging",
+   "category": "Security & Infrastructure",
+   "services": [
+    "webapps",
+    "cloud",
+    "data",
+    "security"
+   ],
+   "price": null,
+   "priceDisplay": "Custom Quote"
+  },
+  {
+   "id": "adv-monitor",
+   "name": "Advanced Monitoring",
+   "category": "Security & Infrastructure",
+   "services": [
+    "cloud",
+    "webapps",
+    "data",
+    "security"
+   ],
+   "price": null,
+   "priceDisplay": "Custom Quote"
+  },
+  {
+   "id": "cloud-scale",
+   "name": "Cloud Scaling",
+   "category": "Security & Infrastructure",
+   "services": [
+    "cloud",
+    "webapps",
+    "data",
+    "security"
+   ],
+   "price": null,
+   "priceDisplay": "Custom Quote",
+   "note": "Cloud usage excluded"
+  },
+  {
+   "id": "sec-special",
+   "name": "Specialized Security Requirements",
+   "category": "Security & Infrastructure",
+   "services": [
+    "cloud",
+    "webapps",
+    "security"
+   ],
+   "price": null,
+   "priceDisplay": "Custom Quote"
+  }
+ ],
+ "budgetsOnce": [
+  "$0 — Free Website Promotion",
+  "$1–$249",
+  "$250–$499",
+  "$500–$999",
+  "$1,000–$2,499",
+  "$2,500–$4,999",
+  "$5,000–$9,999",
+  "$10,000+",
+  "Not Sure — Help Me Estimate"
+ ],
+ "budgetsMonthly": [
+  "$50/month",
+  "$51–$99/month",
+  "$100–$199/month",
+  "$200–$499/month",
+  "$500+/month",
+  "Not Sure"
+ ],
+ "packages": [
+  {
+   "id": "web-presence",
+   "name": "Web Presence",
+   "price": "$750",
+   "priceNote": "Starting at",
+   "supportPrice": "Custom Quote",
+   "target": "Professional websites and foundational digital presence for small businesses.",
+   "includes": [
+    "Professional business website (up to ~5 pages)",
+    "Mobile-responsive, accessible design",
+    "Contact / quote-request forms",
+    "Basic on-page SEO setup",
+    "Launch walkthrough & training"
+   ],
+   "upgrades": [
+    "Booking & payment flows",
+    "Blog / content sections",
+    "E-commerce integrations"
+   ],
+   "exclusions": "Excludes hosting, domain, and third-party fees. Ongoing support quoted separately."
+  },
+  {
+   "id": "business-systems",
+   "name": "Business Systems",
+   "price": "$2,500",
+   "priceNote": "Starting at",
+   "supportPrice": "Custom Quote",
+   "target": "Custom applications, connected systems, and workflow automation.",
+   "includes": [
+    "Custom web or mobile app (scoped MVP)",
+    "1–2 core integrations with your tools",
+    "Workflow or notification automation",
+    "Testing across devices",
+    "Docs, handoff & training"
+   ],
+   "upgrades": [
+    "Additional integrations",
+    "Advanced user roles & permissions",
+    "Customer portal modules"
+   ],
+   "exclusions": "Excludes app-store fees, third-party licenses, and cloud usage. Support quoted separately."
+  },
+  {
+   "id": "data-cloud",
+   "name": "Data & Cloud",
+   "price": "$5,000",
+   "priceNote": "Starting at",
+   "supportPrice": "Custom Quote",
+   "target": "Dashboards, data ingestion, cloud infrastructure, and integrated solutions.",
+   "includes": [
+    "Data pipeline from your key sources",
+    "Cloud infrastructure setup (serverless-first)",
+    "Business dashboard with core views",
+    "Monitoring, backups & recovery plan",
+    "Docs, handoff & training"
+   ],
+   "upgrades": [
+    "AI knowledge assistant",
+    "Advanced analytics & scheduled reports",
+    "Multi-environment setups"
+   ],
+   "exclusions": "Excludes cloud consumption charges and third-party data tools. Support quoted separately."
+  },
+  {
+   "id": "enterprise",
+   "name": "Enterprise Solutions",
+   "price": "Custom Quote",
+   "priceNote": "",
+   "supportPrice": "Custom Quote",
+   "target": "Complex applications, advanced integration, cloud architecture, and specialized engineering engagements.",
+   "includes": [
+    "Multi-system platform architecture",
+    "Custom scope across web, mobile, data & cloud",
+    "Security & compliance planning",
+    "Dedicated build phases with check-ins",
+    "Full docs, training & handoff"
+   ],
+   "upgrades": [
+    "Compliance support packages",
+    "Team training programs",
+    "Long-term optimization roadmap"
+   ],
+   "exclusions": "Scoped individually in a written proposal. No unlimited revisions, hosting, or guarantees unless explicitly included."
+  }
+ ],
+ "packagesNote": "DEPRECATED legacy package set (web-presence/business-systems/data-cloud/enterprise). Kept for backward-compat mapping only. Canonical taxonomy is services[].{starter,growth,premium}.",
+ "optionalServices": [
+  {
+   "icon": "☁️",
+   "name": "Hosting & cloud management",
+   "note": "Quoted per project"
+  },
+  {
+   "icon": "🛠️",
+   "name": "Website maintenance",
+   "note": "Custom Quote"
+  },
+  {
+   "icon": "⚡",
+   "name": "Workflow automation",
+   "note": "From Business Systems"
+  },
+  {
+   "icon": "🔗",
+   "name": "Additional integrations",
+   "note": "Quoted per integration"
+  },
+  {
+   "icon": "🤖",
+   "name": "AI integrations",
+   "note": "Quoted per project"
+  },
+  {
+   "icon": "📊",
+   "name": "Dashboards & reporting",
+   "note": "From Data & Cloud"
+  },
+  {
+   "icon": "🛡️",
+   "name": "Security monitoring",
+   "note": "Custom Quote"
+  },
+  {
+   "icon": "✉️",
+   "name": "Email & notification systems",
+   "note": "Quoted per project"
+  },
+  {
+   "icon": "🚨",
+   "name": "Priority support",
+   "note": "Custom Quote"
+  }
+ ]
 }
