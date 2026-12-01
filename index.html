@@ -165,7 +165,7 @@
 <script>
 /* Staging: promo banner labels render from the single pricing config only. */
 (function(){
-fetch('/config/pricing.json').then(function(r){return r.json()}).then(function(cfg){
+fetch('/config/pricing.json?v=5').then(function(r){return r.json()}).then(function(cfg){
   var promo=(cfg.promotions&&cfg.promotions.active)?cfg.promotions:null;
   if(promo&&promo.smallBusinessWebsite){
     var sbw=promo.smallBusinessWebsite;
