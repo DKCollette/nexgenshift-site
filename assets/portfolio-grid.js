@@ -1,31 +1,33 @@
 /* Portfolio hub renderer: re-renders #workGrid from /config/projects.json (published only).
    Static cards in portfolio/index.html stay as the no-JS / fetch-failure fallback — same pattern as tier-grid.js.
-   Fetch failure => silent catch, static cards remain. Filter keys stay the 5 hub keys; no churn. */
+   Fetch failure => silent catch, static cards remain. Filter keys stay the 4 hub keys; no churn.
+   PUBLIC-SAFE: exposes only name, tagline, screenshots, description, caseStudyUrl, categoryKeys.
+   NEVER exposes: internalStatus, ownerNotes, lastVerified, publicVisibility, honestLimits, status pills. */
 (function () {
   "use strict";
-  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
-  function pillClass(status) {
-    var s = String(status || "").toLowerCase();
-    return (s === "live" || s === "working prototype" || s === "interactive demo") ? "pill ok" : "pill";
-  }
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>\"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function card(p) {
     var shot = (p.screenshots && p.screenshots[0]) || null;
     var img = shot ? '<img src="' + esc(shot.src) + '" alt="' + esc(shot.alt || p.name) + '" loading="lazy" style="width:100%;border-radius:12px;border:1px solid var(--line)">' : "";
     var cats = (p.categoryKeys || []).join(" ");
     var href = p.caseStudyUrl || "/portfolio/";
+    var title = p.tagline ? p.name + " — " + p.tagline : p.name;
+    var link = p.caseStudyUrl
+      ? '<a class="go" href="' + esc(href) + '">Explore Project \u2192</a>'
+      : "";
     return '<article class="card work-card" data-cat="' + esc(cats) + '">'
       + img
-      + '<p style="margin-top:12px"><span class="' + pillClass(p.status) + '">' + esc(String(p.status || "").toUpperCase()) + "</span></p>"
-      + "<h3>" + esc(p.name) + "</h3>"
+      + "<h3>" + esc(title) + "</h3>"
       + "<p>" + esc(p.description || "") + "</p>"
-      + '<p class="hint">Status: ' + esc(p.honestLimits || "") + "</p>"
-      + '<a class="go" href="' + esc(href) + '">View Project \u2192</a></article>';
+      + link + "</article>";
   }
   function init() {
     var grid = document.getElementById("workGrid");
     if (!grid) return;
     fetch("/config/projects.json").then(function (r) { return r.json(); }).then(function (cfg) {
       var pubs = ((cfg && cfg.projects) || []).filter(function (p) { return p && p.published; });
+      // Stable display order; unpublished/private records never reach the DOM.
+      pubs.sort(function (a, b) { return (a.displayOrder || 99) - (b.displayOrder || 99); });
       if (!pubs.length) return; // keep static fallback
       grid.innerHTML = pubs.map(card).join("");
       bindFilters(pubs);

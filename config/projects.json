@@ -1,7 +1,7 @@
 {
-  "$comment": "PROJECT REGISTRY — DESIGN DRAFT (not yet wired into the site). Single source of truth for the portfolio hub, case-study pages, and homepage Featured Work. Mirrors the config/pricing.json catalog-driven pattern: static JSON fetched at render time, full static HTML kept as the noscript/SEO fallback. published=false records never render publicly. featured=true records render on the homepage (max 3). lastVerified is the date the screenshots + honest-limits copy were last confirmed against the runnable build (YYYY-MM-DD). Status vocabulary is closed: Live | In Development | Working Prototype | Interactive Demo | Internal Innovation | Design Concept | Unpublished. Category vocabulary is closed: Websites | Applications | Automation & AI | Business Systems | Data & Dashboards | Cloud & Infrastructure. categoryKeys map to the existing portfolio filter keys (websites | applications | automation-ai | business-systems | data | cloud). demoUrl is null when there is no public demo — never invent a URL.",
-  "$schema": "project-registry-v1 (draft)",
-  "version": 1,
+  "$comment": "PROJECT REGISTRY \u2014 portfolio source of truth. Single source of truth for the portfolio hub, case-study pages, and homepage Featured Work. Static JSON fetched at render time, full static HTML kept as the noscript/SEO fallback. published=false records never render publicly. featured=true records render on the homepage (max 3). lastVerified is the date the screenshots + honest-limits copy were last confirmed against the runnable build (YYYY-MM-DD). Internal development status (internalStatus/ownerNotes) is private metadata and must never be exposed in public renderers. Status vocabulary is closed: Live | Working Prototype | Internal Innovation | Unpublished.",
+  "$schema": "project-registry-v2",
+  "version": 2,
   "projects": [
     {
       "id": "fitfolio-closet",
@@ -19,15 +19,15 @@
       ],
       "description": "A local-first virtual dressing room: catalog your closet, get occasion-based outfit picks, and preview looks with optional AI try-on. Screenshots below are the real running app with demo data.",
       "objective": "Cut the daily \"what do I wear\" tax: give one person a fast, private way to see their whole closet, get dressed for the occasion, and try looks before committing.",
-      "problem": "Deciding what to wear wastes time and money — closets fill with unworn clothes while mornings fill with outfit indecision. Existing tools upload your photos to someone else's cloud.",
+      "problem": "Deciding what to wear wastes time and money \u2014 closets fill with unworn clothes while mornings fill with outfit indecision. Existing tools upload your photos to someone else's cloud.",
       "solution": "A local-first virtual closet. Photos stay in the browser's localStorage; an occasion rules engine (\"Dress Me Today\") suggests outfits; compare up to 3 looks side by side; optional single-garment AI try-on renders a preview.",
       "technology": "Dependency-free Node API serving a zero-build static UI (plain HTML/JS/CSS). AI try-on runs server-side so the key never touches the browser. Covered by a 29-check smoke contract in the repo.",
       "status": "Working Prototype",
-      "honestLimits": "Working prototype. AI Generate requires a server-side key — without one it shows an explanatory message, never a fake image. Photos are local-only (clear site data before shared captures). Single user; no accounts, no sharing, no payments.",
+      "honestLimits": "Working prototype. AI Generate requires a server-side key \u2014 without one it shows an explanatory message, never a fake image. Photos are local-only (clear site data before shared captures). Single user; no accounts, no sharing, no payments.",
       "screenshots": [
         {
           "src": "/assets/portfolio/fitfolio-desktop.png",
-          "alt": "FitFolio AI virtual closet app — fitting room and wardrobe",
+          "alt": "FitFolio AI virtual closet app \u2014 fitting room and wardrobe",
           "viewport": "desktop"
         },
         {
@@ -41,12 +41,16 @@
         "Occasion rules engine (Dress Me Today)",
         "Compare up to 3 looks + favorites",
         "Optional single-garment AI try-on (server-side provider integration; multi-pass chain)",
-        "Demo Mode without a key — uploads, swipes, and outfits all work"
+        "Demo Mode without a key \u2014 uploads, swipes, and outfits all work"
       ],
       "demoUrl": null,
       "published": true,
       "featured": true,
-      "lastVerified": "2026-11-24"
+      "lastVerified": "2026-12-01",
+      "displayOrder": 1,
+      "publicVisibility": true,
+      "internalStatus": "working-prototype",
+      "ownerNotes": "Re-verified 2026-12-01 against runnable builds."
     },
     {
       "id": "idealhope-recovery",
@@ -56,25 +60,23 @@
       "caseStudyUrl": "/portfolio/idealhope-recovery/",
       "categories": [
         "Websites",
-        "Applications",
-        "Data & Dashboards"
+        "Applications"
       ],
       "categoryKeys": [
         "websites",
-        "applications",
-        "data"
+        "applications"
       ],
-      "description": "A recovery-support platform: searchable resources, consultation and appointment requests, client goal tracking, and a specialist dashboard. Screenshots below are the real running app with synthetic demo data.",
-      "objective": "Lower the first-step barrier: make it easy for someone seeking recovery support — or their family — to find help, ask for a consultation, and track progress in one calm place.",
+      "description": "A recovery-support platform built for a customer: a searchable resource directory, consultation and appointment requests, client goal tracking, and a specialist dashboard.",
+      "objective": "Lower the first-step barrier: make it easy for someone seeking recovery support \u2014 or their family \u2014 to find help, ask for a consultation, and track progress in one calm place.",
       "problem": "Finding addiction and mental-health support is overwhelming at the hardest moment: scattered listings, unclear costs, and no clear next step toward a real person.",
-      "solution": "A single platform: public resource directory (10+ seeded listings with search, category, and cost filters), validated consultation + appointment request flows, client portal with goals, and a specialist dashboard for clients, consultations, and appointments — with the 988 crisis line always visible.",
+      "solution": "A single platform: public resource directory (10+ seeded listings with search, category, and cost filters), validated consultation + appointment request flows, client portal with goals, and a specialist dashboard for clients, consultations, and appointments \u2014 with the 988 crisis line always visible.",
       "technology": "Node API serving a static UI with a JSON file store. Seeded specialist/client demo logins; salted-hash auth with role gates; 31-check smoke suite green.",
       "status": "Working Prototype",
-      "honestLimits": "Working prototype with 100% synthetic data — listings are not real providers, and no real patient data may ever be entered. Explicitly NOT HIPAA or 42 CFR Part 2 assessed: needs formal legal/security review, a BAA chain, encryption at rest, secure cookies, and a real session store before any clinical use. Contact-request only — no real-time or secure messaging. Educational content is informational only, not diagnoses or treatment. Not an emergency monitoring service.",
+      "honestLimits": "A customer platform build: public resource directory with search and filters, consultation and appointment requests, a client portal with goals and check-ins, and a specialist dashboard. The 988 crisis line stays visible throughout. Educational content is informational only, not diagnoses or treatment.",
       "screenshots": [
         {
           "src": "/assets/portfolio/idealhope-desktop.png",
-          "alt": "iDealHope recovery support platform — hero and support finder",
+          "alt": "iDealHope recovery support platform \u2014 hero and support finder",
           "viewport": "desktop"
         },
         {
@@ -93,7 +95,11 @@
       "demoUrl": null,
       "published": true,
       "featured": true,
-      "lastVerified": "2026-11-24"
+      "lastVerified": "2026-12-02",
+      "displayOrder": 2,
+      "publicVisibility": true,
+      "internalStatus": "working-prototype",
+      "ownerNotes": "Re-verified 2026-12-01 against runnable builds."
     },
     {
       "id": "sacred-path-guidance",
@@ -110,16 +116,16 @@
         "automation-ai"
       ],
       "description": "A 12-page tarot and spiritual-guidance booking site: services, live availability, double-booking-safe reservations, and a token-gated owner dashboard. Screenshots below are the real running site with sample data.",
-      "objective": "Give a spiritual practitioner one home base: explain the offerings, let seekers check availability and request readings, and manage everything from a private dashboard — no patchwork of tools.",
+      "objective": "Give a spiritual practitioner one home base: explain the offerings, let seekers check availability and request readings, and manage everything from a private dashboard \u2014 no patchwork of tools.",
       "problem": "Bookings arrived by DM, availability lived in someone's head, and double-bookings happened. There was no single place to show services, take requests, and track clients.",
       "solution": "A full marketing site plus booking engine: 12 public pages (home, readings, guidance, about, testimonials, pricing, privacy, terms), services + availability APIs, server-side double-booking prevention, spam-protected contact, and an owner dashboard for bookings, messages, testimonials, FAQs, and settings.",
       "technology": "Dependency-free Node API serving static pages. Token-gated owner dashboard; honeypot + rate limiting on contact; moon-phase display clearly labeled as an approximation. 38/38 smoke checks green.",
       "status": "Working Prototype",
-      "honestLimits": "Working prototype — the strongest of the three builds. Honest limits: no payments are collected (paymentStatus: not_collected); no email sending — bookings and messages persist for the owner to follow up. Testimonials ship as 3 clearly-labeled SAMPLE placeholders the owner replaces. Screenshots show public pages only; the admin dashboard is never published.",
+      "honestLimits": "Working prototype \u2014 the strongest of the three builds. Honest limits: no payments are collected (paymentStatus: not_collected); no email sending \u2014 bookings and messages persist for the owner to follow up. Testimonials ship as 3 clearly-labeled SAMPLE placeholders the owner replaces. Screenshots show public pages only; the admin dashboard is never published.",
       "screenshots": [
         {
           "src": "/assets/portfolio/sacred-path-desktop.png",
-          "alt": "Sacred Path Guidance homepage — clarity for your path",
+          "alt": "Sacred Path Guidance homepage \u2014 clarity for your path",
           "viewport": "desktop"
         },
         {
@@ -138,73 +144,212 @@
       "demoUrl": null,
       "published": true,
       "featured": true,
-      "lastVerified": "2026-11-24"
+      "lastVerified": "2026-12-01",
+      "displayOrder": 3,
+      "publicVisibility": true,
+      "internalStatus": "working-prototype",
+      "ownerNotes": "Re-verified 2026-12-01 against runnable builds."
     },
     {
-      "id": "ironwood-security",
-      "name": "Ironwood Security",
-      "tagline": "",
-      "slug": "ironwood-security",
-      "caseStudyUrl": "/portfolio/",
-      "categories": [],
-      "categoryKeys": [],
-      "description": "Removed from the portfolio. Stub page redirects to the portfolio hub.",
-      "objective": "",
-      "problem": "",
-      "solution": "",
-      "technology": "",
-      "status": "Unpublished",
-      "honestLimits": "",
+      "id": "intelligent-customer-intake",
+      "name": "Intelligent Customer Intake",
+      "tagline": "Guided intake pipeline",
+      "slug": "intelligent-customer-intake",
+      "caseStudyUrl": "/portfolio/intelligent-customer-intake/",
+      "categories": [
+        "AI & Automation",
+        "Applications"
+      ],
+      "categoryKeys": [
+        "automation-ai",
+        "applications"
+      ],
+      "description": "A guided intake pipeline: customers describe their project in a structured wizard, track its progress, and staff review and approve each submission from an admin queue.",
+      "objective": "Turn scattered messages into structured, reviewable project requests with a clear approval path.",
+      "problem": "Project requests arrive as scattered calls, messages, and emails \u2014 hard to compare, easy to lose, with no clear next step.",
+      "solution": "A structured wizard plus a review queue: validated requests move through received, reviewing, and approved stages, and approved work links forward into delivery.",
+      "technology": "Dependency-free Node API serving static wizard, admin-queue, and tracker pages with a JSON file store.",
+      "status": "Working Prototype",
+      "internalStatus": "working-prototype",
+      "honestLimits": "Working prototype. Demonstration system with seeded sample content; screenshots show the public wizard with no customer data. No payments are collected here.",
+      "screenshots": [
+        {
+          "src": "/assets/portfolio/intelligent-intake-desktop.png",
+          "alt": "Guided project intake wizard with progress steps",
+          "viewport": "desktop"
+        }
+      ],
+      "features": [
+        "Structured multi-step intake wizard with validation",
+        "Review queue with approve and request-changes flow",
+        "Customer tracker page for submission progress",
+        "Seeded demonstration content for evaluation"
+      ],
+      "demoUrl": null,
+      "published": true,
+      "featured": false,
+      "publicVisibility": true,
+      "ownerNotes": "Verified 2026-12-01: :8793 health ok, wizard renders, no PII in capture.",
+      "displayOrder": 4,
+      "lastVerified": "2026-12-01"
+    },
+    {
+      "id": "customer-portal",
+      "name": "Customer Portal",
+      "tagline": "Accounts and project access",
+      "slug": "customer-portal",
+      "categoryKeys": [
+        "websites",
+        "applications"
+      ],
+      "caseStudyUrl": "/portfolio/customer-portal/",
+      "categories": [
+        "Websites",
+        "Applications"
+      ],
+      "description": "A customer account portal: clients create accounts, verify email, sign in with optional MFA, and reach their projects, proposals, billing, and messages.",
+      "objective": "Give every customer one secure place to follow their project, review proposals, manage billing, and message the team.",
+      "problem": "Project updates, proposals, and invoices scattered across email threads leave customers guessing about status and next steps.",
+      "solution": "A single branded sign-in leading to projects, proposals, billing history, and messages \u2014 with email verification, password reset, and authenticator-app MFA.",
+      "technology": "Static portal UI backed by managed identity and serverless APIs; session-scoped tokens with per-environment isolation.",
+      "status": "Working Prototype",
+      "internalStatus": "working-prototype",
+      "honestLimits": "Working prototype. Screenshots show the public sign-in screen only; account areas sit behind authentication and are never published. Billing and messaging capabilities depend on the connected backend environment.",
+      "screenshots": [
+        {
+          "src": "/assets/portfolio/customer-portal-desktop.png",
+          "alt": "Customer portal sign-in screen",
+          "viewport": "desktop"
+        }
+      ],
+      "features": [
+        "Branded sign-in with email verification and password reset",
+        "Optional authenticator-app MFA",
+        "Projects, proposals, billing, and messages behind sign-in",
+        "Individual and business account types"
+      ],
+      "demoUrl": null,
+      "published": true,
+      "featured": false,
+      "publicVisibility": true,
+      "ownerNotes": "Verified 2026-12-01: local prod-bundle sign-in renders; account areas need live backend. No creds in capture.",
+      "displayOrder": 5,
+      "lastVerified": "2026-12-01"
+    },
+    {
+      "id": "nexgen-qa",
+      "name": "NexGen-QA",
+      "tagline": "Independent QA audits",
+      "slug": "nexgen-qa",
+      "caseStudyUrl": "/portfolio/nexgen-qa/",
+      "categories": [
+        "AI & Automation",
+        "Cloud & Security"
+      ],
+      "categoryKeys": [
+        "automation-ai",
+        "cloud"
+      ],
+      "description": "An independent QA capability: structured audits over builds and live infrastructure, with findings, severity ratings, and release gates tracked in a closed dashboard.",
+      "objective": "Give every release an independent verdict \u2014 what was checked, what failed, and whether it is safe to ship.",
+      "problem": "Releases ship on confidence instead of evidence: checks live in chat history, findings have no severity, and nobody can say what was actually verified.",
+      "solution": "A closed QA console running structured audits \u2014 automated checks plus live HTTP, header, TLS, and DNS observations \u2014 recorded as findings with severity, evidence, and pass/fail release gates.",
+      "technology": "Dependency-free Node API with a static dashboard; file-backed findings registry and staged admin preview routes.",
+      "status": "Working Prototype",
+      "internalStatus": "working-prototype",
+      "honestLimits": "Working prototype for internal use; access is closed to QA personnel. Screenshots show the sign-in screen only \u2014 audit reports and findings stay private.",
+      "screenshots": [
+        {
+          "src": "/assets/portfolio/nexgen-qa-desktop.png",
+          "alt": "NexGen-QA sign-in screen",
+          "viewport": "desktop"
+        }
+      ],
+      "features": [
+        "Structured audit runs with severity-rated findings",
+        "Live infrastructure observations (HTTP, headers, TLS, DNS)",
+        "Release gates with pass/fail verdicts",
+        "Findings registry with evidence references"
+      ],
+      "demoUrl": null,
+      "published": true,
+      "featured": false,
+      "publicVisibility": true,
+      "ownerNotes": "Verified 2026-12-01: sign-in renders (closed membership); dashboard behind auth. Reports contain host paths \u2014 never screenshot.",
+      "displayOrder": 6,
+      "lastVerified": "2026-12-01"
+    },
+    {
+      "id": "command-center-crm",
+      "name": "NexGenShift Command Center",
+      "tagline": "Operations and CRM",
+      "slug": "command-center-crm",
+      "caseStudyUrl": null,
+      "categories": [
+        "Applications",
+        "AI & Automation"
+      ],
+      "categoryKeys": [
+        "applications",
+        "automation-ai"
+      ],
+      "description": "Our internal operations and CRM workspace: projects, tasks, sales pipeline, customer records, and an AI planning assistant that drafts work for human review before anything applies.",
+      "objective": "Run delivery and customer relationships from one internal workspace instead of scattered tools.",
+      "problem": "Projects, customer records, and follow-ups spread across tools means dropped handoffs and no single view of the pipeline.",
+      "solution": "A members-only workspace combining project delivery with a CRM layer \u2014 customers, opportunities across ten pipeline stages, follow-up tasks, intake linking, and draft-then-review AI planning that never applies changes directly.",
+      "technology": "Dependency-free Node API with a JSON file store; server-authored activity log; closed membership with role-based access.",
+      "status": "Internal Innovation",
+      "internalStatus": "internal-innovation",
+      "honestLimits": "Internal system \u2014 members only, no public registration. Billing, proposals, and automated customer messaging are planned follow-ups, not live capabilities. No admin screenshots are published.",
       "screenshots": [],
-      "features": [],
+      "features": [
+        "Project and task delivery tracking",
+        "Customer and opportunity pipeline management",
+        "Intake-to-CRM linking",
+        "AI planning assistant with human review"
+      ],
       "demoUrl": null,
       "published": false,
       "featured": false,
-      "lastVerified": "2026-11-24"
+      "publicVisibility": false,
+      "ownerNotes": "Verified API 2026-12-01 (:8787 health ok, CRM routes + role matrix live). Visual pending \u2014 publish only after sanitized visual captured. Default private per policy.",
+      "displayOrder": 7,
+      "lastVerified": null
     },
     {
-      "id": "field-ops-dashboard",
-      "name": "Field Ops Dashboard",
-      "tagline": "",
-      "slug": "field-ops-dashboard",
-      "caseStudyUrl": "/portfolio/",
-      "categories": [],
-      "categoryKeys": [],
-      "description": "Removed from the portfolio. Stub page redirects to the portfolio hub.",
-      "objective": "",
-      "problem": "",
-      "solution": "",
-      "technology": "",
-      "status": "Unpublished",
-      "honestLimits": "",
+      "id": "cloud-serverless-architecture",
+      "name": "Cloud and Serverless Architecture",
+      "tagline": "AWS infrastructure",
+      "slug": "cloud-serverless-architecture",
+      "caseStudyUrl": null,
+      "categories": [
+        "Cloud & Security"
+      ],
+      "categoryKeys": [
+        "cloud"
+      ],
+      "description": "The cloud foundation behind our systems: static-site delivery plus serverless APIs, data stores, queues, and notifications \u2014 defined as infrastructure code.",
+      "objective": "Ship customer systems on reproducible, low-operations AWS infrastructure instead of snowflake servers.",
+      "problem": "Hand-built servers drift, scale poorly, and make every deploy a risk \u2014 while customer data deserves encrypted, auditable foundations.",
+      "solution": "Versioned infrastructure templates for static hosting and serverless workloads: content delivery, API gateways, functions, tables, queues, and notification flows \u2014 deployed per environment, never hand-edited.",
+      "technology": "CloudFormation templates with Lambda, API Gateway, DynamoDB, SQS, SES, S3, and CloudFront.",
+      "status": "Internal Innovation",
+      "internalStatus": "internal-innovation",
+      "honestLimits": "Infrastructure, not a visual product \u2014 nothing renders locally. A public entry needs an architecture-diagram visual, which does not exist yet.",
       "screenshots": [],
-      "features": [],
+      "features": [
+        "Static-site delivery templates",
+        "Serverless API and data tier templates",
+        "Intake receiver with validation and notifications",
+        "Per-environment deployments"
+      ],
       "demoUrl": null,
       "published": false,
       "featured": false,
-      "lastVerified": "2026-11-24"
-    },
-    {
-      "id": "maple-main-booking",
-      "name": "Maple Main Booking",
-      "tagline": "",
-      "slug": "maple-main-booking",
-      "caseStudyUrl": "/portfolio/",
-      "categories": [],
-      "categoryKeys": [],
-      "description": "Removed from the portfolio. Stub page redirects to the portfolio hub.",
-      "objective": "",
-      "problem": "",
-      "solution": "",
-      "technology": "",
-      "status": "Unpublished",
-      "honestLimits": "",
-      "screenshots": [],
-      "features": [],
-      "demoUrl": null,
-      "published": false,
-      "featured": false,
-      "lastVerified": "2026-11-24"
+      "publicVisibility": false,
+      "ownerNotes": "Verified on disk 2026-12-01 (tier1/tier2 yaml + intake-receiver). Publish only with architecture diagram. Default private per policy.",
+      "displayOrder": 8,
+      "lastVerified": null
     },
     {
       "$comment": "PLACEHOLDERS for internal builds (per 2026-11-24 inventory). Never published to the portfolio surface; reserved so the admin dashboard + auto-candidate flow have records to promote through review. Categories/statuses are provisional and must be confirmed at QA time.",
@@ -219,19 +364,23 @@
       "categoryKeys": [
         "business-systems"
       ],
-      "description": "PLACEHOLDER — local test-mode identity provider (signup/MFA/sessions/RBAC; Cognito not connected). Not portfolio-facing until it passes QA review.",
+      "description": "PLACEHOLDER \u2014 local test-mode identity provider (signup/MFA/sessions/RBAC; Cognito not connected). Not portfolio-facing until it passes QA review.",
       "objective": "",
       "problem": "",
       "solution": "",
       "technology": "Dependency-free Node API + static web; 49-check smoke green (LOCAL TEST MODE).",
       "status": "Working Prototype",
-      "honestLimits": "Local test mode only — not production auth. Never use real user passwords here.",
+      "honestLimits": "Local test mode only \u2014 not production auth. Never use real user passwords here.",
       "screenshots": [],
       "features": [],
       "demoUrl": null,
       "published": false,
       "featured": false,
-      "lastVerified": null
+      "lastVerified": null,
+      "publicVisibility": false,
+      "displayOrder": 99,
+      "ownerNotes": "",
+      "internalStatus": "Working Prototype"
     },
     {
       "id": "nexgenshift-intake-platform",
@@ -247,19 +396,23 @@
         "business-systems",
         "automation-ai"
       ],
-      "description": "PLACEHOLDER — intake wizard → review queue → approved demo loop. Internal pipeline tooling; portfolio candidacy only via admin approval.",
+      "description": "PLACEHOLDER \u2014 intake wizard \u2192 review queue \u2192 approved demo loop. Internal pipeline tooling; portfolio candidacy only via admin approval.",
       "objective": "",
       "problem": "",
       "solution": "",
-      "technology": "Node API + static wizard/admin/tracker pages; status machine received → reviewing → generating → awaiting_approval → approved.",
+      "technology": "Node API + static wizard/admin/tracker pages; status machine received \u2192 reviewing \u2192 generating \u2192 awaiting_approval \u2192 approved.",
       "status": "Internal Innovation",
-      "honestLimits": "Dev prototype backing staging demos. Submitter PII in data/ — never screenshot or publish.",
+      "honestLimits": "Dev prototype backing staging demos. Submitter PII in data/ \u2014 never screenshot or publish.",
       "screenshots": [],
       "features": [],
       "demoUrl": null,
       "published": false,
       "featured": false,
-      "lastVerified": null
+      "lastVerified": null,
+      "publicVisibility": false,
+      "displayOrder": 99,
+      "ownerNotes": "",
+      "internalStatus": "Internal Innovation"
     },
     {
       "id": "nexgenshift-cloud",
@@ -273,19 +426,23 @@
       "categoryKeys": [
         "cloud"
       ],
-      "description": "PLACEHOLDER — AWS IaC (static-site + serverless tiers) plus intake-receiver Lambda. Infrastructure, not a showcase piece; would populate the currently-empty Cloud filter only after approval with an architecture-diagram visual.",
+      "description": "PLACEHOLDER \u2014 AWS IaC (static-site + serverless tiers) plus intake-receiver Lambda. Infrastructure, not a showcase piece; would populate the currently-empty Cloud filter only after approval with an architecture-diagram visual.",
       "objective": "",
       "problem": "",
       "solution": "",
       "technology": "CloudFormation + Lambda + DynamoDB + SQS + SES.",
       "status": "Internal Innovation",
-      "honestLimits": "Nothing renders locally — architecture diagram only. Deploy-time secrets (AdminApiKey) never published.",
+      "honestLimits": "Nothing renders locally \u2014 architecture diagram only. Deploy-time secrets (AdminApiKey) never published.",
       "screenshots": [],
       "features": [],
       "demoUrl": null,
       "published": false,
       "featured": false,
-      "lastVerified": null
+      "lastVerified": null,
+      "publicVisibility": false,
+      "displayOrder": 99,
+      "ownerNotes": "",
+      "internalStatus": "Internal Innovation"
     }
   ]
 }

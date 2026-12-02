@@ -66,17 +66,20 @@
   fetch("/config/projects.json").then(function (r) { return r.json(); }).then(function (cfg) {
     var recs = (cfg && cfg.projects) || [];
     if (!recs.length) { box.innerHTML = "<p class='hint'>No records.</p>"; return; }
-    box.innerHTML = "<table class='admin-table'><thead><tr><th>ID</th><th>Status</th><th>Flags</th><th>Verified</th><th>Action</th></tr></thead><tbody>"
+    box.innerHTML = "<table class='admin-table'><thead><tr><th>ID</th><th>Public status</th><th>Flags</th><th>Verified</th><th>Internal</th><th>Action</th></tr></thead><tbody>"
       + recs.map(function (p, i) {
         var shots = ((p.screenshots || []).map(function (s) { return "<img src='" + esc(s.src) + "'>"; }).join(" "));
         var checks = "<ul class='hint' style='margin:4px 0 0;padding-left:16px'>"
           + "<li>Screenshots " + ((p.published && !(p.screenshots || []).length) ? "MISSING" : "ok (" + (p.screenshots || []).length + ")") + "</li>"
-          + "<li>Copy sweep " + ((p.published && !p.honestLimits) ? "MISSING" : "ok") + "</li>"
-          + "<li>Status pill: " + esc(p.status || "—") + "</li></ul>";
+          + "<li>Detail page " + ((p.published && !p.caseStudyUrl) ? "MISSING" : "ok") + "</li>"
+          + "<li>Public status: " + esc(p.status || "—") + "</li></ul>";
+        var internal = "<span class='hint'>internal: " + esc(p.internalStatus || "—") + "</span>"
+          + (p.ownerNotes ? "<br><span class='hint'>" + esc(p.ownerNotes) + "</span>" : "");
         return "<tr><td><b>" + esc(p.name || p.id) + "</b><br><span class='hint'>" + esc(p.id) + "</span><br>" + shots + checks + "</td>"
           + "<td>" + esc(p.status || "—") + "</td>"
           + "<td>published:" + (p.published ? "yes" : "no") + "<br>featured:" + (p.featured ? "yes" : "no") + "</td>"
           + "<td>" + esc(p.lastVerified || "null") + "</td>"
+          + "<td>" + internal + "</td>"
           + "<td><button class='btn btn-primary btn-sm' data-approve='" + i + "'>Approve</button> "
           + "<button class='btn btn-ghost btn-sm' data-changes='" + i + "'>Request changes</button></td></tr>";
       }).join("") + "</tbody></table>"
