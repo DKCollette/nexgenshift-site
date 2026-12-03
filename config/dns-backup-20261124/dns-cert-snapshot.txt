@@ -1,0 +1,27 @@
+=== DoH snapshot 2026-11-24T02:01:20Z ===
+--- nexgenshift.com A ---
+{"Status":0,"TC":false,"RD":true,"RA":true,"AD":false,"CD":false,"Question":[{"name":"nexgenshift.com","type":1}],"Answer":[{"name":"nexgenshift.com","type":1,"TTL":1799,"data":"185.199.111.153"},{"name":"nexgenshift.com","type":1,"TTL":1799,"data":"185.199.108.153"},{"name":"nexgenshift.com","type":1,"TTL":1799,"data":"185.199.110.153"},{"name":"nexgenshift.com","type":1,"TTL":1799,"data":"185.199.109.153"}]}
+--- nexgenshift.com NS ---
+{"Status":0,"TC":false,"RD":true,"RA":true,"AD":false,"CD":false,"Question":[{"name":"nexgenshift.com","type":2}],"Answer":[{"name":"nexgenshift.com","type":2,"TTL":1800,"data":"dns1.registrar-servers.com."},{"name":"nexgenshift.com","type":2,"TTL":1800,"data":"dns2.registrar-servers.com."}]}
+--- nexgenshift.com SOA ---
+{"Status":0,"TC":false,"RD":true,"RA":true,"AD":false,"CD":false,"Question":[{"name":"nexgenshift.com","type":6}],"Answer":[{"name":"nexgenshift.com","type":6,"TTL":3601,"data":"dns1.registrar-servers.com. hostmaster.registrar-servers.com. 1795300839 43200 3600 604800 3601"}]}
+--- nexgenshift.com MX ---
+{"Status":0,"TC":false,"RD":true,"RA":true,"AD":false,"CD":false,"Question":[{"name":"nexgenshift.com","type":15}],"Answer":[{"name":"nexgenshift.com","type":15,"TTL":3600,"data":"1 nexgenshift-com.mail.protection.outlook.com."}]}
+--- nexgenshift.com TXT ---
+{"Status":0,"TC":false,"RD":true,"RA":true,"AD":false,"CD":false,"Question":[{"name":"nexgenshift.com","type":16}],"Answer":[{"name":"nexgenshift.com","type":16,"TTL":1799,"data":"\"MS=ms95913544\""},{"name":"nexgenshift.com","type":16,"TTL":1799,"data":"\"v=spf1 include:spf.protection.outlook.com -all\""}]}
+--- www.nexgenshift.com CNAME ---
+{"Status":0,"TC":false,"RD":true,"RA":true,"AD":false,"CD":false,"Question":[{"name":"www.nexgenshift.com","type":5}],"Answer":[{"name":"www.nexgenshift.com","type":5,"TTL":1799,"data":"nexgenshift.com."}]}
+=== apex cert ===
+subject=CN=nexgenshift.com
+issuer=C=US, O=Let's Encrypt, CN=YR2
+notBefore=Nov  1 15:57:51 2026 GMT
+notAfter=Jan 30 15:57:50 2027 GMT
+X509v3 Subject Alternative Name: 
+    DNS:nexgenshift.com
+=== www cert ===
+subject=CN=*.github.io
+issuer=C=US, O=Let's Encrypt, CN=YR1
+notBefore=Sep 30 23:44:46 2026 GMT
+notAfter=Dec 29 23:44:45 2026 GMT
+=== CNAME file ===
+nexgenshift.com

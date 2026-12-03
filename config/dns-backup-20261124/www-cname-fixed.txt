@@ -1,0 +1,1 @@
+{"Status":0,"TC":false,"RD":true,"RA":true,"AD":false,"CD":false,"Question":[{"name":"www.nexgenshift.com","type":5}],"Answer":[{"name":"www.nexgenshift.com","type":5,"TTL":1566,"data":"nexgenshift.com."}]}
