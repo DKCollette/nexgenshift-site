@@ -1,4 +1,6 @@
-# NexGenShift Brand Assets (approved master: 2026-12-03)
+# NexGenShift Brand Assets
+PRIMARY SITE LOCKUP (2026-12-03): `nexgenshift-logo-horizontal-master.png` (runner + portal icon with NexGenShift wordmark) → header/footer use `nexgenshift-logo-horizontal.webp` (396x96, displayed 38px tall / 32px mobile). No separate text next to it.
+Portal emblem (first master: `nexgenshift-logo-master.png`) retained for favicon, social fallback, and full-brand contexts.
 Master logo: `nexgenshift-logo-master.png` — white-background official company logo. DO NOT modify.
 - `nexgenshift-logo-light.webp` — full lockup, web-optimized for light backgrounds.
 - `nexgenshift-logo-transparent.png` — emblem with edge-background removed via border flood-fill; internal white highlights/figure/portal preserved.
