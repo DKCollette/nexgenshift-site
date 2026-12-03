@@ -26,6 +26,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 .nav-inner{max-width:var(--max);margin:0 auto;padding:12px 24px;display:flex;align-items:center;gap:26px;position:relative}
 .logo{display:flex;align-items:center;gap:9px;font-weight:900;font-size:1.15rem;letter-spacing:-.5px;color:var(--plum);text-decoration:none}
 .logo-mark{width:32px;height:32px;border-radius:9px;background:linear-gradient(135deg,var(--purple2),var(--purple));color:#fff;display:grid;place-items:center;font-weight:900;font-size:1.05rem;box-shadow:var(--shadow-sm)}
+.logo-img{width:32px;height:32px;border-radius:9px;object-fit:cover;background:#fff;box-shadow:var(--shadow-sm);flex:none}
 .nav-links{display:flex;gap:4px;margin-left:auto;align-items:center}
 .nav-links a{text-decoration:none;color:var(--ink);font-weight:600;font-size:.9rem;padding:8px 12px;border-radius:10px}
 .nav-links a:hover{background:var(--lavender);color:var(--purple)}
