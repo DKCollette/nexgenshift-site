@@ -1,0 +1,16 @@
+=== POST-FIX 2026-11-24T03:23:35Z ===
+www CNAME: {"Status":0,"TC":false,"RD":true,"RA":true,"AD":false,"CD":false,"Question":[{"name":"www.nexgenshift.com","type":5}],"Answer":[{"name":"www.nexgenshift.com","type":5,"TTL":1548,"data":"nexgenshift.com."}]}
+=== apex cert ===
+subject=CN=nexgenshift.com
+issuer=C=US, O=Let's Encrypt, CN=YR1
+notBefore=Nov 24 02:24:32 2026 GMT
+notAfter=Feb 22 02:24:31 2027 GMT
+X509v3 Subject Alternative Name: 
+    DNS:nexgenshift.com, DNS:www.nexgenshift.com
+=== www cert ===
+subject=CN=nexgenshift.com
+issuer=C=US, O=Let's Encrypt, CN=YR1
+notBefore=Nov 24 02:24:32 2026 GMT
+notAfter=Feb 22 02:24:31 2027 GMT
+X509v3 Subject Alternative Name: 
+    DNS:nexgenshift.com, DNS:www.nexgenshift.com
