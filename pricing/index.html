@@ -60,8 +60,8 @@
 </div></section>
 
 <section class="block" style="padding-top:0"><div class="container">
-<div class="sec-head reveal"><div><p class="eyebrow">Why annual</p><h2>Annual saves 23%.</h2></div><p>Every Starter plan shows both billing options. Annual is one upfront payment for 12 months — same plan, lower effective monthly cost.</p></div>
-<div class="reveal card" id="savingsBox"><p style="color:var(--muted);font-size:.9rem">Toggle billing above to compare monthly vs annual on every Starter card.</p></div>
+<div class="sec-head reveal"><div><p class="eyebrow">Why annual</p><h2>Annual saves 23%.</h2></div><p>Every non-promotional Starter plan shows both billing options. Annual is one upfront payment for 12 months — same plan, lower effective monthly cost. Websites Starter is monthly-only during the current promotion.</p></div>
+<div class="reveal card" id="savingsBox"><p style="color:var(--muted);font-size:.9rem">Toggle billing above to compare monthly vs annual on every non-promotional Starter card.</p></div>
 </div></section>
 
 <section class="block" style="padding-top:0"><div class="container">
@@ -169,7 +169,7 @@ function render(cfg){
   consult.innerHTML=cfg.services.map(consultCard).join('');
   var totM=standalone.reduce(function(s,x){return s+(x.starter.monthly_cents||0)},0);
   var totA=standalone.reduce(function(s,x){return s+(x.starter.annual_upfront_cents||0)},0);
-  savingsBox.innerHTML='<p><b>Annual saves 23% on every Starter plan.</b> All Starter annual plans combined: <b>'+money(totA)+'/year</b> vs '+money(totM*12)+'/year monthly — you keep <b>'+money(totM*12-totA)+'</b>.</p>';
+  savingsBox.innerHTML='<p><b>Annual saves 23% on every non-promotional Starter plan.</b> All Starter annual plans combined: <b>'+money(totA)+'/year</b> vs '+money(totM*12)+'/year monthly — you keep <b>'+money(totM*12-totA)+'</b>.</p>';
   if(window.__ngsReveal)window.__ngsReveal(cats.parentNode);
 }
 fetch('/config/pricing-public.json?v20261201i').then(function(r){if(!r.ok)throw 0;return r.json()}).then(render).catch(function(){cats.innerHTML='<p style="color:var(--muted)">Pricing is temporarily unavailable — please <a href="/start/">contact us</a> for current packages.</p>';});
