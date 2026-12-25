@@ -33,7 +33,7 @@
       var post = (window.NGSIntake ? NGSIntake.send : function () { return Promise.reject(new Error("intake_unavailable")); });
       post({ kind: consult ? "consultation" : "contact", subject: (consult ? "Consultation Request: " : "New Inquiry: ") + topic + " | " + name, name: name, email: email, message: "Topic: " + topic + "\n" + svcExtra + "\n" + msg, source: "contact-form" }, idem)
         .then(function (d) {
-          if (ok) { ok.textContent = "Thanks, " + name.split(" ")[0] + "! Message received" + (d.trackingId ? " (" + d.trackingId + ")" : "") + " — we reply within one business day."; ok.style.display = "block"; }
+          if (ok) { ok.textContent = "Thanks, " + name.split(" ")[0] + "! Message received" + (d.trackingId ? " (" + d.trackingId + ")" : "") + " — we reply within 2 business days."; ok.style.display = "block"; }
           f.querySelectorAll("input[type=text],input[type=email],textarea").forEach(function (i) { i.value = ""; });
           if (btn) { btn.disabled = false; btn.textContent = "Send message →"; }
         }).catch(function (sendErr) {
@@ -51,7 +51,7 @@
     f.setAttribute('data-live-contact', '');
     var sel = document.getElementById('cf-budget');
     if (sel && sel.options.length <= 1) {
-      ['$0 — Free Website Promotion','$1–$249','$250–$499','$500–$999','$1,000–$2,499','$2,500–$4,999','$5,000–$9,999','$10,000+','Not Sure — Help Me Estimate'].forEach(function (b) {
+      ['$1–$249','$250–$499','$500–$999','$1,000–$2,499','$2,500–$4,999','$5,000–$9,999','$10,000+','Not Sure — Help Me Estimate'].forEach(function (b) {
         var o = document.createElement('option'); o.textContent = b; sel.appendChild(o);
       });
     }
@@ -160,7 +160,7 @@
   /* ---- Automation savings calculator ---- */
   var sv = $("#savings");
   if (sv) {
-    var so = $("#sav-out");
+    var so = $("#sv-out");
     function sCalc() {
       var hrs = Math.max(0, parseFloat($("#sv-hrs").value) || 0);
       var rate = Math.max(0, parseFloat($("#sv-rate").value) || 0);

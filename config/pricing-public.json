@@ -3,7 +3,7 @@
  "generated": "2026-12-01",
  "catalogVersion": 5,
  "promotions": {
-  "active": true,
+  "active": false,
   "id": "SBW-LAUNCH-2026",
   "label": "Limited-Time Offer",
   "smallBusinessWebsite": {
@@ -53,7 +53,7 @@
    }
   ],
   "starts": "2026-11-01",
-  "expires": null,
+  "expires": "2026-12-25",
   "eligibility": "Qualifying standard small-business websites only. Custom applications, advanced integrations, and specialized functionality are separately quoted.",
   "freeFirstMonths": 1,
   "firstRecurring": "month-two",
