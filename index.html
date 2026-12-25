@@ -20,7 +20,7 @@
 <meta property="og:url" content="https://nexgenshift.com/">
 <link rel="stylesheet" href="/assets/site.css">
 <link rel="stylesheet" href="/assets/extra.css">
-<link rel="stylesheet" href="/assets/ngs.css?v=20261225c">
+<link rel="stylesheet" href="/assets/ngs.css?v=20261225d">
 <script src="/assets/offer.js?v=20261225c"></script>
 </head>
 <body>
@@ -30,9 +30,10 @@
   <div class="nav-inner">
     <a class="logo" href="/" aria-label="NexGenShift home"><img class="logo-lockup" src="/assets/brand/nexgenshift-logo-horizontal.webp" alt="NexGenShift" width="396" height="96" fetchpriority="high"></a>
     <button class="hamburger" id="hamburger" aria-expanded="false" aria-controls="primaryNav" aria-label="Open menu">☰</button>
-    <nav class="nav-links" id="primaryNav" aria-label="Primary"><a href="/services/">Services</a><a href="/portfolio/">Our work</a><a href="/pricing/">Pricing</a><a href="/about/">About</a><a href="/start/" class="mobile-only">Start a project</a></nav>
+    <nav class="nav-links" id="primaryNav" aria-label="Primary"><a href="/services/">Services</a><a href="/portfolio/">Our work</a><a href="/pricing/">Pricing</a><a href="/about/">About</a><a href="https://app.nexgenshift.com/portal/" class="mobile-only">Sign in</a><a href="https://app.nexgenshift.com/portal/" class="mobile-only">Start my project</a></nav>
     <div class="nav-cta">
-      <a class="btn btn-primary btn-sm" href="/start/">Start a project</a>
+      <a class="sign-in" href="https://app.nexgenshift.com/portal/">Sign in</a>
+      <a class="btn btn-primary btn-sm" href="https://app.nexgenshift.com/portal/">Start my project</a>
     </div>
   </div>
 </header>
@@ -42,18 +43,19 @@
 <svg aria-hidden="true" width="1500" height="860" viewBox="0 0 1500 860" fill="none"><rect x="60" y="16" width="1380" height="1000" rx="210" stroke="#ede3ff" stroke-width="22"/><rect x="112" y="52" width="1276" height="960" rx="176" stroke="#ddf1fb" stroke-width="20"/><rect x="162" y="86" width="1176" height="920" rx="146" stroke="#e4d6ff" stroke-width="18"/><rect x="206" y="116" width="1088" height="880" rx="118" fill="#fff" fill-opacity=".8"/></svg>
 <div class="in">
 <h1>You think it.<br><span>We build it.</span></h1>
-<p class="lead">Describe the website, app or automation you need. Our team plans it with you and gives you a fixed price in writing.</p>
-<form class="idea" id="ideaForm" action="/start/" novalidate>
+<p class="lead">Describe your website and see a first version in minutes. Then change it by chatting, or ask our team for help.</p>
+<form class="idea" id="ideaForm" action="https://app.nexgenshift.com/portal/" novalidate>
 <label for="idea">What would you like to build?</label>
-<textarea id="idea" rows="3" maxlength="1500" placeholder="A booking website for my hair salon, with our services, prices and photos"></textarea>
-<div class="row"><p id="ideaHint">Free consultation. No payment to start.</p><button class="btn btn-primary" type="submit">Start my project</button></div>
+<textarea id="idea" rows="3" maxlength="1500" placeholder="A website for my hair salon, with our services, prices and photos"></textarea>
+<div class="row"><p id="ideaHint">Free to start. No card needed.</p><button class="btn btn-primary" type="submit">Start my project</button></div>
 </form>
 <div class="chips" id="ideaChips" aria-label="Example ideas">
-<button type="button" data-idea="A booking website for my hair salon, with our services, prices and photos">Hair salon</button>
+<button type="button" data-idea="A website for my hair salon, with our services, prices and photos">Hair salon</button>
 <button type="button" data-idea="A restaurant website with our menu, opening hours and catering">Restaurant</button>
 <button type="button" data-idea="A website for my plumbing business where people can ask for a quote">Plumber</button>
-<button type="button" data-idea="An automation that follows up with new customers so nobody is forgotten">Follow-ups</button>
+<button type="button" data-idea="A website for my cleaning business, with our services, areas and how to get a quote">Cleaning company</button>
 </div>
+<p class="other-way">Need an app, online booking or an automation? <a href="/start/">Talk to our team</a></p>
 </div>
 </section>
 
@@ -105,14 +107,10 @@
 </div></section>
 
 <section class="sect tint" id="early"><div class="wrap early">
-<div><h2 class="h2">Coming soon: build it yourself by chat</h2>
-<p class="lead">Describe a website, watch it appear, then change it just by asking. Leave your email and we’ll invite you when it opens.</p>
-<p style="margin-top:14px;font-weight:700">Start free with 25 credits. Plans from $19 a month. <a href="/pricing/#builder">See the plans</a></p>
-<form id="earlyForm" novalidate>
-<div class="hp" aria-hidden="true"><label for="ea-web">Leave this empty</label><input id="ea-web" type="text" tabindex="-1" autocomplete="off"></div>
-<div class="join"><input id="ea-name" type="text" autocomplete="name" aria-label="Your name" placeholder="Your name"><input id="ea-email" type="email" autocomplete="email" aria-label="Your email" placeholder="Your email"><button class="btn btn-primary" type="submit">Join early access</button></div>
-<p class="msg" id="ea-msg" role="status" hidden></p>
-</form></div>
+<div><h2 class="h2">Build it yourself by chat</h2>
+<p class="lead">Describe a website, watch it appear, then change it just by asking. Put it online when you’re happy with it.</p>
+<p style="margin-top:14px;font-weight:700">Start free with 25 credits. No card needed. <a href="/pricing/#builder">See the plans</a></p>
+<p style="margin-top:22px"><a class="btn btn-primary" href="https://app.nexgenshift.com/portal/">Start free</a></p></div>
 <div class="mock2" role="img" aria-label="Illustration of the chat builder: a request on the left, a bakery website on the right"><div aria-hidden="true"><div class="chat"><span class="bub me">A website for my bakery</span><span class="bub">Here is your first version.</span><span class="bub me">Add our opening hours</span></div><div class="site"><b>Fresh from 6 every morning</b><i></i></div></div></div>
 </div></section>
 </main>
@@ -130,6 +128,6 @@
 
 <script src="/assets/intake-client.js"></script>
 <script src="/assets/site.js"></script>
-<script src="/assets/start.js?v=20261225c"></script>
+<script src="/assets/start.js?v=20261225d"></script>
 </body>
 </html>

@@ -1,4 +1,4 @@
-/* Home, pricing and start pages: carries the visitor's idea to the start page, and sends requests to the intake. */
+/* Home, pricing and start pages: carries the visitor's idea to the website builder, and sends requests to the intake. */
 (function () {
   "use strict";
   var $ = function (id) { return document.getElementById(id); };
@@ -23,13 +23,13 @@
       var v = idea.value.trim();
       if (!v) { hint(true); idea.focus(); return; }
       keep(KEY, v); keep(KIND, "");
-      location.href = form.getAttribute("action");
+      location.href = form.getAttribute("action") + "#idea=" + encodeURIComponent(v); // after a #, so it is never sent to a server on the way
     });
   }
   function hint(bad) {
     var p = $("ideaHint");
     p.className = bad ? "bad" : "";
-    p.textContent = bad ? "Tell us what you want to build first." : "Free consultation. No payment to start.";
+    p.textContent = bad ? "Tell us what you want to build first." : "Free to start. No card needed.";
   }
 
   /* "Talk to us" buttons remember which project was chosen */
@@ -48,7 +48,7 @@
     document.querySelectorAll("[data-m]").forEach(function (x) { x.textContent = x.getAttribute("data-" + t.getAttribute("data-bill")); });
   });
 
-  /* Early access */
+  /* Told when paid plans open */
   var early = $("earlyForm");
   if (early) early.addEventListener("submit", function (e) {
     e.preventDefault();
@@ -57,10 +57,10 @@
     if (name.length < 2) need.push("your name");
     if (!okEmail(email)) need.push("a valid email");
     if (need.length) return say("ea-msg", "Add " + list(need) + ".", true);
-    send(early, "Joining…", {
-      kind: "contact", subject: "Early access: website builder | " + name, name: name, email: email,
-      message: "Topic: Early access to the chat website builder" + (plan ? "\nPlan of interest: " + plan : "") + "\n\nPlease invite me when the website builder opens.", source: "early-access"
-    }, function () { early.querySelector(".join").hidden = true; say("ea-msg", "You’re on the list. We’ll email you when it opens.", false); },
+    send(early, "Saving…", {
+      kind: "contact", subject: "Paid plans: tell me when they open | " + name, name: name, email: email,
+      message: "Topic: Website builder paid plans" + (plan ? "\nPlan of interest: " + plan : "") + "\n\nPlease tell me when paid plans open.", source: "early-access"
+    }, function () { early.querySelector(".join").hidden = true; say("ea-msg", "You’re on the list. We’ll email you when paid plans open.", false); },
        function (t) { say("ea-msg", t, true); });
   });
   function say(id, text, bad) { var m = $(id); m.textContent = text; m.className = "msg " + (bad ? "bad" : "good"); m.hidden = false; }
