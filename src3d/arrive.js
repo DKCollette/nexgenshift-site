@@ -20,7 +20,7 @@ function start() {
   const mats = [plastic(0xc7abff, 0x3a2470), plastic(0x93dcf6, 0x124a63), plastic(0x7a14f0, 0x2a0066)], white = new MeshStandardMaterial({ color: 0xffffff, roughness: .5 });
   const paper = new MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: .93, toneMapped: false });
   const loader = new TextureLoader(), pics = {};
-  let W = 0, H = 0, t = 0, last = 0, raf = 0, arches = [], cards = [], sx = 0, sy = 0, px = 0, py = 0, gone = false;
+  let W = 0, H = 0, t = 0, last = 0, raf = 0, arches = [], cards = [], sx = 0, sy = 0, px = 0, py = 0, gone = false, ready = false; const waits = [];
 
   const arch = (p, hw, top, r, bottom) => { p.moveTo(-hw, bottom); p.lineTo(-hw, bottom + 100); p.absarc(-hw + r, top - r, r, Math.PI, Math.PI / 2, true); p.absarc(hw - r, top - r, r, Math.PI / 2, 0, true); p.lineTo(hw, bottom); return p; };
   const round = (w, h, r) => { const s = new Shape(), x = w / 2, y = h / 2; s.moveTo(-x + r, -y); s.lineTo(x - r, -y); s.absarc(x - r, -y + r, r, -Math.PI / 2, 0); s.lineTo(x, y - r); s.absarc(x - r, y - r, r, 0, Math.PI / 2); s.lineTo(-x + r, y); s.absarc(-x + r, y - r, r, Math.PI / 2, Math.PI); s.lineTo(-x, -y + r); s.absarc(-x + r, -y + r, r, Math.PI, Math.PI * 1.5); return s; };
@@ -56,7 +56,10 @@ function start() {
       const v = (FAR - c[4]) / FAR; g.userData = { i, x: c[1] * c[2] * v, y: (H / 2 - c[3]) * v, z: c[4], ry: c[5], rz: c[6] }; world.add(g); cards.push(g);
     });
   }
-  function pic(n) { const m = loader.load(new URL("portfolio/sites/" + n + ".webp", base).href, wake); m.colorSpace = SRGBColorSpace; m.anisotropy = 8; return m; }
+  // each picture is unpacked and handed to the graphics card before anything moves, so nothing stalls halfway
+  function pic(n) {
+    let done; waits.push(new Promise(ok => { done = ok; }));
+    const m = loader.load(new URL("portfolio/sites/" + n + ".webp", base).href, () => { const go = () => { gl.initTexture(m); done(); if (ready) wake(); }; m.image.decode ? m.image.decode().then(go, go) : go(); }, undefined, () => done()); m.colorSpace = SRGBColorSpace; m.anisotropy = 8; return m; }
 
   // lighter while things move, full detail once they settle
   let fine = null;
@@ -76,7 +79,7 @@ function start() {
     const k = 1 - Math.exp(-dt * 5); sx += (px - sx) * k; sy += (py - sy) * k; draw();
     if (!gone && (t < END || Math.abs(px - sx) + Math.abs(py - sy) > .002)) raf = requestAnimationFrame(tick);
   }
-  function wake() { if (lazy) return draw(); if (!raf && !gone && !held) { last = performance.now(); raf = requestAnimationFrame(tick); } }
+  function wake() { if (!ready) return; if (lazy) return draw(); if (!raf && !gone && !held) { last = performance.now(); raf = requestAnimationFrame(tick); } }
   let held = false, slow = 0, lazy = false;
   function size() {
     const w = hero.clientWidth, h = w < 700 ? Math.min(hero.clientHeight, 860) : 1120; if (w === W && h === H) return;
@@ -89,7 +92,13 @@ function start() {
   if (matchMedia("(hover:hover) and (pointer:fine)").matches) hero.addEventListener("pointermove", e => { px = e.clientX / innerWidth * 2 - 1; py = clamp(e.clientY / innerHeight) * 2 - 1; if (!lazy) wake(); });
   new IntersectionObserver(e => { gone = !e[0].isIntersecting; wake(); }).observe(canvas);
   canvas.addEventListener("webglcontextlost", () => { gone = true; canvas.remove(); giveUp(); });
-  canvas.classList.add("on");
+  const begin = () => {
+    if (ready) return;
+    // draw everything once, out of sight, so the first real frame of each website is as quick as the rest
+    cards.forEach(g => { g.visible = true; g.position.set(0, 0, 0); g.traverse(o => { o.frustumCulled = false; }); }); gl.render(scene, cam); draw();
+    canvas.classList.add("on"); ready = true; wake();
+  };
+  Promise.all(waits).then(begin); setTimeout(begin, 1500);
   window.ngsArrive = { seek(x, a = 0, b = 0) { held = true; cancelAnimationFrame(raf); raf = 0; t = x; sx = px = a; sy = py = b; draw(); }, info: gl.info };
 }
 const base = new URL(document.currentScript.src);
