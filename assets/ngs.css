@@ -175,3 +175,6 @@ footer a{font-size:1rem}
 /* sign in, beside the main button */
 .nav-cta{align-items:center;gap:6px}.nav-cta .sign-in{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;font-weight:700;color:inherit;text-decoration:none;white-space:nowrap}.nav-cta .sign-in:hover{text-decoration:underline;text-underline-offset:4px}
 .other-way{margin-top:18px}
+
+.cr-go{margin-top:22px;display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center;font-weight:700}
+#credits .plan p{color:var(--muted)}#credits .plan.dark p{color:#d9d3ee}
