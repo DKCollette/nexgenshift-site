@@ -66,12 +66,13 @@ function start() {
     gl.render(scene, cam);
   }
   function tick(now) {
-    raf = 0; const dt = Math.min(.05, (now - last) / 1000); last = now; t = Math.min(END, t + dt);
+    raf = 0; const real = (now - last) / 1000, dt = Math.min(.05, real); last = now; t = Math.min(END, t + dt);
+    if (real > .07 && ++slow > 8) { t = END; sx = px = sy = py = 0; draw(); lazy = true; return; } // too slow to be smooth: show the finished view and stay still
     const k = 1 - Math.exp(-dt * 5); sx += (px - sx) * k; sy += (py - sy) * k; draw();
     if (!gone && (t < END || Math.abs(px - sx) + Math.abs(py - sy) > .002)) raf = requestAnimationFrame(tick);
   }
-  function wake() { if (!raf && !gone && !held) { last = performance.now(); raf = requestAnimationFrame(tick); } }
-  let held = false;
+  function wake() { if (lazy) return draw(); if (!raf && !gone && !held) { last = performance.now(); raf = requestAnimationFrame(tick); } }
+  let held = false, slow = 0, lazy = false;
   function size() {
     const w = hero.clientWidth, h = w < 700 ? Math.min(hero.clientHeight, 860) : 1120; if (w === W && h === H) return;
     W = w; H = h; canvas.style.height = H + "px"; gl.setPixelRatio(W < 700 ? Math.min(2, devicePixelRatio) : 1.5); gl.setSize(W, H, false);
@@ -80,7 +81,7 @@ function start() {
     build(); draw(); wake();
   }
   size(); addEventListener("resize", size);
-  if (matchMedia("(hover:hover) and (pointer:fine)").matches) hero.addEventListener("pointermove", e => { px = e.clientX / innerWidth * 2 - 1; py = clamp(e.clientY / innerHeight) * 2 - 1; wake(); });
+  if (matchMedia("(hover:hover) and (pointer:fine)").matches) hero.addEventListener("pointermove", e => { px = e.clientX / innerWidth * 2 - 1; py = clamp(e.clientY / innerHeight) * 2 - 1; if (!lazy) wake(); });
   new IntersectionObserver(e => { gone = !e[0].isIntersecting; wake(); }).observe(canvas);
   canvas.addEventListener("webglcontextlost", () => { gone = true; canvas.remove(); giveUp(); });
   canvas.classList.add("on");
