@@ -127,3 +127,5 @@
 .page-hero::after{animation:arrive 1.1s cubic-bezier(.16,1,.3,1) both;transform-origin:20% 100%}
 @keyframes arrive{from{transform:translate3d(160px,-60px,620px) rotateY(-46deg) rotateZ(14deg)}}
 }
+.others{list-style:none;padding:0;margin:14px 0 0;display:flex;flex-wrap:wrap;gap:8px 30px}.others a{display:inline-block;padding:8px 0;font-weight:700}
+.foot-social{display:flex;flex-wrap:wrap;gap:6px 24px;padding:18px 0}.foot-social a{display:inline-block;padding:8px 0}
