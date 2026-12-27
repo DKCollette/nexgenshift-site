@@ -39,7 +39,7 @@ function start() {
       // walk back along the inside to close the ring
       s.lineTo(k, low); s.lineTo(k, top + H / 2 - r); s.absarc(hw - r, top + H / 2 - r, r - w, 0, Math.PI / 2, false); s.lineTo(-hw + r, top + H / 2 - w); s.absarc(-hw + r, top + H / 2 - r, r - w, Math.PI / 2, Math.PI, false); s.lineTo(-k, low); s.lineTo(-hw, low);
       const b = phone ? 1.5 : 5, m = new Mesh(new ExtrudeGeometry(s, { depth: d, bevelEnabled: true, bevelSize: b, bevelThickness: b, bevelOffset: -b, bevelSegments: 4, curveSegments: 72 }), mats[i]);
-      m.castShadow = !phone; m.receiveShadow = !phone; m.userData = { z, i }; world.add(m); arches.push(m);
+      m.receiveShadow = !phone; m.userData = { z, i }; world.add(m); arches.push(m);
     });
     const [hw, top, r, w] = set[2], fill = new Mesh(new ShapeGeometry(arch(new Shape(), hw - w, top - w + H / 2, r - w, low), 40), paper); fill.position.z = set[2][5] - 2; world.add(fill);
     if (phone) return;
