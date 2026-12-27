@@ -246,3 +246,7 @@ section.block{padding:60px 0}
 .work-filters button{border:1.5px solid var(--line);background:#FBFAFF;border-radius:999px;padding:8px 16px;font:inherit;font-size:.84rem;font-weight:700;color:var(--plum);cursor:pointer}
 .work-filters button[aria-pressed="true"]{background:rgba(147,51,234,.16);border-color:var(--purple)}
 .work-card[data-cat].hidden{display:none}
+.foot-legal{display:inline-flex;gap:18px;flex-wrap:wrap}
+.foot-base .foot-legal a{display:inline;margin:0;text-decoration:underline;text-underline-offset:3px}
+.form-note{font-size:.88rem;margin:12px 0 0}
+.nf-links{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
