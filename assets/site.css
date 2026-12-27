@@ -249,4 +249,4 @@ section.block{padding:60px 0}
 .foot-legal{display:inline-flex;gap:18px;flex-wrap:wrap}
 .foot-base .foot-legal a{display:inline;margin:0;text-decoration:underline;text-underline-offset:3px}
 .form-note{font-size:.88rem;margin:12px 0 0}
-.nf-links{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.nf-links{margin:26px 0;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
