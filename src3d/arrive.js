@@ -15,7 +15,7 @@ function start() {
   const scene = new Scene(), cam = new PerspectiveCamera(50, 1, 50, 6000), world = new Group(); scene.add(world);
   const env = new PMREMGenerator(gl); scene.environment = env.fromScene(new RoomEnvironment(), .04).texture; scene.environmentIntensity = .5;
   scene.add(new HemisphereLight(0xffffff, 0xefe4ff, 1.25));
-  const sun = new DirectionalLight(0xffffff, 1.05); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.radius = 9; sun.shadow.bias = -.0006; scene.add(sun, sun.target);
+  const sun = new DirectionalLight(0xffffff, 1.05); sun.castShadow = true; sun.shadow.mapSize.set(1024, 1024); sun.shadow.radius = 5; sun.shadow.bias = -.0006; scene.add(sun, sun.target);
   const plastic = (c, e) => new MeshPhysicalMaterial({ color: c, emissive: e, roughness: .4, clearcoat: .55, clearcoatRoughness: .35 });
   const mats = [plastic(0xc7abff, 0x3a2470), plastic(0x93dcf6, 0x124a63), plastic(0x7a14f0, 0x2a0066)], white = new MeshStandardMaterial({ color: 0xffffff, roughness: .5 });
   const paper = new MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: .93, toneMapped: false });
@@ -45,9 +45,11 @@ function start() {
     if (phone) return;
     const room = half - 414; if (room < 150) return;
     const cw = Math.min(280, room * .74), edge = half - cw * .62 - 10;
+    // the top two sit just inside the front arch, so its curve only ever covers a corner
+    const inside = (set[0][0] - set[0][3]) * FAR / (FAR - set[0][5]) - cw * .92 * .57;
     // name, side, distance from the middle, height, depth, turn, tilt (distances are what you see on screen)
-    [["yoga", -1, Math.min(496, edge - 62), 226, 0, .42, -.06], ["petgroomer", 1, Math.min(502, edge - 56), 206, 0, -.42, .05], ["bakery", -1, Math.min(620, edge - 8), 520, 170, .4, .05], ["tutor", 1, Math.min(612, edge - 12), 492, 170, -.4, -.05]].forEach((c, i) => {
-      const w = i > 1 ? cw * .92 : cw, g = new Group(), h = w * .625, s = round(w, h, 13);
+    [["yoga", -1, inside - 14, 258, 0, .42, -.06], ["petgroomer", 1, inside - 4, 230, 0, -.42, .05], ["bakery", -1, Math.min(620, edge - 8), 520, 170, .4, .05], ["tutor", 1, Math.min(612, edge - 12), 492, 170, -.4, -.05]].forEach((c, i) => {
+      const w = cw * .92, g = new Group(), h = w * .625, s = round(w, h, 13);
       const body = new Mesh(new ExtrudeGeometry(s, { depth: 9, bevelEnabled: true, bevelSize: 3, bevelThickness: 2, bevelSegments: 2, curveSegments: 12 }), white); body.castShadow = true; body.receiveShadow = true; body.position.z = -11.6;
       const f = new ShapeGeometry(s, 12), u = f.attributes.uv; for (let n = 0; n < u.count; n++) u.setXY(n, u.getX(n) / w + .5, u.getY(n) / h + .5);
       g.add(body, new Mesh(f, pics[c[0]] || (pics[c[0]] = new MeshBasicMaterial({ map: pic(c[0]), toneMapped: false }))));
@@ -56,6 +58,9 @@ function start() {
   }
   function pic(n) { const m = loader.load(new URL("portfolio/sites/" + n + ".webp", base).href, wake); m.colorSpace = SRGBColorSpace; m.anisotropy = 8; return m; }
 
+  // lighter while things move, full detail once they settle
+  let fine = null;
+  function sharp(on) { const k = W < 700 ? Math.min(2, devicePixelRatio) : on ? 1.5 : 1; if (k !== fine) { fine = k; gl.setPixelRatio(k); } gl.shadowMap.autoUpdate = !on; gl.shadowMap.needsUpdate = true; }
   function draw() {
     arches.forEach(m => { const d = m.userData, x = out((t - (2 - d.i) * .13) / 1.5), back = 1 - x; m.position.z = d.z + back * 1080; m.rotation.set(back * .12, 0, back * (d.i % 2 ? -.5 : .5)); });
     cards.forEach(g => {
@@ -66,8 +71,8 @@ function start() {
     gl.render(scene, cam);
   }
   function tick(now) {
-    raf = 0; const real = (now - last) / 1000, dt = Math.min(.05, real); last = now; t = Math.min(END, t + dt);
-    if (real > .07 && ++slow > 8) { t = END; sx = px = sy = py = 0; draw(); lazy = true; return; } // too slow to be smooth: show the finished view and stay still
+    raf = 0; const real = (now - last) / 1000, dt = Math.min(.05, real); last = now; const was = t; t = Math.min(END, t + dt); if (was < END && t >= END) sharp(true);
+    if (real > .07 && ++slow > 8) { t = END; sharp(true); sx = px = sy = py = 0; draw(); lazy = true; return; } // too slow to be smooth: show the finished view and stay still
     const k = 1 - Math.exp(-dt * 5); sx += (px - sx) * k; sy += (py - sy) * k; draw();
     if (!gone && (t < END || Math.abs(px - sx) + Math.abs(py - sy) > .002)) raf = requestAnimationFrame(tick);
   }
@@ -75,7 +80,7 @@ function start() {
   let held = false, slow = 0, lazy = false;
   function size() {
     const w = hero.clientWidth, h = w < 700 ? Math.min(hero.clientHeight, 860) : 1120; if (w === W && h === H) return;
-    W = w; H = h; canvas.style.height = H + "px"; gl.setPixelRatio(W < 700 ? Math.min(2, devicePixelRatio) : 1.5); gl.setSize(W, H, false);
+    W = w; H = h; canvas.style.height = H + "px"; sharp(t >= END); gl.setSize(W, H, false);
     cam.aspect = W / H; cam.fov = 2 * Math.atan(H / 2 / FAR) * 180 / Math.PI; cam.updateProjectionMatrix();
     sun.position.set(-520, H / 2 + 520, 1500); const s = sun.shadow.camera; s.left = -1100; s.right = 1100; s.top = 1100; s.bottom = -1100; s.near = 200; s.far = 4200; s.updateProjectionMatrix();
     build(); draw(); wake();
