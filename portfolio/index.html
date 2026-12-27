@@ -44,31 +44,7 @@
 <p class="eyebrow">Our Work</p><h1 style="color:var(--plum);font-size:clamp(2rem,4.5vw,3.2rem);letter-spacing:-1px">Ideas turned into reality.</h1>
 <p style="color:var(--muted);max-width:38rem;margin-top:12px">Explore the websites, applications, intelligent systems and cloud solutions we engineer to solve real-world business challenges. From customer-facing experiences to complex business infrastructure, our work reflects our commitment to innovation, functionality and security.</p>
 </div></section>
-<section class="block"><div class="container">
-<div class="work-filters reveal" role="group" aria-label="Filter work by category">
-<button type="button" data-filter="all" aria-pressed="true">All Work</button>
-<button type="button" data-filter="websites" aria-pressed="false">Websites</button>
-<button type="button" data-filter="applications" aria-pressed="false">Applications</button>
-<button type="button" data-filter="automation-ai" aria-pressed="false">AI &amp; Automation</button>
-<button type="button" data-filter="cloud" aria-pressed="false">Cloud &amp; Security</button>
-</div>
-<p class="hint" id="filterCount" aria-live="polite" style="margin-bottom:14px"></p>
-<p class="hint" id="workEmpty" hidden>No pieces in this category yet.</p>
-<div class="card-grid two reveal" id="workGrid">
-<article class="card work-card" data-cat="applications automation-ai"><img src="/assets/portfolio/executive-dashboard-overview.webp" alt="Executive Dashboard overview with open requests, projects and a revenue chart, shown with sample data" loading="lazy" style="width:100%;border-radius:12px;border:1px solid var(--line)"><h3>Executive Dashboard</h3><p>One private place to run the business: new website requests, customers, projects, tasks, and the money coming in and going out.</p><a class="go" href="/portfolio/executive-dashboard/">Explore Project</a></article>
-<article class="card work-card" data-cat="applications automation-ai"><img src="/assets/portfolio/fitfolio-desktop.png" alt="FitFolio AI virtual closet app interface" loading="lazy" style="width:100%;border-radius:12px;border:1px solid var(--line)"><h3>FitFolio AI Closet</h3><p>A local-first virtual dressing room: catalog your closet, get occasion-based outfit picks, and preview looks with optional AI try-on.</p><a class="go" href="/portfolio/fitfolio-closet/">Explore Project</a></article>
-<article class="card work-card" data-cat="websites applications"><img src="/assets/portfolio/idealhope-desktop.png" alt="iDealHope recovery support platform homepage" loading="lazy" style="width:100%;border-radius:12px;border:1px solid var(--line)"><h3>iDealHope Recovery</h3><p>A recovery-support platform built for a customer: a searchable resource directory, consultation and appointment requests, client goal tracking, and a specialist dashboard.</p><a class="go" href="/portfolio/idealhope-recovery/">Explore Project</a></article>
-<article class="card work-card" data-cat="websites automation-ai"><img src="/assets/portfolio/sacred-path-desktop.png" alt="Sacred Path Guidance tarot and spiritual guidance website" loading="lazy" style="width:100%;border-radius:12px;border:1px solid var(--line)"><h3>Sacred Path Guidance</h3><p>A booking website for a spiritual practitioner: services, live availability, double-booking-safe reservations, and a private owner dashboard.</p><a class="go" href="/portfolio/sacred-path-guidance/">Explore Project</a></article>
-<article class="card work-card" data-cat="automation-ai applications"><img src="/assets/portfolio/intelligent-intake-desktop.png" alt="Guided project intake wizard with progress steps" loading="lazy" style="width:100%;border-radius:12px;border:1px solid var(--line)"><h3>Intelligent Customer Intake</h3><p>A guided intake pipeline: customers describe their project in a structured wizard, track its progress, and staff review and approve each submission from an admin queue.</p><a class="go" href="/portfolio/intelligent-customer-intake/">Explore Project</a></article>
-<article class="card work-card" data-cat="websites applications"><img src="/assets/portfolio/customer-portal-desktop.png" alt="Customer portal sign-in screen" loading="lazy" style="width:100%;border-radius:12px;border:1px solid var(--line)"><h3>Customer Portal</h3><p>A customer account portal: clients create accounts, verify email, sign in with optional MFA, and reach their projects, proposals, billing, and messages.</p><a class="go" href="/portfolio/customer-portal/">Explore Project</a></article>
-<article class="card work-card" data-cat="automation-ai cloud"><img src="/assets/portfolio/nexgen-qa-desktop.png" alt="NexGen-QA sign-in screen" loading="lazy" style="width:100%;border-radius:12px;border:1px solid var(--line)"><h3>NexGen-QA</h3><p>An independent QA capability: structured audits over builds and live infrastructure, with findings, severity ratings, and release gates tracked in a closed dashboard.</p><a class="go" href="/portfolio/nexgen-qa/">Explore Project</a></article>
-</div>
-<script>(function(){var btns=Array.prototype.slice.call(document.querySelectorAll('.work-filters [data-filter]'));var cards=Array.prototype.slice.call(document.querySelectorAll('#workGrid .work-card'));var count=document.getElementById('filterCount');
-function apply(f){var n=0;cards.forEach(function(c){var cats=(c.getAttribute('data-cat')||'').split(' ');var show=(f==='all'||cats.indexOf(f)>=0);c.classList.toggle('hidden',!show);if(show)n++;});btns.forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-filter')===f?'true':'false');});if(count)count.textContent='Showing '+n+' of '+cards.length+' pieces.';}
-btns.forEach(function(b){b.addEventListener('click',function(){apply(b.getAttribute('data-filter'));});});apply('all');})();</script>
-</div></section>
-
-<section class="block" id="websites" style="padding-top:0"><div class="container">
+<section class="block" id="websites"><div class="container">
 <h2 class="gal-h">Websites made with our builder</h2>
 <p class="gal-p">Each one started with a few sentences about the business. The words, layout and drawings came from the builder.</p>
 <div class="site-gallery">
@@ -96,6 +72,31 @@ btns.forEach(function(b){b.addEventListener('click',function(){apply(b.getAttrib
 <figure class="site-shot"><img src="/assets/portfolio/sites/gym.webp" alt="Home page of the Foundry Strength website" width="800" height="500" loading="lazy"><figcaption><b>Foundry Strength</b><span>Gym</span></figcaption></figure>
 </div>
 <p class="gal-end"><a class="btn btn-primary" href="https://app.nexgenshift.com/portal/">Start my project</a> <span>Free to start. No card needed.</span></p>
+</div></section>
+
+<section class="block" id="projects" style="padding-top:0"><div class="container">
+<h2 class="gal-h">Apps, systems and custom sites</h2>
+<div class="work-filters reveal" role="group" aria-label="Filter work by category">
+<button type="button" data-filter="all" aria-pressed="true">All Work</button>
+<button type="button" data-filter="websites" aria-pressed="false">Websites</button>
+<button type="button" data-filter="applications" aria-pressed="false">Applications</button>
+<button type="button" data-filter="automation-ai" aria-pressed="false">AI &amp; Automation</button>
+<button type="button" data-filter="cloud" aria-pressed="false">Cloud &amp; Security</button>
+</div>
+<p class="hint" id="filterCount" aria-live="polite" style="margin-bottom:14px"></p>
+<p class="hint" id="workEmpty" hidden>No pieces in this category yet.</p>
+<div class="card-grid two reveal" id="workGrid">
+<article class="card work-card" data-cat="applications automation-ai"><img src="/assets/portfolio/executive-dashboard-overview.webp" alt="Executive Dashboard overview with open requests, projects and a revenue chart, shown with sample data" loading="lazy" style="width:100%;border-radius:12px;border:1px solid var(--line)"><h3>Executive Dashboard</h3><p>One private place to run the business: new website requests, customers, projects, tasks, and the money coming in and going out.</p><a class="go" href="/portfolio/executive-dashboard/">Explore Project</a></article>
+<article class="card work-card" data-cat="applications automation-ai"><img src="/assets/portfolio/fitfolio-desktop.png" alt="FitFolio AI virtual closet app interface" loading="lazy" style="width:100%;border-radius:12px;border:1px solid var(--line)"><h3>FitFolio AI Closet</h3><p>A local-first virtual dressing room: catalog your closet, get occasion-based outfit picks, and preview looks with optional AI try-on.</p><a class="go" href="/portfolio/fitfolio-closet/">Explore Project</a></article>
+<article class="card work-card" data-cat="websites applications"><img src="/assets/portfolio/idealhope-desktop.png" alt="iDealHope recovery support platform homepage" loading="lazy" style="width:100%;border-radius:12px;border:1px solid var(--line)"><h3>iDealHope Recovery</h3><p>A recovery-support platform built for a customer: a searchable resource directory, consultation and appointment requests, client goal tracking, and a specialist dashboard.</p><a class="go" href="/portfolio/idealhope-recovery/">Explore Project</a></article>
+<article class="card work-card" data-cat="websites automation-ai"><img src="/assets/portfolio/sacred-path-desktop.png" alt="Sacred Path Guidance tarot and spiritual guidance website" loading="lazy" style="width:100%;border-radius:12px;border:1px solid var(--line)"><h3>Sacred Path Guidance</h3><p>A booking website for a spiritual practitioner: services, live availability, double-booking-safe reservations, and a private owner dashboard.</p><a class="go" href="/portfolio/sacred-path-guidance/">Explore Project</a></article>
+<article class="card work-card" data-cat="automation-ai applications"><img src="/assets/portfolio/intelligent-intake-desktop.png" alt="Guided project intake wizard with progress steps" loading="lazy" style="width:100%;border-radius:12px;border:1px solid var(--line)"><h3>Intelligent Customer Intake</h3><p>A guided intake pipeline: customers describe their project in a structured wizard, track its progress, and staff review and approve each submission from an admin queue.</p><a class="go" href="/portfolio/intelligent-customer-intake/">Explore Project</a></article>
+<article class="card work-card" data-cat="websites applications"><img src="/assets/portfolio/customer-portal-desktop.png" alt="Customer portal sign-in screen" loading="lazy" style="width:100%;border-radius:12px;border:1px solid var(--line)"><h3>Customer Portal</h3><p>A customer account portal: clients create accounts, verify email, sign in with optional MFA, and reach their projects, proposals, billing, and messages.</p><a class="go" href="/portfolio/customer-portal/">Explore Project</a></article>
+<article class="card work-card" data-cat="automation-ai cloud"><img src="/assets/portfolio/nexgen-qa-desktop.png" alt="NexGen-QA sign-in screen" loading="lazy" style="width:100%;border-radius:12px;border:1px solid var(--line)"><h3>NexGen-QA</h3><p>An independent QA capability: structured audits over builds and live infrastructure, with findings, severity ratings, and release gates tracked in a closed dashboard.</p><a class="go" href="/portfolio/nexgen-qa/">Explore Project</a></article>
+</div>
+<script>(function(){var btns=Array.prototype.slice.call(document.querySelectorAll('.work-filters [data-filter]'));var cards=Array.prototype.slice.call(document.querySelectorAll('#workGrid .work-card'));var count=document.getElementById('filterCount');
+function apply(f){var n=0;cards.forEach(function(c){var cats=(c.getAttribute('data-cat')||'').split(' ');var show=(f==='all'||cats.indexOf(f)>=0);c.classList.toggle('hidden',!show);if(show)n++;});btns.forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-filter')===f?'true':'false');});if(count)count.textContent='Showing '+n+' of '+cards.length+' pieces.';}
+btns.forEach(function(b){b.addEventListener('click',function(){apply(b.getAttribute('data-filter'));});});apply('all');})();</script>
 </div></section>
 
 <section class="block" id="reviews" style="padding-top:0"><div class="container" style="max-width:820px">
