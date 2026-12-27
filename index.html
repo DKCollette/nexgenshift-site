@@ -23,6 +23,7 @@
 <link rel="stylesheet" href="/assets/ngs.css?v=20261226c">
 <link rel="stylesheet" href="/assets/premium.css?v=1">
 <script src="/assets/offer.js?v=20261225c"></script>
+<script>if(!matchMedia("(prefers-reduced-motion:reduce)").matches&&window.WebGL2RenderingContext){document.documentElement.classList.add("arrive");setTimeout(function(){if(!document.querySelector("#arrive.on"))document.documentElement.classList.remove("arrive")},5000)}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -41,6 +42,7 @@
 <main id="main">
 
 <section class="hero2">
+<canvas id="arrive" aria-hidden="true"></canvas>
 <svg class="arches" aria-hidden="true" width="1500" height="1900" viewBox="0 0 1500 1900" fill="none"><rect x="60" y="16" width="1380" height="2400" rx="210" stroke="#ede3ff" stroke-width="22"/><rect x="112" y="52" width="1276" height="2400" rx="176" stroke="#ddf1fb" stroke-width="20"/><rect x="162" y="86" width="1176" height="2400" rx="146" stroke="#e4d6ff" stroke-width="18"/><rect x="206" y="116" width="1088" height="2400" rx="118" fill="#fff" fill-opacity=".8"/></svg>
 <div class="in">
 <h1>You think it.<br><span>We build it.</span></h1>
@@ -148,5 +150,6 @@
 <script src="/assets/site.js"></script>
 <script src="/assets/live.js?v=1" defer></script>
 <script src="/assets/start.js?v=20261225d"></script>
+<script src="/assets/arrive.js?v=1" defer></script>
 </body>
 </html>
