@@ -165,7 +165,7 @@
       var hrs = Math.max(0, parseFloat($("#sv-hrs").value) || 0);
       var rate = Math.max(0, parseFloat($("#sv-rate").value) || 0);
       var weekly = hrs * rate, monthly = weekly * 4.33, yearly = monthly * 12;
-      so.innerHTML = "Manual cost of that task: <b>$" + weekly.toFixed(0) + "/wk ≈ $" + monthly.toFixed(0) + "/mo ≈ $" + yearly.toFixed(0) + "/yr</b>. <span class='hint'>Sample math on your inputs — automation typically recovers a share of this, scoped per workflow.</span>";
+      so.innerHTML = "Manual cost of that task: <b>$" + weekly.toFixed(0) + "/wk ≈ $" + monthly.toFixed(0) + "/mo ≈ $" + yearly.toFixed(0) + "/yr</b>. <span class='hint'>A rough guide from your numbers. Automation usually saves part of this, not all of it.</span>";
     }
     ["sv-hrs", "sv-rate"].forEach(function (id) { $("#" + id).addEventListener("input", sCalc); });
     sCalc();

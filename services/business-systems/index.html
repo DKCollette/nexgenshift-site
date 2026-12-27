@@ -21,6 +21,7 @@
 <link rel="stylesheet" href="/assets/site.css">
 <link rel="stylesheet" href="/assets/extra.css">
 <link rel="stylesheet" href="/assets/ngs.css?v=20261226a">
+<link rel="stylesheet" href="/assets/premium.css?v=1">
 <script src="/assets/offer.js?v=20261225c"></script>
 </head>
 <body>
@@ -40,34 +41,28 @@
 <main id="main">
 
 <section class="page-hero"><div class="container">
-<p class="crumbs"><a href="/">Home</a> / <a href="/services/">Services</a> / Business Systems</p>
-<p class="eyebrow">Service</p><h1 style="color:var(--plum);font-size:clamp(2rem,4.5vw,3.2rem);letter-spacing:-1px">One calm place to run the day.</h1>
-<p style="color:var(--muted);max-width:36rem;margin-top:12px">Custom dashboards, CRMs, booking, and scheduling tools — instead of five scattered apps, one system your team actually opens.</p>
+<h1 style="color:var(--plum);font-size:clamp(2rem,4.5vw,3.2rem);letter-spacing:-1px">One calm place to run the day</h1>
+<p style="color:var(--muted);max-width:36rem;margin-top:12px">Customers, bookings and schedules in one system your team will want to open, instead of five separate apps.</p>
 </div></section>
 <section class="block"><div class="container">
-<div class="sec-head reveal"><div><p class="eyebrow">Role views</p><h2>Everyone sees what they need.</h2></div>
-<p>Switch roles to preview how one system serves the owner, dispatcher, and field tech differently. Sample data throughout.</p></div>
-<div class="demo-box reveal"><div class="tablist" role="tablist" aria-label="Role views" style="display:flex;gap:8px;margin-bottom:16px">
+<div class="sec-head"><div><h2>Everyone sees what they need</h2></div>
+<p>Choose a role to see how the same system looks to each person. The figures are samples.</p></div>
+<div class="demo-box"><div class="tablist" role="tablist" aria-label="Role views" style="display:flex;gap:8px;margin-bottom:16px">
 <button class="btn btn-ghost btn-sm" data-role="owner" aria-pressed="true">Owner</button>
 <button class="btn btn-ghost btn-sm" data-role="dispatch" aria-pressed="false">Dispatcher</button>
 <button class="btn btn-ghost btn-sm" data-role="tech" aria-pressed="false">Field tech</button></div>
 <div id="role-view" aria-live="polite"></div></div>
 <script>(function(){var V={owner:'<div class="ops-grid"><div><b>$48k</b><span>MONTH (SAMPLE)</span></div><div><b>96%</b><span>ON-TIME</span></div><div><b>18</b><span>OPEN JOBS</span></div></div><p class="hint">Owner view: revenue, capacity, exceptions.</p>',
-dispatch:'<div class="ops-table"><div><span>AC install — Maple St</span><span class="pill ok">Scheduled</span></div><div><span>Quote #1042 awaiting review</span><span class="pill warn">Review</span></div><div><span>Crew B idle after 2pm</span><span class="pill info">Reassign</span></div></div><p class="hint">Dispatcher view: board, conflicts, coverage.</p>',
-tech:'<div class="ops-table"><div><span>Today: 4 stops, route ready</span><span class="pill ok">Synced</span></div><div><span>Parts checklist — job 2</span><span class="pill warn">2 missing</span></div></div><p class="hint">Tech view: today, checklists, offline-first.</p>'};
+dispatch:'<div class="ops-table"><div><span>AC install, Maple St</span><span class="pill ok">Scheduled</span></div><div><span>Quote #1042 awaiting review</span><span class="pill warn">Review</span></div><div><span>Crew B idle after 2pm</span><span class="pill info">Reassign</span></div></div><p class="hint">Dispatcher view: board, conflicts, coverage.</p>',
+tech:'<div class="ops-table"><div><span>Today: 4 stops, route ready</span><span class="pill ok">Synced</span></div><div><span>Parts checklist, job 2</span><span class="pill warn">2 missing</span></div></div><p class="hint">Tech view: today, checklists, offline-first.</p>'};
 var box=document.getElementById('role-view');var btns=document.querySelectorAll('[data-role]');
 function show(k){box.innerHTML=V[k];btns.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.role===k);});}
 btns.forEach(function(b){b.addEventListener('click',function(){show(b.dataset.role);});});show('owner');})();</script>
 </div></section><section class="block" style="padding-top:0"><div class="container">
-<div class="sec-head reveal"><div><p class="eyebrow">FAQ</p><h2>Common questions.</h2></div></div>
-<div class="faq"><details class='reveal'><summary>Can staff have different permissions?</summary><p>Yes — role-based access is standard on every system we ship.</p></details><details class='reveal'><summary>Does it work on phones in the field?</summary><p>Yes — mobile-first, and field views are designed to work with poor connectivity.</p></details></div></div></section>
+<div class="sec-head"><div><h2>Common questions</h2></div></div>
+<div class="faq"><details ><summary>Can staff have different permissions?</summary><p>Yes. Each person sees only what their job needs.</p></details><details ><summary>Does it work on phones in the field?</summary><p>Yes. We design the field pages for phones first, and for places with a weak signal.</p></details></div></div></section>
 <section class="block" style="padding-top:0"><div class="container"><div class="priced"><div><h2>What does it cost?</h2><p>It depends on what you already use, so we price it after a free consultation.</p></div><a class="btn btn-primary" href="/pricing/">See pricing</a></div></div></section>
-<section class="block final"><div class="container reveal">
-<h2>Ready to build something powerful?</h2><p>Let's turn your idea into a real solution that moves your business forward.</p>
-<div class="row">
-<a class="btn btn-primary" href="/start/">Start a Project</a>
-<p style="margin-top:10px;font-size:.9rem">Prefer to talk first? <a href="/start/#consult" style="color:var(--purple);font-weight:700">Book a consultation</a></p>
-</div></div></section>
+<section class="sect tint closing"><div class="wrap"><div><h2 class="h2">Tell us what’s slowing you down</h2><p class="lead">The consultation is free. We reply within 2 business days, with a fixed price in writing before any work begins.</p></div><p class="cr-go"><a class="btn btn-primary" href="/start/">Talk to our team</a><a href="https://app.nexgenshift.com/portal/">Or build it yourself, free</a></p></div></section>
 </main>
 <footer>
   <div class="container">

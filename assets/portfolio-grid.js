@@ -11,9 +11,9 @@
     var img = shot ? '<img src="' + esc(shot.src) + '" alt="' + esc(shot.alt || p.name) + '" loading="lazy" style="width:100%;border-radius:12px;border:1px solid var(--line)">' : "";
     var cats = (p.categoryKeys || []).join(" ");
     var href = p.caseStudyUrl || "/portfolio/";
-    var title = p.tagline ? p.name + " — " + p.tagline : p.name;
+    var title = p.tagline ? p.name : p.name;
     var link = p.caseStudyUrl
-      ? '<a class="go" href="' + esc(href) + '">Explore Project \u2192</a>'
+      ? '<a class="go" href="' + esc(href) + '">See the project</a>'
       : "";
     return '<article class="card work-card" data-cat="' + esc(cats) + '">'
       + img

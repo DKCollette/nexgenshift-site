@@ -6,7 +6,7 @@
     {
       "id": "fitfolio-closet",
       "name": "FitFolio AI Closet",
-      "tagline": "Virtual Dressing Room",
+      "tagline": null,
       "slug": "fitfolio-closet",
       "caseStudyUrl": "/portfolio/fitfolio-closet/",
       "categories": [
@@ -17,7 +17,7 @@
         "applications",
         "automation-ai"
       ],
-      "description": "A local-first virtual dressing room: catalog your closet, get occasion-based outfit picks, and preview looks with optional AI try-on. Screenshots below are the real running app with demo data.",
+      "description": "A private dressing room on your screen. Photograph your clothes, get an outfit for the occasion and see how it looks.",
       "objective": "Cut the daily \"what do I wear\" tax: give one person a fast, private way to see their whole closet, get dressed for the occasion, and try looks before committing.",
       "problem": "Deciding what to wear wastes time and money \u2014 closets fill with unworn clothes while mornings fill with outfit indecision. Existing tools upload your photos to someone else's cloud.",
       "solution": "A local-first virtual closet. Photos stay in the browser's localStorage; an occasion rules engine (\"Dress Me Today\") suggests outfits; compare up to 3 looks side by side; optional single-garment AI try-on renders a preview.",
@@ -55,7 +55,7 @@
     {
       "id": "idealhope-recovery",
       "name": "iDealHope Recovery",
-      "tagline": "Support Platform",
+      "tagline": null,
       "slug": "idealhope-recovery",
       "caseStudyUrl": "/portfolio/idealhope-recovery/",
       "categories": [
@@ -66,7 +66,7 @@
         "websites",
         "applications"
       ],
-      "description": "A recovery-support platform built for a customer: a searchable resource directory, consultation and appointment requests, client goal tracking, and a specialist dashboard.",
+      "description": "One calm place to find recovery support, ask for a consultation and keep track of progress.",
       "objective": "Lower the first-step barrier: make it easy for someone seeking recovery support \u2014 or their family \u2014 to find help, ask for a consultation, and track progress in one calm place.",
       "problem": "Finding addiction and mental-health support is overwhelming at the hardest moment: scattered listings, unclear costs, and no clear next step toward a real person.",
       "solution": "A single platform: public resource directory (10+ seeded listings with search, category, and cost filters), validated consultation + appointment request flows, client portal with goals, and a specialist dashboard for clients, consultations, and appointments \u2014 with the 988 crisis line always visible.",
@@ -104,7 +104,7 @@
     {
       "id": "sacred-path-guidance",
       "name": "Sacred Path Guidance",
-      "tagline": "Booking Website",
+      "tagline": null,
       "slug": "sacred-path-guidance",
       "caseStudyUrl": "/portfolio/sacred-path-guidance/",
       "categories": [
@@ -115,7 +115,7 @@
         "websites",
         "automation-ai"
       ],
-      "description": "A 12-page tarot and spiritual-guidance booking site: services, live availability, double-booking-safe reservations, and a token-gated owner dashboard. Screenshots below are the real running site with sample data.",
+      "description": "A booking website for tarot and spiritual guidance, with a private dashboard for the owner.",
       "objective": "Give a spiritual practitioner one home base: explain the offerings, let seekers check availability and request readings, and manage everything from a private dashboard \u2014 no patchwork of tools.",
       "problem": "Bookings arrived by DM, availability lived in someone's head, and double-bookings happened. There was no single place to show services, take requests, and track clients.",
       "solution": "A full marketing site plus booking engine: 12 public pages (home, readings, guidance, about, testimonials, pricing, privacy, terms), services + availability APIs, server-side double-booking prevention, spam-protected contact, and an owner dashboard for bookings, messages, testimonials, FAQs, and settings.",
@@ -153,7 +153,7 @@
     {
       "id": "executive-dashboard",
       "name": "Executive Dashboard",
-      "tagline": "Run the Business in One Place",
+      "tagline": null,
       "slug": "executive-dashboard",
       "caseStudyUrl": "/portfolio/executive-dashboard/",
       "categories": [
@@ -183,7 +183,7 @@
     {
       "id": "intelligent-customer-intake",
       "name": "Intelligent Customer Intake",
-      "tagline": "Guided intake pipeline",
+      "tagline": null,
       "slug": "intelligent-customer-intake",
       "caseStudyUrl": "/portfolio/intelligent-customer-intake/",
       "categories": [
@@ -194,7 +194,7 @@
         "automation-ai",
         "applications"
       ],
-      "description": "A guided intake pipeline: customers describe their project in a structured wizard, track its progress, and staff review and approve each submission from an admin queue.",
+      "description": "A guided form that turns a rough idea into a clear request your team can approve.",
       "objective": "Turn scattered messages into structured, reviewable project requests with a clear approval path.",
       "problem": "Project requests arrive as scattered calls, messages, and emails \u2014 hard to compare, easy to lose, with no clear next step.",
       "solution": "A structured wizard plus a review queue: validated requests move through received, reviewing, and approved stages, and approved work links forward into delivery.",
@@ -226,7 +226,7 @@
     {
       "id": "customer-portal",
       "name": "Customer Portal",
-      "tagline": "Accounts and project access",
+      "tagline": null,
       "slug": "customer-portal",
       "categoryKeys": [
         "websites",
@@ -237,7 +237,7 @@
         "Websites",
         "Applications"
       ],
-      "description": "A customer account portal: clients create accounts, verify email, sign in with optional MFA, and reach their projects, proposals, billing, and messages.",
+      "description": "One secure place for customers to follow their project, review proposals and message the team.",
       "objective": "Give every customer one secure place to follow their project, review proposals, manage billing, and message the team.",
       "problem": "Project updates, proposals, and invoices scattered across email threads leave customers guessing about status and next steps.",
       "solution": "A single branded sign-in leading to projects, proposals, billing history, and messages \u2014 with email verification, password reset, and authenticator-app MFA.",
@@ -269,7 +269,7 @@
     {
       "id": "nexgen-qa",
       "name": "NexGen-QA",
-      "tagline": "Independent QA audits",
+      "tagline": null,
       "slug": "nexgen-qa",
       "caseStudyUrl": "/portfolio/nexgen-qa/",
       "categories": [
@@ -280,7 +280,7 @@
         "automation-ai",
         "cloud"
       ],
-      "description": "An independent QA capability: structured audits over builds and live infrastructure, with findings, severity ratings, and release gates tracked in a closed dashboard.",
+      "description": "An independent check of every website and app before it goes live.",
       "objective": "Give every release an independent verdict \u2014 what was checked, what failed, and whether it is safe to ship.",
       "problem": "Releases ship on confidence instead of evidence: checks live in chat history, findings have no severity, and nobody can say what was actually verified.",
       "solution": "A closed QA console running structured audits \u2014 automated checks plus live HTTP, header, TLS, and DNS observations \u2014 recorded as findings with severity, evidence, and pass/fail release gates.",

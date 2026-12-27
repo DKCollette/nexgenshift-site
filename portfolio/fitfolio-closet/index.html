@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>FitFolio AI Closet case study | NexGenShift</title>
-<meta name="description" content="FitFolio AI Closet: a local-first virtual dressing room with occasion-based outfit picks and optional AI try-on.">
+<meta name="description" content="A private dressing room on your screen. Photograph your clothes, get an outfit for the occasion and see how it looks.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://nexgenshift.com/portfolio/fitfolio-closet/">
 <link rel="icon" href="/favicon.ico?v=2" sizes="16x16 32x32 48x48">
@@ -15,12 +15,13 @@
 <meta name="twitter:image" content="https://nexgenshift.com/assets/brand/nexgenshift-og.png">
 <meta name="theme-color" content="#7000E8">
 <meta property="og:title" content="FitFolio AI Closet case study | NexGenShift">
-<meta property="og:description" content="FitFolio AI Closet: a local-first virtual dressing room with occasion-based outfit picks and optional AI try-on.">
+<meta property="og:description" content="A private dressing room on your screen. Photograph your clothes, get an outfit for the occasion and see how it looks.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://nexgenshift.com/portfolio/fitfolio-closet/">
 <link rel="stylesheet" href="/assets/site.css">
 <link rel="stylesheet" href="/assets/extra.css">
 <link rel="stylesheet" href="/assets/ngs.css?v=20261226a">
+<link rel="stylesheet" href="/assets/premium.css?v=1">
 <script src="/assets/offer.js?v=20261225c"></script>
 </head>
 <body>
@@ -39,36 +40,15 @@
 </header>
 <!-- Registry-consistency: record id="fitfolio-closet" in /config/projects.json (published:true, featured:true, lastVerified 2026-11-24; demoUrl:null — no public demo link). Screenshots (desktop+mobile), Verified-features list, and Status & honest-limits copy below match the registry verbatim. Static HTML stays canonical; registry hydration is phase-2 per project-registry-plan.md §2. -->
 <main id="main">
-
-<section class="page-hero"><div class="container">
-<p class="crumbs"><a href="/">Home</a> / <a href="/portfolio/">Our Work</a> / FitFolio AI Closet</p>
-<p class="eyebrow">Our Work</p><h1 style="color:var(--plum);font-size:clamp(2rem,4.5vw,3.2rem);letter-spacing:-1px">FitFolio AI Closet</h1>
-<p style="color:var(--muted);max-width:38rem;margin-top:12px">A local-first virtual dressing room: catalog your closet, get occasion-based outfit picks, and preview looks with optional AI try-on. Screenshots below are the real running app with demo data.</p>
+<section class="page-hero"><div class="container"><h1>FitFolio AI Closet</h1>
+<p>A private dressing room on your screen. Photograph your clothes, get an outfit for the occasion and see how it looks.</p></div></section>
+<section class="sect case"><div class="wrap">
+<div class="shot"><img src="/assets/portfolio/fitfolio-desktop.png" alt="FitFolio AI Closet on a computer" width="1280" height="720"></div>
+<p class="cr-note">A working prototype for one person, shown before any clothes are added.</p>
+<div class="tale"><div><h2>The problem</h2><p>Full closets, and still nothing to wear. Most outfit apps also send your photos to someone else’s servers.</p></div><div><h2>What we made</h2><p>A virtual closet that keeps your photos in your own browser. Tell it where you’re going and it suggests what to wear.</p></div></div>
 </div></section>
-<section class="block"><div class="container">
-<img src="/assets/portfolio/fitfolio-desktop.png" alt="FitFolio AI virtual closet app — fitting room and wardrobe" loading="lazy" style="width:100%;border-radius:16px;border:1px solid var(--line)">
-<div class="card-grid two reveal" style="margin-top:22px">
-<div class="card"><h3>Objective</h3><p>Cut the daily "what do I wear" tax: give one person a fast, private way to see their whole closet, get dressed for the occasion, and try looks before committing.</p></div>
-<div class="card"><h3>Problem</h3><p>Deciding what to wear wastes time and money — closets fill with unworn clothes while mornings fill with outfit indecision. Existing tools upload your photos to someone else's cloud.</p></div>
-<div class="card"><h3>Solution</h3><p>A local-first virtual closet. Photos stay in the browser's localStorage; an occasion rules engine ("Dress Me Today") suggests outfits; compare up to 3 looks side by side; optional single-garment AI try-on renders a preview.</p></div>
-<div class="card"><h3>Technology</h3><p>Dependency-free Node API serving a zero-build static UI (plain HTML/JS/CSS). AI try-on runs server-side so the key never touches the browser. Covered by a 29-check smoke contract in the repo.</p></div>
-</div>
-</div></section>
-<section class="block" style="padding-top:0"><div class="container split">
-<div class="txt reveal"><p class="eyebrow">Capabilities</p><h2 style="color:var(--plum)">What it does.</h2>
-<ul class="feat"><li>Inventory + outfit management in localStorage</li><li>Occasion rules engine (Dress Me Today)</li><li>Compare up to 3 looks + favorites</li><li>Optional single-garment AI try-on (server-side provider integration; multi-pass chain)</li><li>Demo Mode without a key — uploads, swipes, and outfits all work</li></ul></div>
-<div class="demo-box reveal"><h3>Good to know</h3><p style="color:var(--muted);font-size:.9rem">AI Generate requires a server-side key — without one it shows an explanatory message, never a fake image. Photos are local-only (clear site data before shared captures). Single user; no accounts, no sharing, no payments.</p><img src="/assets/portfolio/fitfolio-mobile.png" alt="FitFolio app on a phone screen" loading="lazy" style="width:100%;max-width:280px;border-radius:12px;border:1px solid var(--line);margin-top:10px"></div>
-</div></section>
-<section class="block" style="padding-top:0"><div class="container"><div class="card-grid two reveal">
-<div class="card"><h3>← Previous</h3><p><a class="go" href="/portfolio/">Back to all work</a></p></div>
-<div class="card"><h3>Like this direction?</h3><p>Start a project and reference this prototype — we'll scope yours from here.</p><p><a class="btn btn-primary btn-sm" href="/start/">Start a Project</a></p></div>
-</div></div></section>
-<section class="block final"><div class="container reveal">
-<h2>Ready to build something powerful?</h2><p>Let's turn your idea into a real solution that moves your business forward.</p>
-<div class="row">
-<a class="btn btn-primary" href="/start/">Start a Project</a>
-<p style="margin-top:10px;font-size:.9rem">Prefer to talk first? <a href="/start/#consult" style="color:var(--purple);font-weight:700">Book a consultation</a></p>
-</div></div></section>
+<section class="sect" style="padding-top:0"><div class="wrap does has-phone"><div><h2 class="h2">What it does</h2><ul><li>Your whole closet in one place</li><li>Outfit ideas for the occasion</li><li>Up to 3 looks side by side</li><li>AI try-on for one piece of clothing, if you choose it</li></ul></div><div class="handset"><img src="/assets/portfolio/fitfolio-mobile.png" alt="FitFolio AI Closet on a phone" width="780" height="1688" loading="lazy"></div></div></section>
+<section class="sect tint closing"><div class="wrap"><div><h2 class="h2">Want something like this?</h2><p class="lead">The consultation is free, and you get a fixed price in writing before any work begins.</p></div><p class="cr-go"><a class="btn btn-primary" href="/start/">Talk to our team</a><a href="/portfolio/">See all our work</a></p></div></section>
 </main>
 <footer>
   <div class="container">
