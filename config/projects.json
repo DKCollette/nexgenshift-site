@@ -151,6 +151,36 @@
       "ownerNotes": "Re-verified 2026-12-01 against runnable builds."
     },
     {
+      "id": "executive-dashboard",
+      "name": "Executive Dashboard",
+      "tagline": "Run the Business in One Place",
+      "slug": "executive-dashboard",
+      "caseStudyUrl": "/portfolio/executive-dashboard/",
+      "categories": [
+        "Applications",
+        "Automation & AI"
+      ],
+      "categoryKeys": [
+        "applications",
+        "automation-ai"
+      ],
+      "description": "One private place to run the business: new website requests, customers, projects, tasks, and the money coming in and going out.",
+      "status": "Live",
+      "screenshots": [
+        {
+          "src": "/assets/portfolio/executive-dashboard-overview.webp",
+          "alt": "Executive Dashboard overview with open requests, projects and a revenue chart, shown with sample data",
+          "viewport": "desktop"
+        }
+      ],
+      "demoUrl": null,
+      "published": true,
+      "featured": false,
+      "lastVerified": "2026-12-26",
+      "displayOrder": 0.5,
+      "publicVisibility": true
+    },
+    {
       "id": "intelligent-customer-intake",
       "name": "Intelligent Customer Intake",
       "tagline": "Guided intake pipeline",
