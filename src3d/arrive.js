@@ -22,7 +22,7 @@ function start() {
   const loader = new TextureLoader(), pics = {};
   let W = 0, H = 0, t = 0, last = 0, raf = 0, arches = [], cards = [], sx = 0, sy = 0, px = 0, py = 0, gone = false;
 
-  const arch = (p, hw, top, r, bottom) => { p.moveTo(-hw, bottom); p.lineTo(-hw, top - r); p.absarc(-hw + r, top - r, r, Math.PI, Math.PI / 2, true); p.lineTo(hw - r, top); p.absarc(hw - r, top - r, r, Math.PI / 2, 0, true); p.lineTo(hw, bottom); return p; };
+  const arch = (p, hw, top, r, bottom) => { p.moveTo(-hw, bottom); p.lineTo(-hw, bottom + 100); p.absarc(-hw + r, top - r, r, Math.PI, Math.PI / 2, true); p.absarc(hw - r, top - r, r, Math.PI / 2, 0, true); p.lineTo(hw, bottom); return p; };
   const round = (w, h, r) => { const s = new Shape(), x = w / 2, y = h / 2; s.moveTo(-x + r, -y); s.lineTo(x - r, -y); s.absarc(x - r, -y + r, r, -Math.PI / 2, 0); s.lineTo(x, y - r); s.absarc(x - r, y - r, r, 0, Math.PI / 2); s.lineTo(-x + r, y); s.absarc(-x + r, y - r, r, Math.PI / 2, Math.PI); s.lineTo(-x, -y + r); s.absarc(-x + r, -y + r, r, Math.PI, Math.PI * 1.5); return s; };
 
   function build() {
@@ -37,7 +37,7 @@ function start() {
     set.forEach((a, i) => {
       const [hw, top, r, w, d, z] = a, s = arch(new Shape(), hw, top + H / 2, r, low), k = hw - w;
       // walk back along the inside to close the ring
-      s.lineTo(k, low); s.lineTo(k, top + H / 2 - r); s.absarc(hw - r, top + H / 2 - r, r - w, 0, Math.PI / 2, false); s.lineTo(-hw + r, top + H / 2 - w); s.absarc(-hw + r, top + H / 2 - r, r - w, Math.PI / 2, Math.PI, false); s.lineTo(-k, low); s.lineTo(-hw, low);
+      s.lineTo(k, low); s.absarc(hw - r, top + H / 2 - r, r - w, 0, Math.PI / 2, false); s.absarc(-hw + r, top + H / 2 - r, r - w, Math.PI / 2, Math.PI, false); s.lineTo(-k, low); s.lineTo(-hw, low);
       const b = phone ? 1.5 : 5, m = new Mesh(new ExtrudeGeometry(s, { depth: d, bevelEnabled: true, bevelSize: b, bevelThickness: b, bevelOffset: -b, bevelSegments: 4, curveSegments: 72 }), mats[i]);
       m.receiveShadow = !phone; m.userData = { z, i }; world.add(m); arches.push(m);
     });
