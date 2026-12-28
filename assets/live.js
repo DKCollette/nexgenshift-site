@@ -30,7 +30,7 @@
         chat.append(li); says.push([m[0], li, m[3] || 0]);
       });
       addr.textContent = d.site + ".sites.nexgenshift.com"; box.setAttribute("data-ready", "");
-      t = still.matches ? END : 0; draw(); fit();
+      t = END; draw(); fit();   // the finished site shows until the build plays
     });
   }
   var scale = 1;
@@ -46,7 +46,7 @@
     var w = ease(at(9.9, 11.1)); dark.style.clipPath = w === 1 ? "none" : "circle(" + w * 1250 + "px at 0px " + (y + high * .5) + "px)"; dark.style.visibility = w ? "visible" : "hidden";
     var used = 0; says.forEach(function (m) { var x = out(at(m[0], m[0] + .35)); m[1].style.opacity = x; m[1].style.transform = "translateY(" + (1 - x) * 14 + "px)"; m[1].style.display = t < m[0] ? "none" : ""; if (t >= m[0]) used += m[2]; });
     sum.textContent = used; chat.scrollTop = chat.scrollHeight;
-    btn.textContent = run ? "Pause" : t >= END ? "Play again" : "Play"; box.setAttribute("data-t", t.toFixed(2));
+    btn.textContent = run ? "Pause" : t >= END && (seen || still.matches) ? "Play again" : "Play"; box.setAttribute("data-t", t.toFixed(2));
   }
   function tick(now) { if (!run) return; t = Math.min(END, t + Math.min(.05, (now - last) / 1000)); last = now; if (t >= END) run = false; draw(); if (run) raf = requestAnimationFrame(tick); }
   function play() { if (!cur || still.matches && t < END) return; if (t >= END) t = 0; cancelAnimationFrame(raf); run = true; last = performance.now(); raf = requestAnimationFrame(tick); draw(); }
@@ -56,7 +56,7 @@
   addEventListener("resize", fit);
   document.addEventListener("visibilitychange", function () { last = performance.now(); });
   var near = new IntersectionObserver(function (e) { if (e[0].isIntersecting) { near.disconnect(); load(box.getAttribute("data-first")).then(function () { go.observe(view); }, function () {}); } }, { rootMargin: "500px" });
-  var go = new IntersectionObserver(function (e) { if (e[0].isIntersecting && !seen && !still.matches) { seen = true; if (t === 0) play(); } else if (!e[0].isIntersecting && run) stop(); }, { threshold: .35 });
+  var go = new IntersectionObserver(function (e) { if (e[0].isIntersecting && !seen && !still.matches) { seen = true; play(); } else if (!e[0].isIntersecting && run) stop(); }, { threshold: .35 });
   near.observe(box);
   window.ngsLive = { seek: function (x) { run = false; t = x; draw(); }, load: load };
 })();
